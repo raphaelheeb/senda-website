@@ -115,9 +115,9 @@ layout: layouts/base.liquid
 {% endif %}
 
 {% if type == "bike" and status != "announced" %}
-<section class="section" id="colours">
+<section class="sec sec--grey" id="colours">
   <div class="wrap">
-    <h2 class="h2 block-title">{{ t.product.colours_title }}</h2>
+    <div class="g sec-head4"><h2 class="h2 tab-a">{{ t.product.colours_title }}</h2></div>
     <div class="picker" data-picker>
       <div class="picker__stage">
         {% for f in finishes %}
@@ -144,11 +144,11 @@ layout: layouts/base.liquid
 {% endif %}
 
 {% if ride_ %}
-<section class="section" id="details">
+<section class="sec" id="details">
   <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2">{{ ride_.title }}</h2>
-      <p class="lead">{{ ride_.intro }}</p>
+    <div class="g sec-head4">
+      <h2 class="h2 tab-a">{{ ride_.title }}</h2>
+      <p class="sec__text tab-b">{{ ride_.intro }}</p>
     </div>
     <ol class="steps steps--ride">
       {% for r in ride_.items %}<li class="step"><h3 class="h3">{{ r[0] }}</h3><p>{{ r[1] }}</p></li>
@@ -196,25 +196,29 @@ layout: layouts/base.liquid
 {% endif %}
 
 {% if configureUrl and type == "bike" %}
-<section class="section" id="builds">
+<section class="sec sec--grey" id="builds">
   <div class="wrap">
-    <h2 class="h2 block-title">{{ t.product.builds_title }}</h2>
+    <div class="g sec-head4">
+      <h2 class="h2 tab-a">{{ t.product.builds_title }}</h2>
+      <div class="tab-b">
+        <p class="sec__text">{{ t.product.builds_text }}</p>
+        <a class="linkline" href="{{ configureHref }}">{{ t.buy.configure }}</a>
+      </div>
+    </div>
     <div class="trio">
       {% for g in configurator.vent.groupsets %}
       {% assign gp = g.price | minus: configurator.vent.earlyBird.discount %}<div class="tile tile--text"><p class="tile__name">{{ g.label }}</p><p class="tile__note">CHF {{ gp | chf }}{% if g.powermeter %}<br>{{ t.product.with_pm | fill: "price", g.powermeter }}{% endif %}</p></div>
       {% endfor %}
     </div>
-    <p class="block__text mt-4">{{ t.product.builds_text }}</p>
-    <a class="linkline block-link" href="{{ configureHref }}">{{ t.buy.configure }}</a>
   </div>
 </section>
 {% endif %}
 
 {%- comment -%} A bike with a teaser drawing shows its geometry there until the numbers are final. {%- endcomment -%}
 {% unless sketch %}
-<section class="section" id="geometry">
+<section class="sec" id="geometry">
   <div class="wrap">
-    <div class="section-head"><h2 class="h2">{{ t.product.geometry }}</h2><p class="lead">{{ geometrySource_ | default: t.product.geometry_pending }}</p></div>
+    <div class="g sec-head4"><h2 class="h2 tab-a">{{ t.product.geometry }}</h2><p class="sec__text tab-b">{{ geometrySource_ | default: t.product.geometry_pending }}</p></div>
     {% if geometryImage %}<img class="geometry-drawing" src="{{ geometryImage }}" alt="{{ t.product.geometry }} {{ title }}" loading="lazy">{% endif %}
     {% if geometryRows %}
     <div class="geo-pick" data-geo>

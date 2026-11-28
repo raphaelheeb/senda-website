@@ -1112,3 +1112,17 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 .principles4 { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
 .principles4 p { margin-top: 8px; font-size: var(--t-lead); color: var(--ink-mid); max-width: 34em; }
 .cat-head .tab-b .sec__text { margin-top: 0; }
+/* Vent detail sections: headline on tab A, one sentence on tab B, content below; grey and white alternate */
+.sec-head4 { margin-bottom: var(--s-6); }
+.sec-head4 .sec__text, .sec-head4 .tab-b .sec__text { margin-top: 0; }
+#colours .picker__stage { background: transparent; }
+#colours .strip--in { margin-top: var(--s-6); }
+#builds .tile--text { background: var(--paper); }
+.sec--grey .steps .step, .sec--grey .trio .tile { border-color: #c9c9c9; }
+@media (max-width: 760px) { .sec-head4 { margin-bottom: var(--s-5); } }
+/* Groupsets: same quiet columns as "How it rides", a rule on top instead of a box */
+#builds .tile--text { background: transparent; border: 0; border-top: 1px solid var(--ink); padding: 16px 0 0; min-height: 0; }
+#builds .tile--text .tile__name { font-size: var(--t-h3); letter-spacing: var(--track-h3); font-weight: 400; }
+#builds .tile--text .tile__note { margin-top: 8px; font-size: 16px; color: var(--ink-mid); }
+.sec--grey .strip, .sec--grey .strip__nav, .sec--grey .strip__track { background: transparent; }
+#colours.sec { padding-bottom: var(--s-6); }
