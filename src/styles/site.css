@@ -1126,3 +1126,6 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 #builds .tile--text .tile__note { margin-top: 8px; font-size: 16px; color: var(--ink-mid); }
 .sec--grey .strip, .sec--grey .strip__nav, .sec--grey .strip__track { background: transparent; }
 #colours.sec { padding-bottom: var(--s-6); }
+/* Optical alignment: large light headlines carry ~0.05em of empty space before the first letter.
+   Pull them back so their ink lines up with the text and labels below, on every tab stop. */
+.display, .h1, .h2 { margin-left: -0.05em; }
