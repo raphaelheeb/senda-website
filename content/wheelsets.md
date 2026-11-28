@@ -27,9 +27,9 @@ en:
 de:
   title: Laufräder
   description: ORMA Carbon-Laufräder by SENDA.
-  intro: Carbon-Laufräder, zusammen mit unseren Bikes getestet und gemacht für die meisten Rennräder mit Scheibenbremse.
+  intro: Carbon-Laufräder, zusammen mit unseren Bikes getestet und gemacht für die meisten Rennvelos mit Scheibenbremse.
   text_title: ORMA Momentum
-  text: Unser Allround-Carbon-Laufradsatz für Rennräder mit Scheibenbremse. Zusammen mit unseren Bikes entwickelt, von Hand eingespeicht und mit 1’180 g leicht genug für lange Anstiege.
+  text: Unser Allround-Carbon-Laufradsatz für Rennvelos mit Scheibenbremse. Zusammen mit unseren Bikes entwickelt, von Hand eingespeicht und mit 1’180 g leicht genug für lange Anstiege.
   text_link: ORMA Momentum entdecken
   keys:
     - Hooked-Carbonfelgen, tubeless-tauglich

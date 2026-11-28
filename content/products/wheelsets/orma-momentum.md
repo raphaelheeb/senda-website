@@ -73,7 +73,7 @@ de:
     - ["Maximales Systemgewicht", "120 kg (Fahrer, Bike und Gepäck)"]
   compat:
     - ["SENDA Vent", "yes", "Standard in jeder Ausstattung."]
-    - ["Rennräder mit Scheibenbremse, 12-mm-Steckachsen", "yes", "100 mm vorne, 142 mm hinten."]
+    - ["Rennvelos mit Scheibenbremse, 12-mm-Steckachsen", "yes", "100 mm vorne, 142 mm hinten."]
     - ["Rahmen mit Felgenbremse", "no", "Nur Scheibenbremse."]
     - ["Rahmen mit Schnellspanner", "no", "Nur Steckachse."]
     - ["Bremsscheibenaufnahme", "confirm", "Center Lock oder 6-Loch."]
@@ -83,7 +83,7 @@ de:
     - ["Passt er an ein Rad mit Felgenbremse?", "Nein. Der Momentum ist nur für Scheibenbremse und Steckachse gebaut."]
     - ["Welche Garantie gilt?", "Zwei Jahre auf Material und Verarbeitung, dazu unser Crash-Replacement-Programm. Nach einem Sturz schreib uns an info@sendabikes.com."]
   body: |
-    Eine Hooked-Felge, tubeless-tauglich, gewählt für das heutige Rennradfahren statt für einen eng definierten Einsatz. Die Innenbreite von 24 mm passt zu den breiteren Tubeless-Reifen aktueller Rennräder.
+    Eine Hooked-Felge, tubeless-tauglich, gewählt für das heutige Rennvelofahren statt für einen eng definierten Einsatz. Die Innenbreite von 24 mm passt zu den breiteren Tubeless-Reifen aktueller Rennvelos.
 
     Zwanzig Straight-Pull-Speichen vorne und hinten, 3.8 mm Carbon-Speichen, gedichtete Naben mit Stahllagern und eine matte, kratzfeste Oberfläche. Im Vordergrund steht der verlässliche Einsatz, nicht das Datenblatt.
 ---

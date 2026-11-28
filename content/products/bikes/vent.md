@@ -79,7 +79,7 @@ de:
   price: Ab CHF 5’050
   priceNote: Inkl. MWST
   delivery: Anfang März 2027
-  summary: Unser Allround-Rennrad. Ein 780 g leichter Carbonrahmen auf ORMA Carbon-Laufrädern, auf Deine Position abgestimmt.
+  summary: Unser Allround-Rennvelo. Ein 780 g leichter Carbonrahmen auf ORMA Carbon-Laufrädern, auf Deine Position abgestimmt.
   alt: SENDA Vent in Slate Blue mit ORMA Momentum Laufrädern vor einer Sichtbetonwand
   dims:
     - ["6.75 kg", "Ab, Topausstattung"]
@@ -94,7 +94,7 @@ de:
   geometrySource: Alle Werte in mm, sofern nicht anders angegeben.
   ride:
     title: So fährt es sich.
-    intro: Ein Rennrad, das Aerodynamik und Gewicht ausbalanciert. Schnell in der Ebene, leicht genug für lange Anstiege.
+    intro: Ein Rennvelo, das Aerodynamik und Gewicht ausbalanciert. Schnell in der Ebene, leicht genug für lange Anstiege.
     items:
       - ["Schnell in der Ebene", "Aero-Rohrformen und 45 oder 50 mm hohe ORMA Felgen halten das Tempo, wenn die Strasse geradeaus führt."]
       - ["Leicht am Berg", "Ab 6.75 kg, mit einem 780 g leichten Rahmen, damit lange Anstiege Freude machen."]

@@ -12,6 +12,6 @@ en:
   intro: Road. Gravel.
 de:
   title: Unsere Bikes
-  description: Rennrad und Gravelbike von SENDA.
+  description: Rennvelo und Gravelbike von SENDA.
   intro: Strasse. Gravel.
 ---
