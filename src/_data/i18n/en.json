@@ -154,7 +154,8 @@
   },
   "category": {
     "orma_intro": "Wheels and components by SENDA.",
-    "orma_story": "The ORMA story"
+    "orma_story": "The ORMA story",
+    "discover": "Discover {title}"
   },
   "config": {
     "title_vent": "Configure SENDA Vent",

@@ -154,7 +154,8 @@
   },
   "category": {
     "orma_intro": "Laufräder und Komponenten by SENDA.",
-    "orma_story": "Die ORMA Geschichte"
+    "orma_story": "Die ORMA Geschichte",
+    "discover": "{title} entdecken"
   },
   "config": {
     "title_vent": "SENDA Vent konfigurieren",

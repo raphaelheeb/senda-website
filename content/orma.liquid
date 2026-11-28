@@ -8,14 +8,14 @@ en:
   title: ORMA
   description: ORMA wheelsets by SENDA, developed to match the character of our bikes.
   h1: Developed for our bikes.
-  lead: We developed our wheelsets to match the character of our bikes and unlock their full performance. Lightweight, high-quality carbon rims and spokes, with the stiffness for direct power transfer.
+  lead: Light carbon rims and spokes, developed with our bikes and stiff enough for direct power transfer.
   alt: ORMA Momentum carbon wheelset
-  start_title: Why 45 and<br>50 mm first.
+  start_title: Why 45 and 50 mm first.
   start_text: They balance aero performance and crosswind stability, while staying light for the climbs and stiff for direct power transfer.
   steps:
     - ["Momentum", "Allround road wheels, 45 or 50 mm deep, chosen front and rear."]
     - ["Wider for gravel", "Wider rims built around the tyre volumes and terrain that gravel riding asks for."]
-  standard_alt: SENDA Vent with ORMA Momentum wheels, non-drive side
+  standard_alt: SENDA Vent on ORMA Momentum wheels in front of a concrete wall
   standard_title: Standard on every SENDA.
   standard_text: ORMA is tested alongside our bikes, so every SENDA is built with it. It also fits most other disc-brake road bikes.
   standard_link: See the bikes
@@ -23,47 +23,49 @@ de:
   title: ORMA
   description: ORMA Laufradsätze by SENDA, abgestimmt auf den Charakter unserer Bikes.
   h1: Für unsere Bikes entwickelt.
-  lead: Wir haben unsere Laufradsätze auf den Charakter unserer Bikes abgestimmt, damit sie ihre volle Leistung entfalten. Leichte, hochwertige Carbonfelgen und -speichen, mit der Steifigkeit für eine direkte Kraftübertragung.
+  lead: Leichte Carbonfelgen und -speichen, mit unseren Bikes entwickelt und steif genug für eine direkte Kraftübertragung.
   alt: ORMA Momentum Carbon-Laufradsatz
-  start_title: Warum zuerst<br>45 und 50 mm.
+  start_title: Warum zuerst 45 und 50 mm.
   start_text: Sie verbinden Aerodynamik und Seitenwindstabilität und bleiben dabei leicht für die Anstiege und steif für eine direkte Kraftübertragung.
   steps:
     - ["Momentum", "Allround-Laufräder für die Strasse, 45 oder 50 mm hoch, vorne und hinten frei wählbar."]
     - ["Breiter für Gravel", "Breitere Felgen, abgestimmt auf die Reifenvolumen und das Gelände, die Gravel verlangt."]
-  standard_alt: SENDA Vent mit ORMA Momentum Laufrädern, Ansicht von links
+  standard_alt: SENDA Vent mit ORMA Momentum Laufrädern vor einer Betonwand
   standard_title: Standard an jedem SENDA.
   standard_text: ORMA wird zusammen mit unseren Bikes getestet, deshalb ist jedes SENDA damit ausgerüstet. Die Laufräder passen auch an die meisten anderen Rennräder mit Scheibenbremse.
   standard_link: Zu den Bikes
 ---
-<div class="wrap">
-  <header class="page-head">
-    <p class="orma-mark"><span class="orma-mark__word">{% include "svg/orma-wordmark.svg" %}</span><span class="orma-mark__by">{{ t.product.orma_by }}</span></p>
-    <h1 class="h1 mt-5">{{ C.h1 }}</h1>
-    <p class="lead">{{ C.lead }}</p>
-  </header>
-  {% include "partials/frame.liquid", img: "/assets/img/web/orma-momentum-pair-2000.jpg", ratio: "bike", contain: true, alt: C.alt %}
-</div>
-
-<section class="section" style="margin-top: var(--section)">
-  <div class="wrap">
-    <div class="section-head">
-      <div><h2 class="h2">{{ C.start_title }}</h2></div>
-      <p class="lead">{{ C.start_text }}</p>
+<section class="sec cat-head">
+  <div class="wrap g">
+    <div class="tab-a">
+      <p class="orma-mark orma-head__mark"><span class="orma-mark__word">{% include "svg/orma-wordmark.svg" %}</span><span class="orma-mark__by">{{ t.product.orma_by }}</span></p>
+      <h1 class="h1">{{ C.h1 }}</h1>
     </div>
-    <ol class="steps">
-      {% for s in C.steps %}<li class="step"><h3 class="h3">{{ s[0] }}</h3><p>{{ s[1] }}</p></li>
-      {% endfor %}
-    </ol>
+    <div class="tab-b"><p class="sec__text">{{ C.lead }}</p></div>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap split">
-    {% include "partials/frame.liquid", img: "/assets/img/web/vent-master-nondrive-1000.jpg", ratio: "bike", alt: C.standard_alt %}
-    <div>
-      <h2 class="h2">{{ C.standard_title }}</h2>
-      <p class="lead mt-3">{{ C.standard_text }}</p>
-      <a class="linkline mt-4" href="{{ '/bikes/' | lurl: lang }}">{{ C.standard_link }}</a>
-    </div>
+<section class="duo duo--grey duo--flip">
+  <div class="duo__media duo__media--contain duo__media--blend"><img src="/assets/img/web/orma-momentum-pair-1000.jpg" srcset="/assets/img/web/orma-momentum-pair-1000.jpg 1000w, /assets/img/web/orma-momentum-pair-2000.jpg 1900w" sizes="(max-width: 760px) 100vw, 44vw" width="1900" height="1300" alt="{{ C.alt }}"></div>
+  <div class="duo__text"><div class="duo__inner">
+    <h2 class="h2">{{ C.start_title }}</h2>
+    <p class="sec__text">{{ C.start_text }}</p>
+    <a class="linkline" href="{{ '/wheelsets/orma-momentum/' | lurl: lang }}">{{ t.category.discover | fill: "title", "ORMA Momentum" }}</a>
+  </div></div>
+</section>
+
+<section class="sec">
+  <div class="wrap g">
+    {% for s in C.steps %}<div class="{% if forloop.first %}tab-a{% else %}tab-b{% endif %}"><h3 class="h3">{{ s[0] }}</h3><p class="sec__text">{{ s[1] }}</p></div>
+    {% endfor %}
   </div>
+</section>
+
+<section class="duo duo--grey">
+  <div class="duo__text"><div class="duo__inner">
+    <h2 class="h2">{{ C.standard_title }}</h2>
+    <p class="sec__text">{{ C.standard_text }}</p>
+    <a class="linkline" href="{{ '/bikes/vent/' | lurl: lang }}">{{ C.standard_link }}</a>
+  </div></div>
+  <div class="duo__media"><img src="/assets/img/web/road-concrete-orma-1000.jpg" srcset="/assets/img/web/road-concrete-orma-1000.jpg 1000w, /assets/img/web/road-concrete-orma-2000.jpg 2000w" sizes="(max-width: 760px) 100vw, 44vw" alt="{{ C.standard_alt }}" loading="lazy"></div>
 </section>

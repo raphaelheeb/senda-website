@@ -35,6 +35,28 @@ layout: layouts/base.liquid
   <div class="duo__media"><img src="{{ standardImage | replace: '-2000', '-1000' }}" srcset="{{ standardImage | replace: '-2000', '-1000' }} 1000w, {{ standardImage | replace: '-1000', '-2000' }} 2000w" sizes="(max-width: 760px) 100vw, 44vw" alt="{{ C.standard_alt }}" loading="lazy"></div>
 </section>
 {% endif %}
+{% elsif v4 %}
+{%- comment -%} Overview in the v4 system: intro on two tab stops, then one split section per product, alternating grey and white. {%- endcomment -%}
+<section class="sec cat-head">
+  <div class="wrap g">
+    <div class="tab-a"><h1 class="h1">{{ C.title | default: title }}</h1></div>
+    <div class="tab-b"><p class="sec__text">{{ C.intro | default: intro }}</p></div>
+  </div>
+</section>
+{% for p in items %}
+{%- assign pL = p.data[lang] | default: p.data -%}
+{%- assign pimg = p.data.overviewImage | default: p.data.cardImage | default: p.data.image -%}
+{%- assign odd = forloop.index | modulo: 2 -%}
+<section class="duo{% if odd == 1 %} duo--grey duo--flip{% endif %}">
+  <div class="duo__text"><div class="duo__inner">
+    <h2 class="h2">{{ p.data.title }}</h2>
+    <p class="sec__text">{{ pL.summary | default: p.data.summary }}</p>
+    <p class="facts">{{ pL.tileNote | default: p.data.tileNote }}</p>
+    <a class="linkline" href="{{ p.url }}">{{ t.category.discover | fill: "title", p.data.title }}</a>
+  </div></div>
+  <a class="duo__media{% if p.data.imageContain %} duo__media--contain duo__media--blend{% endif %}" href="{{ p.url }}"><img src="{{ pimg | replace: '-2000', '-1000' }}" srcset="{{ pimg | replace: '-2000', '-1000' }} 1000w, {{ pimg | replace: '-1000', '-2000' }} 2000w" sizes="(max-width: 760px) 100vw, 44vw" alt="{{ pL.alt | default: p.data.alt }}" loading="lazy"></a>
+</section>
+{% endfor %}
 {% else %}
 <div class="wrap">
   <header class="page-head">

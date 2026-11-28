@@ -30,12 +30,12 @@
 
   var isGerman = (document.documentElement.lang || '').toLowerCase().indexOf('de') === 0;
   var text = isGerman ? {
-    msg: 'Diese Website verwendet Cookies, um die Nutzung zu analysieren und Ihre Erfahrung zu verbessern.',
+    msg: 'Wir verwenden Cookies, um zu verstehen, wie die Website genutzt wird.',
     link: 'Mehr erfahren',
     accept: 'Akzeptieren',
     decline: 'Ablehnen'
   } : {
-    msg: 'This site uses cookies to analyse usage and improve your experience.',
+    msg: 'We use cookies to understand how the site is used.',
     link: 'Learn more',
     accept: 'Accept',
     decline: 'Decline'
@@ -43,22 +43,23 @@
 
   function inject() {
     var style = document.createElement('style');
+    // Brand look: white panel, ink text, Inter for the sentence, JetBrains Mono for the buttons, square corners.
+    // Falls back to system fonts on pages without the SENDA stylesheet.
     style.textContent =
-      '#senda-cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:9999;' +
-      'background:#1a1916;color:#faf9f6;font-family:"Hanken Grotesk",system-ui,sans-serif;' +
-      'display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem 1.5rem;' +
-      'padding:1.1rem 1.5rem;box-shadow:0 -4px 24px rgba(0,0,0,.25)}' +
-      '#senda-cookie-banner p{margin:0;font-size:.8125rem;line-height:1.5;max-width:640px;color:rgba(250,249,246,.85)}' +
-      '#senda-cookie-banner a{color:#faf9f6;text-decoration:underline;text-underline-offset:2px}' +
-      '#senda-cookie-banner .senda-cc-actions{display:flex;align-items:center;gap:.75rem;flex-shrink:0}' +
-      '#senda-cookie-banner button{font-family:inherit;font-size:.75rem;font-weight:500;letter-spacing:.1em;' +
-      'text-transform:uppercase;cursor:pointer;border-radius:999px;padding:.55rem 1.25rem;transition:background .2s,border-color .2s,opacity .2s}' +
-      '#senda-cookie-banner .senda-cc-accept{background:#faf9f6;color:#1a1916;border:1px solid #faf9f6}' +
+      '#senda-cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;color:#151515;' +
+      'border-top:1px solid #d2d2d2;font-family:var(--sans,"Inter",system-ui,sans-serif);' +
+      'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;' +
+      'padding:20px max(var(--margin,24px),calc((100vw - var(--max,1600px))/2))}' +
+      '#senda-cookie-banner p{margin:0;font-size:15px;line-height:1.5;color:#444;max-width:44em}' +
+      '#senda-cookie-banner a{color:#151515;text-decoration:underline;text-underline-offset:3px}' +
+      '#senda-cookie-banner .senda-cc-actions{display:flex;align-items:center;gap:24px;flex-shrink:0}' +
+      '#senda-cookie-banner button{font-family:var(--mono,"JetBrains Mono",ui-monospace,monospace);font-size:12px;font-weight:400;' +
+      'letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:0;transition:opacity .2s}' +
+      '#senda-cookie-banner .senda-cc-accept{background:#151515;color:#fff;border:1px solid #151515;padding:12px 22px}' +
       '#senda-cookie-banner .senda-cc-accept:hover{opacity:.85}' +
-      '#senda-cookie-banner .senda-cc-decline{background:transparent;color:rgba(250,249,246,.75);border:.5px solid rgba(250,249,246,.3)}' +
-      '#senda-cookie-banner .senda-cc-decline:hover{background:rgba(250,249,246,.1);border-color:rgba(250,249,246,.5)}' +
-      '@media(max-width:640px){#senda-cookie-banner{flex-direction:column;align-items:stretch;text-align:center}' +
-      '#senda-cookie-banner p{max-width:100%}#senda-cookie-banner .senda-cc-actions{justify-content:center}}';
+      '#senda-cookie-banner .senda-cc-decline{background:none;color:#151515;border:0;border-bottom:1px solid #151515;padding:2px 0}' +
+      '#senda-cookie-banner .senda-cc-decline:hover{opacity:.6}' +
+      '@media(max-width:640px){#senda-cookie-banner{padding:16px 20px;gap:14px}#senda-cookie-banner p{font-size:14px}}';
     document.head.appendChild(style);
 
     var banner = document.createElement('div');

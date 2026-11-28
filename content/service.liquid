@@ -7,10 +7,10 @@ en:
   title: Service
   description: Fitting and test rides, frequently asked questions and how to reach SENDA.
   lead: Fitting, questions and how to reach us.
-  fitting_title: Fitting and test rides
+  fitting_title: Fitting and test rides.
   fitting_text: If you know your position, choose size, stem and bar yourself. Otherwise the configurator suggests them from four body measurements. If you would like a professional bike fitting, write to us.
   fitting_link: Ask for a fitting
-  faq_title: Questions
+  faq_title: Questions.
   faq:
     - ["When will the first bikes be delivered?", "SENDA Vent and ORMA Momentum are delivered from early March 2027."]
     - ["What can I order now?", "The SENDA Vent road bike, configured to your size and parts, and the ORMA Momentum wheelset. SENDA Gravel follows; join the list to hear first."]
@@ -19,16 +19,16 @@ en:
     - ["What warranty do I get?", "Two years on materials and workmanship. After a crash, our crash replacement programme helps the first owner: write to info@sendabikes.com."]
     - ["Do you deliver outside Switzerland?", "For now we deliver within Switzerland only. Shipping is included in every price."]
   terms_link: Order terms
-  contact_title: Contact
+  contact_title: Contact.
   contact_text: "Write to {email}. We answer within one working day."
 de:
   title: Service
   description: Fitting und Probefahrten, häufige Fragen und wie Du SENDA erreichst.
   lead: Fitting, Fragen und wie Du uns erreichst.
-  fitting_title: Fitting und Probefahrten
+  fitting_title: Fitting und Probefahrten.
   fitting_text: Kennst Du Deine Position, wählst Du Grösse, Vorbau und Lenker selbst. Sonst schlägt der Konfigurator sie aus vier Körpermassen vor. Möchtest Du ein professionelles Bikefitting, schreib uns.
   fitting_link: Fitting anfragen
-  faq_title: Fragen
+  faq_title: Fragen.
   faq:
     - ["Wann werden die ersten Bikes ausgeliefert?", "SENDA Vent und ORMA Momentum werden ab Anfang März 2027 ausgeliefert."]
     - ["Was kann ich jetzt bestellen?", "Das Rennrad SENDA Vent, konfiguriert nach Deiner Grösse und Deinen Teilen, und den Laufradsatz ORMA Momentum. Das SENDA Gravel folgt; trag Dich auf die Liste ein, dann erfährst Du es zuerst."]
@@ -37,50 +37,55 @@ de:
     - ["Welche Garantie erhalte ich?", "Zwei Jahre auf Material und Verarbeitung. Nach einem Sturz hilft unser Crash-Replacement-Programm dem Erstbesitzer: schreib uns an info@sendabikes.com."]
     - ["Liefert ihr auch ausserhalb der Schweiz?", "Vorerst liefern wir nur innerhalb der Schweiz. Der Versand ist in jedem Preis inbegriffen."]
   terms_link: Bestellbedingungen
-  contact_title: Kontakt
+  contact_title: Kontakt.
   contact_text: "Schreib an {email}. Wir antworten innert eines Arbeitstags."
 ---
-<div class="wrap">
-  <header class="page-head">
-    <h1 class="h1">{{ C.title }}</h1>
-    <p class="lead">{{ C.lead }}</p>
-  </header>
-
-  <section class="service-block" id="fitting" style="padding-top:0">
-    <h2 class="h3">{{ C.fitting_title }}</h2>
-    <div class="prose">
-      <p>{{ C.fitting_text }}</p>
-      <a class="linkline mt-4" href="mailto:info@sendabikes.com?subject=Fitting">{{ C.fitting_link }}</a>
-    </div>
-  </section>
-
-  <section class="service-block" id="faq">
-    <h2 class="h3">{{ C.faq_title }}</h2>
-    <div class="faq">
-      {% for q in C.faq %}<details><summary>{{ q[0] }}</summary><p>{{ q[1] }}</p></details>
-      {% endfor %}
-    </div>
-    <a class="linkline mt-4" href="{{ '/terms/' | lurl: lang }}">{{ C.terms_link }}</a>
-  </section>
-
-  <section class="service-block" id="contact">
-    <h2 class="h3">{{ C.contact_title }}</h2>
-    <div class="prose">
-      <p>{{ C.contact_text | fill: "email", '<a href="mailto:info@sendabikes.com">info@sendabikes.com</a>' }}</p>
-    </div>
-  </section>
-
-  {% unless env.production or lang == "de" %}
-  <div class="draft" data-draft="Not in launch: terms to confirm" style="margin: 48px 0 var(--section)">
-    <section class="service-block" id="warranty">
-      <h2 class="h3">Warranty and crash replacement</h2>
-      <div class="prose"><p>Frames and ORMA carbon parts carry a two-year warranty on materials and workmanship. After a crash, the first owner can replace a damaged frame or wheel at a reduced price: write to info@sendabikes.com.</p></div>
-    </section>
-    <section class="service-block" id="register">
-      <h2 class="h3">Register your SENDA</h2>
-      <div class="prose"><p>Register your frame number to activate the warranty and record ownership in case of theft. The form opens with the first deliveries.</p></div>
-    </section>
+<section class="sec cat-head">
+  <div class="wrap g">
+    <div class="tab-a"><h1 class="h1">{{ C.title }}</h1></div>
+    <div class="tab-b"><p class="sec__text">{{ C.lead }}</p></div>
   </div>
-  {% endunless %}
-  <div style="height: var(--section)"></div>
-</div>
+</section>
+
+<section class="sec sec--grey" id="fitting">
+  <div class="wrap g">
+    <h2 class="h2 tab-a">{{ C.fitting_title }}</h2>
+    <div class="tab-b">
+      <p class="sec__text">{{ C.fitting_text }}</p>
+      <a class="linkline" href="mailto:info@sendabikes.com?subject=Fitting">{{ C.fitting_link }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap g">
+    <div class="tab-a">
+      <h2 class="h2">{{ C.faq_title }}</h2>
+      <a class="linkline" href="{{ '/terms/' | lurl: lang }}">{{ C.terms_link }}</a>
+    </div>
+    <div class="tab-b tab-b--wide">
+      <div class="faq faq--v4">
+        {% for q in C.faq %}<details><summary>{{ q[0] }}</summary><p>{{ q[1] }}</p></details>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--grey" id="contact">
+  <div class="wrap g">
+    <h2 class="h2 tab-a">{{ C.contact_title }}</h2>
+    <div class="tab-b">
+      <p class="sec__text">{{ C.contact_text | fill: "email", '<a href="mailto:info@sendabikes.com">info@sendabikes.com</a>' }}</p>
+    </div>
+  </div>
+</section>
+
+{% unless env.production or lang == "de" %}
+<section class="sec draft" data-draft="Not in launch: terms to confirm">
+  <div class="wrap g">
+    <h2 class="h2 tab-a">Warranty and crash replacement.</h2>
+    <div class="tab-b"><p class="sec__text">Frames and ORMA carbon parts carry a two-year warranty on materials and workmanship. After a crash, the first owner can replace a damaged frame or wheel at a reduced price: write to info@sendabikes.com. Frame registration opens with the first deliveries.</p></div>
+  </div>
+</section>
+{% endunless %}

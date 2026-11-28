@@ -6,6 +6,7 @@ title: Bikes
 category: bikes
 cols: 2
 cardRatio: square
+v4: true
 en:
   title: Our bikes
   intro: Road. Gravel.

@@ -1105,3 +1105,10 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 .stage4 { align-items: start; }
 .stage4 .p-top__buy { margin-top: var(--s-4); }
 .stage:has(+ .sec--grey) { padding-bottom: 0; }
+/* v4: ORMA page head, About figures and principles */
+.orma-head__mark { display: flex; margin-bottom: var(--s-4); }
+.orma-head__mark .orma-mark__word svg { height: 18px; width: auto; }
+.figs--below { margin-top: var(--s-6); }
+.principles4 { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+.principles4 p { margin-top: 8px; font-size: var(--t-lead); color: var(--ink-mid); max-width: 34em; }
+.cat-head .tab-b .sec__text { margin-top: 0; }
