@@ -146,14 +146,16 @@ layout: layouts/base.liquid
 {% if ride_ %}
 <section class="sec" id="details">
   <div class="wrap">
-    <div class="g sec-head4">
+    <div class="g">
       <h2 class="h2 tab-a">{{ ride_.title }}</h2>
-      <p class="sec__text tab-b">{{ ride_.intro }}</p>
+      <div class="tab-b tab-b--wide">
+        <p class="sec__text">{{ ride_.intro }}</p>
+        <ul class="principles4 principles4--below">
+          {% for r in ride_.items %}<li><h3 class="h3">{{ r[0] }}</h3><p>{{ r[1] }}</p></li>
+          {% endfor %}
+        </ul>
+      </div>
     </div>
-    <ol class="steps steps--ride">
-      {% for r in ride_.items %}<li class="step"><h3 class="h3">{{ r[0] }}</h3><p>{{ r[1] }}</p></li>
-      {% endfor %}
-    </ol>
   </div>
 </section>
 {% elsif features_ %}
@@ -198,17 +200,15 @@ layout: layouts/base.liquid
 {% if configureUrl and type == "bike" %}
 <section class="sec sec--grey" id="builds">
   <div class="wrap">
-    <div class="g sec-head4">
+    <div class="g">
       <h2 class="h2 tab-a">{{ t.product.builds_title }}</h2>
-      <div class="tab-b">
+      <div class="tab-b tab-b--wide">
         <p class="sec__text">{{ t.product.builds_text }}</p>
+        <table class="table table--v4 table--builds">
+          <tbody>{% for g in configurator.vent.groupsets %}{% assign gp = g.price | minus: configurator.vent.earlyBird.discount %}<tr><th>{{ g.label }}</th><td>CHF {{ gp | chf }}{% if g.powermeter %}<span>{{ t.product.with_pm | fill: "price", g.powermeter }}</span>{% endif %}</td></tr>{% endfor %}</tbody>
+        </table>
         <a class="linkline" href="{{ configureHref }}">{{ t.buy.configure }}</a>
       </div>
-    </div>
-    <div class="trio">
-      {% for g in configurator.vent.groupsets %}
-      {% assign gp = g.price | minus: configurator.vent.earlyBird.discount %}<div class="tile tile--text"><p class="tile__name">{{ g.label }}</p><p class="tile__note">CHF {{ gp | chf }}{% if g.powermeter %}<br>{{ t.product.with_pm | fill: "price", g.powermeter }}{% endif %}</p></div>
-      {% endfor %}
     </div>
   </div>
 </section>
