@@ -3,3 +3,10 @@ api_token.txt
 node_modules/
 _site/
 review/
+
+# Local working files, never in the repo
+Claude outputs/
+*.docx
+*.pptx
+*.xlsx
+.claude/settings.local.json
