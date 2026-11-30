@@ -1148,3 +1148,9 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
   .table--builds th { width: auto; padding-right: 12px; }
   .table--builds td { white-space: nowrap; }
 }
+/* ORMA: wordmark arc as a full-width band, construction drawing with numbered list */
+.arc-band { margin: 0; background: #fff; }
+.arc-band img { display: block; width: 100%; height: auto; aspect-ratio: 680 / 132; object-fit: cover; object-position: center top; }
+@media (max-width: 760px) { .arc-band img { aspect-ratio: 340 / 132; } }
+.orma-drawing { display: block; width: 100%; max-width: 620px; height: auto; margin-bottom: var(--s-5); }
+.orma-drawing__list dd { text-align: right; }
