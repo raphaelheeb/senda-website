@@ -15,6 +15,17 @@ en:
   steps:
     - ["Momentum", "Allround road wheels, 45 or 50 mm deep, chosen front and rear."]
     - ["Wider for gravel", "Wider rims built around the tyre volumes and terrain that gravel riding asks for."]
+  arc_alt: The ORMA wordmark on the top of a carbon rim, drawing
+  drawn_title: Drawn to the spoke.
+  drawn_text: The wordmark spans exactly 2.8 spoke intervals, every letter at an equal angle, with the valve directly opposite.
+  drawn_alt: Construction drawing of an ORMA wheel with the wordmark, spokes and valve
+  drawn_note: Study drawing, 45 mm rim.
+  drawn_items:
+    - ["Wordmark", "50.4°, 2.8 spoke intervals"]
+    - ["Letter height", "30 mm, equal gaps"]
+    - ["Spokes", "20, every 18°"]
+    - ["Valve", "Opposite the wordmark"]
+    - ["Rim depth", "45 or 50 mm"]
   standard_alt: SENDA Vent on ORMA Momentum wheels in front of a concrete wall
   standard_title: Standard on every SENDA.
   standard_text: ORMA is tested alongside our bikes, so every SENDA is built with it. It also fits most other disc-brake road bikes.
@@ -30,20 +41,33 @@ de:
   steps:
     - ["Momentum", "Allround-Laufräder für die Strasse, 45 oder 50 mm hohe Felgen, vorne und hinten frei wählbar."]
     - ["Breiter für Gravel", "Breitere Felgen, abgestimmt auf die Reifenvolumen und das Gelände, die Gravel verlangt."]
+  arc_alt: Der ORMA Schriftzug oben auf einer Carbonfelge, Zeichnung
+  drawn_title: Auf die Speichen ausgerichtet.
+  drawn_text: Der Schriftzug überspannt genau 2.8 Speichenabstände, jeder Buchstabe im gleichen Winkel, das Ventil genau gegenüber.
+  drawn_alt: Konstruktionszeichnung eines ORMA Laufrads mit Schriftzug, Speichen und Ventil
+  drawn_note: Studienzeichnung, 45 mm Felge.
+  drawn_items:
+    - ["Schriftzug", "50.4°, 2.8 Speichenabstände"]
+    - ["Buchstabenhöhe", "30 mm, gleiche Abstände"]
+    - ["Speichen", "20, alle 18°"]
+    - ["Ventil", "Gegenüber dem Schriftzug"]
+    - ["Felgenhöhe", "45 oder 50 mm"]
   standard_alt: SENDA Vent mit ORMA Momentum Laufrädern vor einer Betonwand
   standard_title: Standard an jedem SENDA.
   standard_text: ORMA wird zusammen mit unseren Bikes getestet, deshalb ist jedes SENDA damit ausgerüstet. Die Laufräder passen auch an die meisten anderen Rennvelos mit Scheibenbremse.
   standard_link: Zu den Bikes
 ---
 <section class="sec cat-head">
+  <div class="wrap">
+    <p class="orma-mark orma-head__mark"><span class="orma-mark__word">{% include "svg/orma-wordmark.svg" %}</span><span class="orma-mark__by">{{ t.product.orma_by }}</span></p>
+  </div>
   <div class="wrap g">
-    <div class="tab-a">
-      <p class="orma-mark orma-head__mark"><span class="orma-mark__word">{% include "svg/orma-wordmark.svg" %}</span><span class="orma-mark__by">{{ t.product.orma_by }}</span></p>
-      <h1 class="h1">{{ C.h1 }}</h1>
-    </div>
+    <div class="tab-a"><h1 class="h1">{{ C.h1 }}</h1></div>
     <div class="tab-b"><p class="sec__text">{{ C.lead }}</p></div>
   </div>
 </section>
+
+<figure class="arc-band"><img src="/assets/img/web/orma-rim-arc.svg" alt="{{ C.arc_alt }}" width="680" height="132"></figure>
 
 <section class="duo duo--grey duo--flip">
   <div class="duo__media duo__media--contain duo__media--blend"><img src="/assets/img/web/orma-momentum-pair-1000.jpg" srcset="/assets/img/web/orma-momentum-pair-1000.jpg 1000w, /assets/img/web/orma-momentum-pair-2000.jpg 1900w" sizes="(max-width: 760px) 100vw, 44vw" width="1900" height="1300" alt="{{ C.alt }}"></div>
@@ -54,14 +78,30 @@ de:
   </div></div>
 </section>
 
-<section class="sec">
+<section class="sec" id="construction">
+  <div class="wrap g">
+    <div class="tab-a">
+      <h2 class="h2">{{ C.drawn_title }}</h2>
+      <p class="sec__text">{{ C.drawn_text }}</p>
+    </div>
+    <div class="tab-b tab-b--wide">
+      <img class="orma-drawing" src="/assets/img/web/orma-construction.svg" alt="{{ C.drawn_alt }}" width="784" height="784" loading="lazy">
+      <dl class="geo-pick__list orma-drawing__list">
+        {% for d in C.drawn_items %}<div class="geo-pick__row"><dt><span class="geo-no">{{ forloop.index }}</span>{{ d[0] }}</dt><dd>{{ d[1] }}</dd></div>{% endfor %}
+      </dl>
+      <p class="small mt-3">{{ C.drawn_note }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--grey">
   <div class="wrap g">
     {% for s in C.steps %}<div class="{% if forloop.first %}tab-a{% else %}tab-b{% endif %}"><h3 class="h3">{{ s[0] }}</h3><p class="sec__text">{{ s[1] }}</p></div>
     {% endfor %}
   </div>
 </section>
 
-<section class="duo duo--grey">
+<section class="duo">
   <div class="duo__text"><div class="duo__inner">
     <h2 class="h2">{{ C.standard_title }}</h2>
     <p class="sec__text">{{ C.standard_text }}</p>

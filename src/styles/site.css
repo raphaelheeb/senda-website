@@ -1129,3 +1129,28 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 /* Optical alignment: large light headlines carry ~0.05em of empty space before the first letter.
    Pull them back so their ink lines up with the text and labels below, on every tab stop. */
 .display, .h1, .h2 { margin-left: -0.05em; }
+.orma-head__mark { margin-bottom: var(--s-3); }
+.sec .tab-a > .h3 + .sec__text, .sec .tab-b > .h3 + .sec__text { margin-top: var(--s-2); }
+/* Alignment audit: text on tab B starts level with the headline on tab A (no extra top margin or padding) */
+.g > .tab-b.sec__text, .g > .tab-b > :first-child, .cat-head .tab-b .sec__text { margin-top: 0; }
+.cat-head .tab-b { padding-top: 0; }
+@media (min-width: 761px) { .g > .h2.tab-a ~ .tab-b, .g > .h1 ~ .tab-b, .g > .tab-a:has(> .h1:first-child, > .h2:first-child) ~ .tab-b { padding-top: 3px; } }
+.principles4--below { margin-top: var(--s-5); gap: var(--s-4); }
+.principles4--below li { border-top: 1px solid var(--line); padding-top: var(--s-3); }
+.sec--grey .principles4--below li { border-top-color: #c9c9c9; }
+.table--builds { margin-top: var(--s-5); margin-bottom: var(--s-4); }
+.table--builds th { width: 55%; color: var(--ink) !important; font-weight: 400; }
+.table--builds td span { display: block; margin-top: 2px; color: var(--grey); font-size: 15px; }
+#colours.sec { padding-bottom: var(--section); }
+@media (max-width: 760px) {
+  .geo-pick__sizes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .geo-chip { min-width: 0; padding: 0; }
+  .table--builds th { width: auto; padding-right: 12px; }
+  .table--builds td { white-space: nowrap; }
+}
+/* ORMA: wordmark arc as a full-width band, construction drawing with numbered list */
+.arc-band { margin: 0; background: #fff; }
+.arc-band img { display: block; width: 100%; height: auto; aspect-ratio: 680 / 132; object-fit: cover; object-position: center top; }
+@media (max-width: 760px) { .arc-band img { aspect-ratio: 340 / 132; } }
+.orma-drawing { display: block; width: 100%; max-width: 620px; height: auto; margin-bottom: var(--s-5); }
+.orma-drawing__list dd { text-align: right; }
