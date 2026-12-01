@@ -1154,3 +1154,8 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 @media (max-width: 760px) { .arc-band img { aspect-ratio: 340 / 132; } }
 .orma-drawing { display: block; width: 100%; max-width: 620px; height: auto; margin-bottom: var(--s-5); }
 .orma-drawing__list dd { text-align: right; }
+/* Headline + one shorter sentence: last baselines aligned (class set by site.js) */
+@media (min-width: 761px) {
+  .g--bottom > .tab-a, .g--bottom > .tab-b { align-self: last baseline; }
+  .g--bottom > .tab-b { padding-top: 0 !important; }
+}
