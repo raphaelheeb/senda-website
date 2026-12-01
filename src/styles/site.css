@@ -1159,3 +1159,8 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
   .g--bottom > .tab-a, .g--bottom > .tab-b { align-self: last baseline; }
   .g--bottom > .tab-b { padding-top: 0 !important; }
 }
+/* Text bands next to full-width images get more air (about half a screen between two images).
+   Desktop 176 px instead of 128; scales down to the normal spacing on small screens. */
+:root { --section-air: clamp(72px, 12.2vw, 176px); }
+:is(.hero4, .bleed, .cover, .arc-band) + .sec { padding-top: var(--section-air); }
+.sec:not(.sec--tight-bottom):has(+ :is(.bleed, .cover)) { padding-bottom: var(--section-air); }
