@@ -94,7 +94,7 @@
   --head-gap: clamp(32px, 3.4vw, 48px);     /* section headline to content */
 
   /* Layout */
-  --max: 1600px;                             /* page never stretches beyond this */
+  --max: 2400px;                             /* main content width before side padding */
   --margin: clamp(20px, 4.6vw, 76px);        /* V22 gutter */
   --gutter: clamp(16px, 1.7vw, 24px);
   --header-h: 74px;

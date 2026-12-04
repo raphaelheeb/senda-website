@@ -43,6 +43,12 @@
   }
 
   // Newsletter and notify-me forms (MailerLite through /api/subscribe)
+  document.querySelectorAll('a[href="#signup-email"]').forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      document.getElementById("signup-email")?.focus({ preventScroll: true });
+    });
+  });
   document.querySelectorAll(".js-signup").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -238,31 +244,96 @@
     var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(run, 120); });
   })();
 
-  // Detail strip: arrows move between image starts and wrap at either end.
+  // Repeated images let the strip scroll through the seam in either direction.
   document.querySelectorAll("[data-strip]").forEach(function (track) {
     var wrap = track.closest(".strip");
     var images = Array.from(track.querySelectorAll("img"));
-    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var step = function (dir) {
-      var end = track.scrollWidth - track.clientWidth;
-      if (end <= 1 || images.length < 2) return;
+    if (images.length < 2) return;
 
+    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var slides = images;
+    var nextCycle;
+    var position = function (image) {
+      return image.getBoundingClientRect().left - slides[0].getBoundingClientRect().left;
+    };
+    var recenter = function () {
+      if (!nextCycle) return;
+      var start = position(images[0]);
+      var end = position(nextCycle);
       var current = track.scrollLeft;
-      var wraps = dir > 0 ? current >= end - 1 : current <= 1;
-      var target = dir > 0 ? 0 : end;
-      if (!wraps) {
-        var firstLeft = images[0].getBoundingClientRect().left;
-        var positions = images.map(function (img) {
-          return img.getBoundingClientRect().left - firstLeft;
-        });
-        target = dir > 0
-          ? Math.min(end, positions.find(function (left) { return left > current + 1; }) ?? end)
-          : positions.findLast(function (left) { return left < current - 1; }) ?? 0;
+      // Move to the identical view in the middle set once scrolling settles.
+      if (current < start - 1 || current >= end - 1) {
+        var cycle = end - start;
+        track.scrollTo({ left: current + (current < start - 1 ? cycle : -cycle), behavior: "instant" });
       }
-      track.scrollTo({ left: target, behavior: wraps || reducedMotion.matches ? "instant" : "smooth" });
+    };
+    var step = function (dir) {
+      var current = track.scrollLeft;
+      var positions = slides.map(position);
+      var target = dir > 0
+        ? positions.find(function (left) { return left > current + 1; })
+        : positions.findLast(function (left) { return left < current - 1; });
+      if (target === undefined) return;
+      track.scrollTo({ left: target, behavior: reducedMotion.matches ? "instant" : "smooth" });
     };
     var prev = wrap.querySelector("[data-strip-prev]"), next = wrap.querySelector("[data-strip-next]");
     if (prev) prev.addEventListener("click", function () { step(-1); });
     if (next) next.addEventListener("click", function () { step(1); });
+
+    track.addEventListener("click", function (event) {
+      if (!slides.includes(event.target)) return;
+      var bounds = track.getBoundingClientRect();
+      var visible = slides.filter(function (image) {
+        var imageBounds = image.getBoundingClientRect();
+        return imageBounds.right > bounds.left && imageBounds.left < bounds.right;
+      });
+      var first = visible[0];
+      var last = visible[visible.length - 1];
+      if (event.target === first && event.target === last) {
+        step(event.clientX < (bounds.left + bounds.right) / 2 ? -1 : 1);
+      } else if (event.target === first) {
+        step(-1);
+      } else if (event.target === last) {
+        step(1);
+      }
+    });
+
+    var startLoop = function () {
+      Promise.allSettled(images.map(function (image) {
+        image.loading = "eager";
+        return image.decode();
+      })).then(function () {
+        var copyImages = function () {
+          return images.map(function (image) {
+            var copy = image.cloneNode();
+            copy.alt = "";
+            copy.setAttribute("aria-hidden", "true");
+            if (image.naturalWidth) {
+              copy.style.aspectRatio = image.naturalWidth + " / " + image.naturalHeight;
+            }
+            return copy;
+          });
+        };
+        var current = track.scrollLeft;
+        var before = copyImages();
+        var after = copyImages();
+        track.prepend(...before);
+        track.append(...after);
+        slides = before.concat(images, after);
+        nextCycle = after[0];
+        track.scrollTo({ left: position(images[0]) + current, behavior: "instant" });
+        track.addEventListener("scrollend", recenter);
+      });
+    };
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        startLoop();
+      }, { rootMargin: "300px" });
+      observer.observe(track);
+    } else {
+      startLoop();
+    }
   });
 })();
