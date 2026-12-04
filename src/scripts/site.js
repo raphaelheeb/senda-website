@@ -238,10 +238,29 @@
     var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(run, 120); });
   })();
 
-  // Detail strip: arrows move one image
+  // Detail strip: arrows move between image starts and wrap at either end.
   document.querySelectorAll("[data-strip]").forEach(function (track) {
     var wrap = track.closest(".strip");
-    var step = function (dir) { var img = track.querySelector("img"); track.scrollBy({ left: dir * (img ? img.clientWidth + 4 : 400), behavior: "smooth" }); };
+    var images = Array.from(track.querySelectorAll("img"));
+    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var step = function (dir) {
+      var end = track.scrollWidth - track.clientWidth;
+      if (end <= 1 || images.length < 2) return;
+
+      var current = track.scrollLeft;
+      var wraps = dir > 0 ? current >= end - 1 : current <= 1;
+      var target = dir > 0 ? 0 : end;
+      if (!wraps) {
+        var firstLeft = images[0].getBoundingClientRect().left;
+        var positions = images.map(function (img) {
+          return img.getBoundingClientRect().left - firstLeft;
+        });
+        target = dir > 0
+          ? Math.min(end, positions.find(function (left) { return left > current + 1; }) ?? end)
+          : positions.findLast(function (left) { return left < current - 1; }) ?? 0;
+      }
+      track.scrollTo({ left: target, behavior: wraps || reducedMotion.matches ? "instant" : "smooth" });
+    };
     var prev = wrap.querySelector("[data-strip-prev]"), next = wrap.querySelector("[data-strip-next]");
     if (prev) prev.addEventListener("click", function () { step(-1); });
     if (next) next.addEventListener("click", function () { step(1); });

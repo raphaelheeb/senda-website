@@ -67,7 +67,7 @@ de:
 <section class="hero4" aria-label="SENDA">
   <img src="/assets/img/web/hero-pass-2000.jpg" srcset="/assets/img/web/hero-pass-2000.jpg 2000w, /assets/img/web/hero-pass-2000.jpg 2000w" sizes="100vw" width="2000" height="1116" alt="{{ C.hero_alt }}" fetchpriority="high">
   <div class="wrap hero4__copy">
-    <h1 class="display hero4__claim">Quietly slowerrr.</h1>
+    <h1 class="h2 home-claim">Quietly fast.</h1>
     <p class="hero4__usp">{{ C.usp }}</p>
   </div>
 </section>
@@ -104,7 +104,7 @@ de:
   <img src="/assets/img/web/rider-champagne-alps-2000.jpg" srcset="/assets/img/web/rider-champagne-alps-1000.jpg 1000w, /assets/img/web/rider-champagne-alps-2000.jpg 2000w" sizes="100vw" width="2000" height="1116" alt="{{ C.fit_alt }}" loading="lazy">
   <div class="wrap g cover__copy">
     <div class="tab-a">
-      <h2 class="h2">{{ C.fit_title }}</h2>
+      <h2 class="h2 home-claim">{{ C.fit_title }}</h2>
       <p class="sec__text">{{ C.fit_text }}</p>
       <a class="btn btn--light" href="{{ '/bikes/vent/configure/' | lurl: lang }}">{{ t.buy.configure_vent }}</a>
     </div>
@@ -120,6 +120,18 @@ de:
     </div>
   </div>
   <div class="duo__media duo__media--contain"><img src="/assets/img/web/orma-momentum-pair-1000.jpg" srcset="/assets/img/web/orma-momentum-pair-1000.jpg 1000w, /assets/img/web/orma-momentum-pair-2000.jpg 1900w" sizes="50vw" width="1900" height="1300" alt="{{ C.orma_alt }}" loading="lazy"></div>
+</section>
+
+<section class="cover cover--furka" aria-labelledby="swiss-title">
+  <img src="/assets/img/web/belvedere-pass-2000.jpg" srcset="/assets/img/web/belvedere-pass-1000.jpg 1000w, /assets/img/web/belvedere-pass-2000.jpg 2000w" sizes="100vw" alt="{{ C.swiss_alt }}" loading="lazy">
+  <div class="wrap cover__copy">
+    <div class="cover__story">
+      <p class="label">{{ C.swiss_caption }}</p>
+      <h2 class="h2" id="swiss-title">{{ C.swiss_title }}</h2>
+      <p class="sec__text">{{ C.swiss_text }}</p>
+      <a class="linkline" href="{{ '/about/' | lurl: lang }}">{{ C.swiss_link }}</a>
+    </div>
+  </div>
 </section>
 
 {% if gravel %}
@@ -142,15 +154,3 @@ de:
   </div>
 </section>
 {% endif %}
-
-<section class="cover cover--furka" aria-labelledby="swiss-title">
-  <img src="/assets/img/web/belvedere-pass-2000.jpg" srcset="/assets/img/web/belvedere-pass-1000.jpg 1000w, /assets/img/web/belvedere-pass-2000.jpg 2000w" sizes="100vw" alt="{{ C.swiss_alt }}" loading="lazy">
-  <div class="wrap cover__copy">
-    <div class="cover__story">
-      <p class="label">{{ C.swiss_caption }}</p>
-      <h2 class="h2" id="swiss-title">{{ C.swiss_title }}</h2>
-      <p class="sec__text">{{ C.swiss_text }}</p>
-      <a class="linkline" href="{{ '/about/' | lurl: lang }}">{{ C.swiss_link }}</a>
-    </div>
-  </div>
-</section>
