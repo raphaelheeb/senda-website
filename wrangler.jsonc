@@ -28,5 +28,8 @@
     "ML_GROUP": "189107312349152629"
   },
   "keep_vars": true,
+  // Branch previews (e.g. Micha's branch) on workers.dev: <branch>-senda-website.raphael-heeb.workers.dev
+  "preview_urls": true,
+  "workers_dev": true,
   "observability": { "enabled": true }
 }
