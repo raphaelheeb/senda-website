@@ -160,7 +160,7 @@ test("German order: German summary, email and error messages", async () => {
   const o = await e.ORDERS.get(`order:${out.orderNumber}`, "json");
   assert.equal(o.lang, "de");
   const m = customerMailContent(o, cfg);
-  assert.match(m.subject, /^Deine Bestellung SENDA Vent SV-/);
+  assert.match(m.subject, /^Deine Bestellung SENDA VENT SV-/);
   assert.match(m.delivery, /März 2027/);
   assert.ok(m.lines.some(([k]) => k === "Einführungsrabatt"));
   const bad = await post(e, body({ lang: "de", terms: false }));

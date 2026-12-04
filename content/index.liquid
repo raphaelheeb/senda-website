@@ -4,19 +4,26 @@ pagination: { data: site.langs, size: 1, alias: lang, addAllPagesToCollections: 
 permalink: "{% if lang == 'de' %}/de/{% else %}/{% endif %}"
 title: SENDA
 en:
-  description: Swiss road and gravel bikes, built around you. SENDA Vent and ORMA carbon wheels by SENDA.
-  hero_alt: Two cyclists climbing Alpine switchbacks in evening light
+  description: Swiss road and gravel bikes, built around you. SENDA VENT and ORMA carbon wheels by SENDA.
+  hero_alt: SENDA VENT frame detail in Slate Blue with the copper S on the head tube
   usp: Road and gravel bikes, built around you.
-  vent_title: SENDA Vent
+  vent_title: SENDA VENT
   vent_text: Our allround race bike. A 780 g carbon frame on ORMA carbon wheels, set up to your position.
-  vent_link: Discover SENDA Vent
-  vent_alt: SENDA Vent in Champagne Silver against a concrete wall
+  vent_link: Discover SENDA VENT
+  vent_alt: SENDA VENT in Champagne Silver against a concrete wall
   detail_title: Considered in every detail.
   detail_text: Four finishes we designed ourselves, each with the copper S on the head tube.
-  detail_alts: ["Head tube in Slate Blue with the copper S", "Frame in Dusky Rose, satin", "VENT lettering on the top tube in Slate Blue", "Frame detail in Black, glossy", "Frameset in Champagne Silver"]
+  detail_alts:
+    - Head tube in Slate Blue with the copper S
+    - Copper SENDA S on the Slate Blue top tube beside the cockpit
+    - Slate Blue frame junction and fork from an angle
+    - VENT lettering on the top tube in Slate Blue
+    - Full SENDA VENT frameset in Slate Blue
+    - Slate Blue fork and deep-section front wheel
+    - Side close-up of the Slate Blue head tube and top tube
   fit_title: Built around you.
   fit_text: Size, cockpit, crank length, gearing, wheel depth and colour. Choose them yourself, or let four body measurements suggest them.
-  fit_alt: A rider with her SENDA Vent in Champagne Silver on an Alpine pass road
+  fit_alt: A rider with her SENDA VENT in Champagne Silver on an Alpine pass road
   orma_title: From 1’180 g.
   orma_text: ORMA Momentum carbon wheels. Standard on every SENDA, and available on their own.
   orma_link: Discover ORMA Momentum
@@ -31,19 +38,26 @@ en:
   swiss_alt: Two cyclists on the hairpin below the Hotel Belvedere on the Furka Pass, in fog
   swiss_caption: Furka Pass, Switzerland
 de:
-  description: Rennvelos und Gravelbikes aus der Schweiz, auf Dich abgestimmt. SENDA Vent und ORMA Carbon-Laufräder by SENDA.
-  hero_alt: Zwei Velofahrende in Alpenkehren im Abendlicht
+  description: Rennvelos und Gravelbikes aus der Schweiz, auf Dich abgestimmt. SENDA VENT und ORMA Carbon-Laufräder by SENDA.
+  hero_alt: Rahmendetail des SENDA VENT in Slate Blue mit kupferfarbenem S am Steuerrohr
   usp: Rennvelos und Gravelbikes, auf Dich abgestimmt.
-  vent_title: SENDA Vent
+  vent_title: SENDA VENT
   vent_text: Unser Allround-Rennvelo. Ein 780 g leichter Carbonrahmen auf ORMA Carbon-Laufrädern, auf Deine Position abgestimmt.
-  vent_link: SENDA Vent entdecken
-  vent_alt: SENDA Vent in Champagne Silver vor einer Betonwand
+  vent_link: SENDA VENT entdecken
+  vent_alt: SENDA VENT in Champagne Silver vor einer Betonwand
   detail_title: Bis ins Detail durchdacht.
   detail_text: Vier Farben, die wir selbst gestaltet haben, jede mit dem kupferfarbenen S am Steuerrohr.
-  detail_alts: ["Steuerrohr in Slate Blue mit dem kupferfarbenen S", "Rahmen in Dusky Rose, seidenmatt", "VENT-Schriftzug auf dem Oberrohr in Slate Blue", "Rahmendetail in Black, glänzend", "Rahmenset in Champagne Silver"]
+  detail_alts:
+    - Steuerrohr in Slate Blue mit dem kupferfarbenen S
+    - Kupferfarbenes SENDA S auf dem Oberrohr in Slate Blue neben dem Cockpit
+    - Rahmenübergang und Gabel in Slate Blue aus schräger Perspektive
+    - VENT-Schriftzug auf dem Oberrohr in Slate Blue
+    - Komplettes SENDA VENT Rahmenset in Slate Blue
+    - Gabel in Slate Blue und Hochprofil-Vorderrad
+    - Seitliche Detailansicht von Steuerrohr und Oberrohr in Slate Blue
   fit_title: Auf Dich abgestimmt.
   fit_text: Grösse, Cockpit, Kurbellänge, Übersetzung, Felgenhöhe und Farbe. Wähle sie selbst, oder lass sie Dir aus vier Körpermassen vorschlagen.
-  fit_alt: Eine Fahrerin mit ihrem SENDA Vent in Champagne Silver auf einer Passstrasse
+  fit_alt: Eine Fahrerin mit ihrem SENDA VENT in Champagne Silver auf einer Passstrasse
   orma_title: Ab 1’180 g.
   orma_text: ORMA Momentum Carbon-Laufräder. Standard an jedem SENDA und auch einzeln erhältlich.
   orma_link: ORMA Momentum entdecken
@@ -64,7 +78,7 @@ de:
 {%- assign bikes = collections.products | in_category: "bikes", lang -%}
 {%- for b in bikes %}{% if b.data.status == "announced" %}{% assign gravel = b %}{% endif %}{% endfor -%}
 
-{% include "partials/pass-hero.liquid", heading: "Quietly fast.", intro: C.usp %}
+{% include "partials/pass-hero.liquid", heading: "Quietly fast.", intro: C.usp, frameset_image: "/assets/img/web/vent-colour-slate-blue-1.jpg" %}
 
 <section class="sec">
   <div class="wrap g">
@@ -80,7 +94,7 @@ de:
   <img src="/assets/img/web/vent-arch-champagne-2000.jpg" srcset="/assets/img/web/vent-arch-champagne-1000.jpg 1000w, /assets/img/web/vent-arch-champagne-2000.jpg 1679w" sizes="100vw" width="1679" height="937" alt="{{ C.vent_alt }}" loading="lazy">
 </figure>
 
-<section class="sec sec--tight-bottom">
+<section class="sec sec--tight-bottom home-details">
   <div class="wrap g">
     <h2 class="h2 tab-a">{{ C.detail_title }}</h2>
     <p class="sec__text tab-b">{{ C.detail_text }}</p>
@@ -88,8 +102,8 @@ de:
 </section>
 <section class="strip" aria-label="{{ C.detail_title }}">
   <div class="strip__track" data-strip tabindex="0">
-    {% assign dimgs = "detail-slate-headtube,detail-rose-frame,detail-vent-lettering,frame-black-detail,frame-champagne" | split: "," %}
-    {% for d in dimgs %}<img src="/assets/img/web/{{ d }}-1000.jpg" alt="{{ C.detail_alts[forloop.index0] }}" loading="lazy">{% endfor %}
+    {% assign detail_images = "detail-slate-headtube-1000.jpg,vent-slate-blue-junction.png,vent-colour-slate-blue-1.jpg,detail-vent-lettering-1000.jpg,vent-colour-slate-blue-2.jpg,vent-deep-section-rim.png,vent-colour-slate-blue-3.jpg" | split: "," %}
+    {% for image in detail_images %}<img src="/assets/img/web/{{ image }}" alt="{{ C.detail_alts[forloop.index0] }}" loading="lazy">{% endfor %}
   </div>
   <div class="wrap strip__nav"><button type="button" class="strip__btn" data-strip-prev aria-label="{{ t.a11y.prev | default: 'Previous' }}">←</button><button type="button" class="strip__btn" data-strip-next aria-label="{{ t.a11y.next | default: 'Next' }}">→</button></div>
 </section>

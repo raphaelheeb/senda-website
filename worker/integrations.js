@@ -210,7 +210,7 @@ export function sheetRow(order) {
   const p = order.price;
   const received = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Zurich", dateStyle: "short", timeStyle: "short" }).format(new Date(order.receivedAt));
   return [
-    received, order.number, order.product === "vent" ? "SENDA Vent" : "ORMA Momentum", p.code,
+    received, order.number, order.product === "vent" ? "SENDA VENT" : "ORMA Momentum", p.code,
     c.firstName, c.lastName, c.email, c.phone, c.street, c.zip, c.city,
     s.size || "", s.finish || "", (s.groupset || "") + (s.power === "yes" ? " + power meter" : ""), s.crank || "", s.chainring || "", s.cassette || "",
     s.rimFront || "", s.rimRear || "", s.bar || "", s.stem || "", s.spacers || "", s.tyre || "",

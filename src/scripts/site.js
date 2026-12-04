@@ -171,21 +171,6 @@
     });
   });
 
-  document.querySelectorAll("[data-picker]").forEach(function (picker) {
-    var chips = picker.querySelectorAll(".picker__chip");
-    var caption = picker.querySelector(".picker__caption");
-    chips.forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        var key = chip.getAttribute("data-finish");
-        chips.forEach(function (c) { c.setAttribute("aria-checked", String(c === chip)); });
-        picker.querySelectorAll(".picker__view").forEach(function (v) {
-          v.classList.toggle("is-active", v.getAttribute("data-finish") === key);
-        });
-        if (caption) caption.textContent = chip.getAttribute("data-caption");
-      });
-    });
-  });
-
   var bar = document.querySelector(".subbar");
   if (bar && "IntersectionObserver" in window) {
     // Show the bar's action only once the purchase block has scrolled away: one solid button per screen.
@@ -325,6 +310,10 @@
         track.addEventListener("scrollend", recenter);
       });
     };
+    track.addEventListener("scrollend", function () {
+      recenter();
+      updateFinish();
+    });
     if ("IntersectionObserver" in window) {
       var observer = new IntersectionObserver(function (entries) {
         if (!entries[0].isIntersecting) return;

@@ -1,6 +1,11 @@
 {%- assign header_cta = t.header.order_now -%}
+{%- assign outlined_header_cta = false -%}
+{%- assign vent_url = '/bikes/vent/' | lurl: lang -%}
 {%- if page.url == '/' or page.url == '/de/' -%}
   {%- assign header_cta = t.header.configure_now -%}
+  {%- assign outlined_header_cta = true -%}
+{%- elsif page.url contains vent_url or page.url contains '/wheelsets/' or page.url contains '/orma/' or page.url contains '/journal/' or page.url contains '/about/' -%}
+  {%- assign outlined_header_cta = true -%}
 {%- endif -%}
 <header class="site-header">
   <div class="wrap site-header__bar">
@@ -11,7 +16,7 @@
     <div class="header-tools">
       {% assign other = page.url | alt_url: lang, collections.all %}
       <span class="lang">{% if lang == "de" %}<span aria-current="true">DE</span> / <a href="{{ other }}" lang="en" hreflang="en">EN</a>{% else %}<a href="{{ other }}" lang="de" hreflang="de">DE</a> / <span aria-current="true">EN</span>{% endif %}</span>
-      <a class="header-cta{% if header_cta == t.header.configure_now %} header-cta--configure{% endif %}" href="{{ '/bikes/vent/configure/' | lurl: lang }}">{{ header_cta }}</a>
+      <a class="header-cta{% if outlined_header_cta %} header-cta--outline{% endif %}" href="{{ '/bikes/vent/configure/' | lurl: lang }}">{{ header_cta }}</a>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="{{ t.a11y.menu }}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
       </button>

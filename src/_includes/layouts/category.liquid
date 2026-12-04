@@ -11,7 +11,7 @@ layout: layouts/base.liquid
     <div class="tab-a"><h1 class="h1">{{ C.title | default: title }}</h1></div>
     <div class="tab-b">
       <p class="sec__text">{{ C.intro | default: intro }}</p>
-      {% if orma %}<a class="linkline" href="{{ '/orma/' | lurl: lang }}">{{ t.category.orma_story }}</a>{% endif %}
+      {% if orma %}<a class="btn" href="{{ '/orma/' | lurl: lang }}">{{ t.category.orma_story }}</a>{% endif %}
     </div>
   </div>
 </section>
@@ -22,7 +22,7 @@ layout: layouts/base.liquid
     <p class="sec__text">{{ C.text }}</p>
     <ul class="facts-list">{% for k in C.keys %}<li>{{ k }}</li>{% endfor %}</ul>
     {% if first_.data.orderKey %}{% include "partials/offer.liquid", key: first_.data.orderKey, class: "offer--facts" %}{% endif %}
-    <a class="linkline" href="{{ first_.url }}">{{ C.text_link }}</a>
+    <a class="btn" href="{{ first_.url }}">{{ C.text_link }}</a>
   </div></div>
 </section>
 {% if C.standard_title %}
@@ -30,9 +30,9 @@ layout: layouts/base.liquid
   <div class="duo__text"><div class="duo__inner">
     <h2 class="h2">{{ C.standard_title }}</h2>
     <p class="sec__text">{{ C.standard_text }}</p>
-    <a class="linkline" href="{{ '/bikes/vent/' | lurl: lang }}">{{ C.standard_link }}</a>
+    <a class="btn" href="{{ '/bikes/vent/' | lurl: lang }}">{{ C.standard_link }}</a>
   </div></div>
-  <div class="duo__media"><img src="{{ standardImage | replace: '-2000', '-1000' }}" srcset="{{ standardImage | replace: '-2000', '-1000' }} 1000w, {{ standardImage | replace: '-1000', '-2000' }} 2000w" sizes="(max-width: 760px) 100vw, 44vw" alt="{{ C.standard_alt }}" loading="lazy"></div>
+  <div class="duo__media duo__media--natural"><img src="{{ standardImage | replace: '-2000', '-1000' }}"{% if standardImage contains '-2000' %} srcset="{{ standardImage | replace: '-2000', '-1000' }} 1000w, {{ standardImage }} 2000w" sizes="(max-width: 760px) 100vw, 44vw"{% endif %} alt="{{ C.standard_alt }}" loading="lazy"></div>
 </section>
 {% endif %}
 {% elsif v4 %}

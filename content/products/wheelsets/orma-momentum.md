@@ -15,7 +15,7 @@ dims:
   - ["120 kg", "Maximum system weight"]
 storyTitle: Two depths. Your choice.
 storyImage: /assets/img/web/road-concrete-orma-1000.jpg
-storyAlt: SENDA Vent on ORMA Momentum wheels in front of a concrete wall
+storyAlt: SENDA VENT on ORMA Momentum wheels in front of a concrete wall
 specsTitle: Development specification
 specsNote: The test wheelset sets the foundation. Final production specifications may still change as testing continues.
 specs:
@@ -31,7 +31,7 @@ specs:
   - ["Finish", "Matte clear coat, scratch-resistant"]
   - ["Maximum system weight", "120 kg (rider, bike and luggage)"]
 compat:
-  - ["SENDA Vent", "yes", "Standard wheelset on every build."]
+  - ["SENDA VENT", "yes", "Standard wheelset on every build."]
   - ["Disc brake road frames, 12 mm thru-axles", "yes", "100 mm front, 142 mm rear."]
   - ["Rim brake frames", "no", "Disc brake only."]
   - ["Quick-release frames", "no", "Thru-axle only."]
@@ -56,7 +56,7 @@ de:
     - ["24 mm", "Felgeninnenbreite"]
     - ["120 kg", "Maximales Systemgewicht"]
   storyTitle: Zwei Höhen. Deine Wahl.
-  storyAlt: SENDA Vent mit ORMA Momentum Laufrädern vor einer Betonwand
+  storyAlt: SENDA VENT mit ORMA Momentum Laufrädern vor einer Betonwand
   specsTitle: Entwicklungsspezifikation
   specsNote: Der Testlaufradsatz bildet die Grundlage. Die finalen Serienwerte können sich mit weiteren Tests noch ändern.
   specs:
@@ -72,7 +72,7 @@ de:
     - ["Oberfläche", "Matter Klarlack, kratzfest"]
     - ["Maximales Systemgewicht", "120 kg (Fahrer, Bike und Gepäck)"]
   compat:
-    - ["SENDA Vent", "yes", "Standard in jeder Ausstattung."]
+    - ["SENDA VENT", "yes", "Standard in jeder Ausstattung."]
     - ["Rennvelos mit Scheibenbremse, 12-mm-Steckachsen", "yes", "100 mm vorne, 142 mm hinten."]
     - ["Rahmen mit Felgenbremse", "no", "Nur Scheibenbremse."]
     - ["Rahmen mit Schnellspanner", "no", "Nur Steckachse."]

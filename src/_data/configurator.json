@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for the SENDA Vent configurator and ORMA Momentum orders. Prices in CHF incl. Swiss VAT. The order endpoint (worker/) recalculates every price from this file; values sent by the browser are never trusted. Dates are inclusive, Europe/Zurich.",
+  "_comment": "Single source of truth for the SENDA VENT configurator and ORMA Momentum orders. Prices in CHF incl. Swiss VAT. The order endpoint (worker/) recalculates every price from this file; values sent by the browser are never trusted. Dates are inclusive, Europe/Zurich.",
   "currency": "CHF",
   "vatNote": "Prices incl. 8.1% Swiss VAT.",
   "shipping": {
@@ -13,7 +13,7 @@
   },
   "orderEmail": "info@sendabikes.com",
   "vent": {
-    "name": "SENDA Vent",
+    "name": "SENDA VENT",
     "code": "VENT",
     "deposit": {
       "percent": 30
