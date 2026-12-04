@@ -215,6 +215,29 @@
     }, { passive: true });
   })();
 
+  // Headline on tab A with a single shorter sentence on tab B: the sentence sits on the headline's last line
+  // (last baselines aligned). Longer content on tab B (lists, tables, a sentence taller than the headline) stays top-aligned.
+  (function () {
+    var only = function (el, sel) {
+      if (!el) return null;
+      if (el.matches(sel)) return el;
+      return el.children.length === 1 && el.firstElementChild.matches(sel) ? el.firstElementChild : null;
+    };
+    var pairs = [];
+    document.querySelectorAll("main .g").forEach(function (g) {
+      var h = only(g.querySelector(":scope > .tab-a"), "h1, h2");
+      var p = only(g.querySelector(":scope > .tab-b"), "p.sec__text");
+      if (h && p) pairs.push([g, h, p]);
+    });
+    if (!pairs.length) return;
+    var run = function () {
+      pairs.forEach(function (x) { x[0].classList.toggle("g--bottom", x[2].offsetHeight <= x[1].offsetHeight + 2); });
+    };
+    run();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(run, 120); });
+  })();
+
   // Detail strip: arrows move one image
   document.querySelectorAll("[data-strip]").forEach(function (track) {
     var wrap = track.closest(".strip");
