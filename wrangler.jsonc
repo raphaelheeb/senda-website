@@ -31,5 +31,8 @@
   // Branch previews (e.g. Micha's branch) on workers.dev: <branch>-senda-website.raphael-heeb.workers.dev
   "preview_urls": true,
   "workers_dev": true,
+  // Required for branch previews. Deliberately empty: previews get no KV, no secrets and no
+  // order variables, so a test order on a preview never sends emails or writes to the sheet.
+  "previews": {},
   "observability": { "enabled": true }
 }
