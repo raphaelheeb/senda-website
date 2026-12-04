@@ -986,9 +986,34 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 .cover::after { content: ""; position: absolute; inset: 0 40% 0 0; background: linear-gradient(90deg, rgba(0,0,0,0.42), rgba(0,0,0,0)); pointer-events: none; }
 .cover__copy { position: absolute; left: 0; right: 0; bottom: clamp(32px, 6vw, 96px); z-index: 1; }
 .cover .label { color: rgba(255,255,255,0.85); margin-bottom: var(--s-2); }
-.cover .h2 { font-weight: 350; }
+.cover .h2 { font-size: var(--t-display); font-weight: 350; }
 .cover .sec__text { color: #fff; margin-top: var(--s-3); }
 .cover .btn { margin-top: var(--s-4); }
+
+.cover--furka {
+  display: grid;
+  min-height: clamp(560px, 56.25vw, 92vh);
+  background: var(--ink);
+}
+.cover--furka img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+  object-position: center;
+}
+.cover--furka::after {
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.58) 36%, transparent 82%);
+}
+.cover--furka .cover__copy {
+  position: relative;
+  bottom: auto;
+  align-self: end;
+  padding-block: clamp(40px, 6vw, 96px);
+}
+.cover__story { max-width: 40rem; }
+.cover__story .linkline { margin-top: var(--s-4); }
 
 /* Text half and image half, image fills its half completely */
 .duo { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper); min-height: clamp(520px, 46vw, 760px); }
@@ -1009,8 +1034,8 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
   .duo__media { aspect-ratio: 4 / 3; order: -1; }
   .duo__inner { padding: var(--s-5) var(--margin) var(--section); }
   .hero4 img { height: 78vh; min-height: 0; object-position: 62% center; }
-  .cover img { height: 86vh; min-height: 0; }
-  .cover::after { inset: 30% 0 0 0; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.55)); }
+  .cover:not(.cover--furka) img { height: 86vh; min-height: 0; }
+  .cover:not(.cover--furka)::after { inset: 30% 0 0 0; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.55)); }
 }
 
 /* Header: stays available, steps aside while reading down */
