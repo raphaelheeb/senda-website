@@ -15,7 +15,6 @@ en:
   steps:
     - ["Momentum", "Allround road wheels, 45 or 50 mm deep, chosen front and rear."]
     - ["Wider for gravel", "Wider rims built around the tyre volumes and terrain that gravel riding asks for."]
-  arc_alt: The ORMA wordmark on the top of a carbon rim, drawing
   highlights:
     - ["20", "Carbon spokes per wheel"]
     - ["Hooked", "Rim profile"]
@@ -38,7 +37,6 @@ de:
   steps:
     - ["Momentum", "Allround-Laufräder für die Strasse, 45 oder 50 mm hohe Felgen, vorne und hinten frei wählbar."]
     - ["Breiter für Gravel", "Breitere Felgen, abgestimmt auf die Reifenvolumen und das Gelände, die Gravel verlangt."]
-  arc_alt: Der ORMA Schriftzug oben auf einer Carbonfelge, Zeichnung
   highlights:
     - ["20", "Carbonspeichen pro Laufrad"]
     - ["Mit Haken", "Felgenprofil"]
@@ -51,24 +49,21 @@ de:
   standard_text: ORMA wird zusammen mit unseren Bikes getestet, deshalb ist jedes SENDA damit ausgerüstet. Die Laufräder passen auch an die meisten anderen Rennvelos mit Scheibenbremse.
   standard_link: Zu den Bikes
 ---
-<section class="sec cat-head">
-  <div class="wrap">
+<section class="duo">
+  <div class="duo__text"><div class="duo__inner">
     <p class="orma-mark orma-mark--display orma-head__mark"><span class="orma-mark__word">{% include "partials/orma-wordmark.liquid" %}</span><span class="orma-mark__by">{{ t.product.orma_by }}</span></p>
-  </div>
-  <div class="wrap g">
-    <div class="tab-a"><h1 class="h1">{{ C.h1 }}</h1></div>
-    <div class="tab-b"><p class="sec__text">{{ C.lead }}</p></div>
-  </div>
+    <h1 class="h1">{{ C.h1 }}</h1>
+    <p class="sec__text">{{ C.lead }}</p>
+  </div></div>
+  <div class="duo__media orma-head__media"><img src="/assets/img/web/orma-30h-satin-silver-refined.png" width="1122" height="1402" alt="{{ C.standard_alt }}" fetchpriority="high"></div>
 </section>
-
-<figure class="arc-band"><img src="/assets/img/web/orma-rim-arc.svg" alt="{{ C.arc_alt }}" width="680" height="132"></figure>
 
 <section class="duo duo--grey duo--flip">
   <div class="duo__media duo__media--contain duo__media--blend"><img src="/assets/img/web/orma-30h-exact-overlay.png" width="1516" height="1038" alt="{{ C.alt }}"></div>
   <div class="duo__text"><div class="duo__inner">
     <h2 class="h2">{{ C.start_title }}</h2>
     <p class="sec__text">{{ C.start_text }}</p>
-    <a class="linkline" href="{{ '/wheelsets/orma-momentum/' | lurl: lang }}">{{ t.category.discover | fill: "title", "ORMA Momentum" }}</a>
+    <a class="btn" href="{{ '/wheelsets/orma-momentum/' | lurl: lang }}">{{ t.category.discover | fill: "title", "ORMA Momentum" }}</a>
   </div></div>
 </section>
 
@@ -89,11 +84,12 @@ de:
   </div>
 </section>
 
-<section class="duo">
-  <div class="duo__text"><div class="duo__inner">
-    <h2 class="h2">{{ C.standard_title }}</h2>
-    <p class="sec__text">{{ C.standard_text }}</p>
-    <a class="btn" href="{{ '/bikes/vent/' | lurl: lang }}">{{ C.standard_link }}</a>
-  </div></div>
-  <div class="duo__media duo__media--natural"><img src="/assets/img/web/orma-30h-satin-silver-refined.png" width="1122" height="1402" alt="{{ C.standard_alt }}" loading="lazy"></div>
+<section class="sec">
+  <div class="wrap g">
+    <div class="tab-a"><h2 class="h2">{{ C.standard_title }}</h2></div>
+    <div class="tab-b">
+      <p class="sec__text">{{ C.standard_text }}</p>
+      <a class="btn" href="{{ '/bikes/vent/' | lurl: lang }}">{{ C.standard_link }}</a>
+    </div>
+  </div>
 </section>
