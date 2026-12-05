@@ -63,11 +63,11 @@
   --sans: "Inter", Arial, Helvetica, sans-serif;
   --mono: "JetBrains Mono", "Courier New", Courier, monospace;
 
-  /* Headings grow between the mobile layout and a 1440px viewport. */
-  --t-display: clamp(42px, 6.76vw - 9.38px, 88px);  /* homepage statement */
-  --t-h1: clamp(35px, 4.26vw + 2.62px, 64px);       /* page titles */
-  --t-h2: clamp(31px, 4.85vw - 5.86px, 64px);       /* section headlines */
-  --t-h3: clamp(22px, 1.47vw + 10.83px, 32px);      /* card, product and principle titles */
+  /* Headings scale between 760px and 1920px viewport widths. */
+  --t-display: clamp(42px, 3.97vw + 11.86px, 88px); /* homepage statement */
+  --t-h1: clamp(35px, 2.5vw + 16px, 64px);          /* page titles */
+  --t-h2: clamp(31px, 2.85vw + 9.38px, 64px);       /* section headlines */
+  --t-h3: clamp(22px, 0.8625vw + 15.45px, 32px);    /* card, product and principle titles */
   --t-lead: clamp(17px, 1.25vw, 18px);     /* running text */
   --t-body: clamp(16px, 1.15vw, 17px);
   --t-small: 15px;
