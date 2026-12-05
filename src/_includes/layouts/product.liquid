@@ -115,11 +115,12 @@ layout: layouts/base.liquid
 {% assign remaining_finishes = finishes | reject: "name", "Champagne Silver" %}
 {% assign colour_finishes = champagne_finish | concat: remaining_finishes %}
 {% assign main_finish = colour_finishes | first %}
-{% assign finish_image = main_finish.bikeImage | default: main_finish.image | default: main_finish.frameImage %}
+{% assign finish_image = coloursImage | default: main_finish.bikeImage | default: main_finish.image | default: main_finish.frameImage %}
+{% assign finish_image_name = coloursImageFinish | default: main_finish.name %}
 <section class="sec sec--grey" id="colours" aria-labelledby="colours-title">
-  <div class="colours__hero">
+  <div class="colours__hero{% if coloursImage %} colours__hero--crop-top{% else %} colours__hero--zoomed{% endif %}">
     {% if finish_image %}
-      <img src="{{ finish_image | replace: '-1000', '-2000' }}" alt="{{ t.product.frame_in | fill: 'name', main_finish.name }}" loading="lazy">
+      <img src="{{ finish_image | replace: '-1000', '-2000' }}" alt="{{ t.product.frame_in | fill: 'name', finish_image_name }}" loading="lazy">
     {% endif %}
     <div class="wrap colours__heading">
       <h2 class="h2" id="colours-title">{{ t.product.colours_title }}</h2>
@@ -163,12 +164,14 @@ layout: layouts/base.liquid
 
 {% capture story_chapter %}
 {% if body_ != blank and storyImage %}
-<section class="duo{% if vent_overview %} duo--grey{% endif %}">
-  <div class="duo__text"><div class="duo__inner">
+<section class="{% if vent_overview %}cover cover--layup{% else %}duo{% endif %}">
+  <div class="{% if vent_overview %}wrap layup__copy{% else %}duo__text{% endif %}"><div class="{% if vent_overview %}cover__story{% else %}duo__inner{% endif %}">
     <h2 class="h2">{{ storyTitle_ }}</h2>
     <div class="prose mt-4">{{ body_ }}</div>
   </div></div>
-  <div class="duo__media"><img src="{{ storyImage | replace: '-1000', '-2000' }}" alt="{{ storyAlt_ }}" loading="lazy"{% if storyPos %} style="object-position: {{ storyPos }}"{% endif %}></div>
+  {% unless vent_overview %}<div class="duo__media">{% endunless %}
+  <img src="{{ storyImage | replace: '-1000', '-2000' }}" alt="{{ storyAlt_ }}" loading="lazy"{% if storyPos %} style="object-position: {{ storyPos }}"{% endif %}>
+  {% unless vent_overview %}</div>{% endunless %}
 </section>
 {% endif %}
 {% endcapture %}

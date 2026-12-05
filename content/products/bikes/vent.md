@@ -29,6 +29,8 @@ kits:
     price: From CHF 8’500 (indicative)
     items: ["Top-tier electronic groupset", "ORMA Momentum 45 wheelset", "ORMA one-piece aero bar", "ORMA saddle, carbon rails"]
 image: /assets/img/web/vent-master-side-2000.jpg
+coloursImage: /assets/img/web/vent-colour-black-1.jpg
+coloursImageFinish: Black
 imagePosition: center 62%
 alt: SENDA VENT in Slate Blue with ORMA Momentum wheels, in front of a concrete wall
 teaser: Direct, light and composed. Built for the pace of a long climb and the precision of the descent.
@@ -45,9 +47,8 @@ ride:
     - ["Direct when you push", "A stiff carbon layup and a one-piece carbon cockpit put your power on the road."]
 image2: /assets/img/web/frame-detail-slate-blue-1000.jpg
 image3: /assets/img/web/frame-detail-champagne-1000.jpg
-storyImage: /assets/img/web/vent-front-blue-1000.jpg
-storyPos: 38% center
-storyAlt: SENDA VENT in Slate Blue from the front, against a concrete wall
+storyImage: /assets/img/web/vent-studio-rose-2000.jpg
+storyAlt: Side view of the SENDA VENT in Dusky Rose
 closeups:
   - ["/assets/img/web/detail-rose-frame-1000.jpg", "Frame in Dusky Rose, satin"]
   - ["/assets/img/web/detail-slate-headtube-1000.jpg", "Head tube in Slate Blue with the copper S"]
@@ -100,7 +101,7 @@ de:
     - ["32 mm", "Reifenfreiheit"]
     - ["4", "Farben, ein Rahmen"]
   storyTitle: Carbon-Lagenaufbau, ausbalanciert zwischen Steifigkeit und Komfort.
-  storyAlt: SENDA VENT in Slate Blue von vorne, vor einer Betonwand
+  storyAlt: SENDA VENT in Dusky Rose in der Seitenansicht
   closeupAlts:
     - Rahmen in Dusky Rose, seidenmatt
     - Steuerrohr in Slate Blue mit dem kupferfarbenen S

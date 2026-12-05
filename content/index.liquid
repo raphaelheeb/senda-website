@@ -5,12 +5,12 @@ permalink: "{% if lang == 'de' %}/de/{% else %}/{% endif %}"
 title: SENDA
 en:
   description: Swiss road and gravel bikes, built around you. SENDA VENT and ORMA carbon wheels by SENDA.
-  hero_alt: SENDA VENT frame detail in Slate Blue with the copper S on the head tube
+  hero_alt: SENDA VENT in Champagne Silver against a concrete wall
   usp: Road and gravel bikes, built around you.
   vent_title: SENDA VENT
   vent_text: Our allround race bike. A 780 g carbon frame on ORMA carbon wheels, set up to your position.
   vent_link: Discover SENDA VENT
-  vent_alt: SENDA VENT in Champagne Silver against a concrete wall
+  vent_alt: Side view of the SENDA VENT in Champagne Silver
   detail_title: Considered in every detail.
   detail_text: Four finishes we designed ourselves, each with the copper S on the head tube.
   detail_alts:
@@ -39,12 +39,12 @@ en:
   swiss_caption: Furka Pass, Switzerland
 de:
   description: Rennvelos und Gravelbikes aus der Schweiz, auf Dich abgestimmt. SENDA VENT und ORMA Carbon-Laufräder by SENDA.
-  hero_alt: Rahmendetail des SENDA VENT in Slate Blue mit kupferfarbenem S am Steuerrohr
+  hero_alt: SENDA VENT in Champagne Silver vor einer Betonwand
   usp: Rennvelos und Gravelbikes, auf Dich abgestimmt.
   vent_title: SENDA VENT
   vent_text: Unser Allround-Rennvelo. Ein 780 g leichter Carbonrahmen auf ORMA Carbon-Laufrädern, auf Deine Position abgestimmt.
   vent_link: SENDA VENT entdecken
-  vent_alt: SENDA VENT in Champagne Silver vor einer Betonwand
+  vent_alt: SENDA VENT in Champagne Silver in der Seitenansicht
   detail_title: Bis ins Detail durchdacht.
   detail_text: Vier Farben, die wir selbst gestaltet haben, jede mit dem kupferfarbenen S am Steuerrohr.
   detail_alts:
@@ -78,7 +78,7 @@ de:
 {%- assign bikes = collections.products | in_category: "bikes", lang -%}
 {%- for b in bikes %}{% if b.data.status == "announced" %}{% assign gravel = b %}{% endif %}{% endfor -%}
 
-{% include "partials/pass-hero.liquid", heading: "Quietly fast.", intro: C.usp, frameset_image: "/assets/img/web/vent-colour-slate-blue-1.jpg", frameset_width: 2752, frameset_height: 1536, hide_mark: true %}
+{% include "partials/pass-hero.liquid", heading: "Quietly fast.", intro: C.usp, frameset_image: "/assets/img/web/vent-arch-champagne-2000.jpg", frameset_width: 1679, frameset_height: 937, hide_mark: true %}
 
 <section class="sec">
   <div class="wrap g">
@@ -90,8 +90,8 @@ de:
   </div>
 </section>
 
-<figure class="bleed bleed--vent-arch">
-  <img src="/assets/img/web/vent-arch-champagne-2000.jpg" srcset="/assets/img/web/vent-arch-champagne-1000.jpg 1000w, /assets/img/web/vent-arch-champagne-2000.jpg 1679w" sizes="100vw" width="1679" height="937" alt="{{ C.vent_alt }}" loading="lazy">
+<figure class="bleed">
+  <img src="/assets/img/web/vent-studio-champagne-2000.jpg" srcset="/assets/img/web/vent-studio-champagne-1000.jpg 1000w, /assets/img/web/vent-studio-champagne-2000.jpg 2000w" sizes="100vw" width="2000" height="1114" alt="{{ C.vent_alt }}" loading="lazy">
 </figure>
 
 <section class="sec sec--tight-bottom home-details">
