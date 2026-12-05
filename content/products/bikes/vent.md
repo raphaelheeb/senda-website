@@ -31,8 +31,6 @@ kits:
 image: /assets/img/web/vent-master-side-2000.jpg
 imagePosition: center 62%
 alt: SENDA VENT in Slate Blue with ORMA Momentum wheels, in front of a concrete wall
-heroImage: /assets/img/web/vent-colour-slate-blue-1.jpg
-heroAlt: SENDA VENT frame detail in Slate Blue with the copper S on the head tube
 teaser: Direct, light and composed. Built for the pace of a long climb and the precision of the descent.
 tileNote: Order now, delivery early March 2027
 cardImage: /assets/img/web/vent-master-nondrive-1000.jpg
@@ -51,12 +49,12 @@ storyImage: /assets/img/web/vent-front-blue-1000.jpg
 storyPos: 38% center
 storyAlt: SENDA VENT in Slate Blue from the front, against a concrete wall
 closeups:
+  - ["/assets/img/web/detail-rose-frame-1000.jpg", "Frame in Dusky Rose, satin"]
   - ["/assets/img/web/detail-slate-headtube-1000.jpg", "Head tube in Slate Blue with the copper S"]
   - ["/assets/img/web/vent-colour-champagne-3.jpg", "Full frameset in Champagne Silver"]
   - ["/assets/img/web/vent-studio-set-blue-2000.jpg", "Complete SENDA VENT in Slate Blue"]
   - ["/assets/img/web/vent-colour-black-1.jpg", "Head tube and top tube in Black"]
   - ["/assets/img/web/vent-colour-slate-blue-3.jpg", "Head tube close-up in Slate Blue"]
-  - ["/assets/img/web/detail-rose-frame-1000.jpg", "Frame in Dusky Rose, satin"]
   - ["/assets/img/web/vent-studio-black-2000.jpg", "Complete SENDA VENT in Black"]
   - ["/assets/img/web/vent-colour-champagne-2.jpg", "Head tube close-up in Champagne Silver"]
   - ["/assets/img/web/vent-colour-slate-blue-2.jpg", "Full frameset in Slate Blue"]
@@ -96,7 +94,6 @@ de:
   delivery: Anfang März 2027
   summary: Unser Allround-Rennvelo. Ein 780 g leichter Carbonrahmen auf ORMA Carbon-Laufrädern, auf Deine Position abgestimmt.
   alt: SENDA VENT in Slate Blue mit ORMA Momentum Laufrädern vor einer Sichtbetonwand
-  heroAlt: Rahmendetail des SENDA VENT in Slate Blue mit kupferfarbenem S am Steuerrohr
   dims:
     - ["6.75 kg", "Ab, Topausstattung"]
     - ["45/50 mm", "Felgenhöhe ORMA Momentum, frei wählbar"]
@@ -105,12 +102,12 @@ de:
   storyTitle: Carbon-Lagenaufbau, ausbalanciert zwischen Steifigkeit und Komfort.
   storyAlt: SENDA VENT in Slate Blue von vorne, vor einer Betonwand
   closeupAlts:
+    - Rahmen in Dusky Rose, seidenmatt
     - Steuerrohr in Slate Blue mit dem kupferfarbenen S
     - Komplettes Rahmenset in Champagne Silver
     - Komplettes SENDA VENT in Slate Blue
     - Steuerrohr und Oberrohr in Black
     - Steuerrohr im Detail in Slate Blue
-    - Rahmen in Dusky Rose, seidenmatt
     - Komplettes SENDA VENT in Black
     - Steuerrohr im Detail in Champagne Silver
     - Komplettes Rahmenset in Slate Blue

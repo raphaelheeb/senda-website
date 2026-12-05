@@ -5,7 +5,7 @@ permalink: "{% if lang == 'de' %}/de/{% else %}/{% endif %}"
 title: SENDA
 en:
   description: Swiss road and gravel bikes, built around you. SENDA VENT and ORMA carbon wheels by SENDA.
-  hero_alt: SENDA VENT in Slate Blue with ORMA Momentum wheels, in front of a concrete wall
+  hero_alt: SENDA VENT frame detail in Slate Blue with the copper S on the head tube
   usp: Road and gravel bikes, built around you.
   vent_title: SENDA VENT
   vent_text: Our allround race bike. A 780 g carbon frame on ORMA carbon wheels, set up to your position.
@@ -39,7 +39,7 @@ en:
   swiss_caption: Furka Pass, Switzerland
 de:
   description: Rennvelos und Gravelbikes aus der Schweiz, auf Dich abgestimmt. SENDA VENT und ORMA Carbon-Laufräder by SENDA.
-  hero_alt: SENDA VENT in Slate Blue mit ORMA Momentum Laufrädern vor einer Sichtbetonwand
+  hero_alt: Rahmendetail des SENDA VENT in Slate Blue mit kupferfarbenem S am Steuerrohr
   usp: Rennvelos und Gravelbikes, auf Dich abgestimmt.
   vent_title: SENDA VENT
   vent_text: Unser Allround-Rennvelo. Ein 780 g leichter Carbonrahmen auf ORMA Carbon-Laufrädern, auf Deine Position abgestimmt.
@@ -78,7 +78,7 @@ de:
 {%- assign bikes = collections.products | in_category: "bikes", lang -%}
 {%- for b in bikes %}{% if b.data.status == "announced" %}{% assign gravel = b %}{% endif %}{% endfor -%}
 
-{% include "partials/pass-hero.liquid", heading: "Quietly fast.", intro: C.usp, frameset_image: "/assets/img/web/vent-master-side-2000.jpg", frameset_width: 1536, frameset_height: 1024, hide_mark: true %}
+{% include "partials/pass-hero.liquid", heading: "Quietly fast.", intro: C.usp, frameset_image: "/assets/img/web/vent-colour-slate-blue-1.jpg", frameset_width: 2752, frameset_height: 1536, hide_mark: true %}
 
 <section class="sec">
   <div class="wrap g">

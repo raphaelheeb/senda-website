@@ -1006,12 +1006,7 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
   inset: 0;
   background: linear-gradient(35deg, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.44) 25%, transparent 62%);
 }
-.hero4--frameset .hero4__image {
-  height: auto;
-  min-height: 0;
-  aspect-ratio: 1536 / 874;
-  object-position: center bottom;
-}
+.hero4--frameset .hero4__image { min-height: 0; object-position: center; }
 
 /* Detail strip: images flush, scroll sideways */
 .strip { background: var(--paper); padding-bottom: var(--section); }
@@ -1075,6 +1070,7 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
   .duo__inner { padding: var(--s-5) var(--margin) var(--section); }
   .hero4__image { height: 78vh; min-height: 0; object-position: 62% center; }
   .hero4__mark { top: var(--margin); bottom: auto; }
+  .hero4--frameset .hero4__image { object-position: 47% center; }
   .hero4--frameset .hero4__usp { white-space: normal; }
   .cover--fit { background: var(--ink); }
   .cover--fit::after { content: none; }
