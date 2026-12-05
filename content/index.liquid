@@ -122,7 +122,10 @@ de:
 <section class="duo duo--wheels">
   <div class="duo__text">
     <div class="duo__inner">
-      <img class="duo__wordmark" src="/assets/logo/orma-master-31-black.svg" width="1980" height="350" alt="ORMA" loading="lazy">
+      <p class="orma-mark orma-mark--display">
+        <span class="orma-mark__word">{% include "partials/orma-wordmark.liquid" %}</span>
+        <span class="orma-mark__by">{{ t.product.orma_by }}</span>
+      </p>
       <h2 class="h2">{{ C.orma_title }}</h2>
       <p class="sec__text">{{ C.orma_text }}</p>
       <div class="actions">

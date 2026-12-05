@@ -206,11 +206,10 @@ button, input, select { font: inherit; color: inherit; }
 
 /* ---------- ORMA: endorsed sub-brand ---------- */
 .orma-mark { display: inline-flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; }
-/* ORMA wordmark (option 2, Micha 18.11.2026): an SVG in currentColor, so it follows light and dark backgrounds */
 .orma-mark__word { display: block; line-height: 0; color: var(--ink); }
-.orma-logo { display: block; height: 15px; width: auto; }
+.orma-logo { display: block; height: 20px; width: auto; }
 .orma-mark__by { font: 400 var(--t-label)/1.4 var(--mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); }
-.orma-mark--small .orma-logo { height: 11px; }
+.orma-mark--small .orma-logo { height: 15px; }
 .orma-feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gutter) clamp(32px, 6vw, 110px); align-items: center; }
 .orma-feature__facts { margin-top: var(--s-5); padding-top: var(--s-3); border-top: 1px solid var(--line); display: grid; gap: 10px; }
 .orma-feature__price { font-size: var(--t-h3); letter-spacing: var(--track-h3); }
@@ -752,7 +751,7 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 .sketch-specs dd { margin-top: 4px; font-size: var(--t-h3); color: var(--ink); }
 .blur { display: inline-block; filter: blur(7px); user-select: none; }
 @media (max-width: 900px) { .sketch-stage figcaption { grid-template-columns: 1fr; } .sketch-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.page-head .orma-logo { height: 22px; }
+.page-head .orma-logo { height: 29px; }
 #made .frame { margin-top: var(--s-5); }
 
 /* ---------- Thank-you screen ---------- */
@@ -1106,17 +1105,26 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
   padding-block: var(--wheels-padding);
 }
 .duo--wheels .duo__media img { padding: clamp(24px, 3vw, 56px); }
-.duo__wordmark {
-  width: clamp(420px, 35vw, 560px);
-  margin-bottom: clamp(32px, 4vw, 56px);
+.orma-mark--display {
+  max-width: 100%;
+  align-items: flex-end;
+  flex-wrap: nowrap;
   margin-left: calc(var(--t-h2) * -0.05);
+}
+.duo--wheels .orma-mark--display { margin-bottom: clamp(32px, 4vw, 56px); }
+.orma-mark--display .orma-mark__word { min-width: 0; }
+.orma-mark--display .orma-logo {
+  width: clamp(260px, 25vw, 400px);
+  height: auto;
   transform: translateX(-4.1%);
 }
+.orma-mark--display .orma-mark__by { margin-bottom: clamp(2px, 0.4vw, 7px); white-space: nowrap; }
 @media (min-width: 761px) {
   .duo--wheels { min-height: calc(clamp(616px, 46vw + 96px, 856px) + 2 * var(--wheels-padding)); }
 }
 @media (max-width: 760px) {
   .duo--wheels .duo__inner { padding-bottom: calc(var(--section) + var(--s-2)); }
+  .orma-mark--display .orma-logo { width: clamp(175px, 55vw, 260px); }
 }
 .gravel-frame-underlay { opacity: 0.18; }
 
@@ -1200,7 +1208,6 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 .stage:has(+ .sec--grey, + .sec--line) { padding-bottom: 0; }
 /* v4: ORMA page head, About figures and principles */
 .orma-head__mark { display: flex; margin-bottom: var(--s-4); }
-.orma-head__mark .orma-mark__word svg { height: 18px; width: auto; }
 .figs--below { margin-top: var(--s-6); }
 .principles4 { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
 .principles4 p { margin-top: 8px; font-size: var(--t-lead); color: var(--ink-mid); max-width: 34em; }
