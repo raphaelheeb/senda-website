@@ -45,8 +45,10 @@ layout: layouts/base.liquid
 
 {% assign vent_overview = false %}
 {% if orderKey == "vent" %}{% assign vent_overview = true %}{% endif %}
+{% assign overview_image = heroImage | default: image %}
+{% assign overview_alt = L.heroAlt | default: heroAlt | default: alt_ %}
 {% capture stage_image %}
-  <div class="{% if sketch %}wrap{% else %}stage4__image{% if vent_overview %} stage4__image--vent{% endif %}{% endif %}">
+  <div class="{% if sketch %}wrap{% else %}stage4__image{% if vent_overview and heroImage == nil %} stage4__image--vent{% endif %}{% endif %}">
     {% if sketch %}
     <figure class="sketch-stage" data-draw>
       {% include sketch %}
@@ -56,7 +58,7 @@ layout: layouts/base.liquid
       </figcaption>
     </figure>
     {% else %}
-    {% include "partials/frame.liquid", img: image, ratio: "hero", pos: imagePosition, alt: alt_ %}
+    {% include "partials/frame.liquid", img: overview_image, ratio: "hero", pos: imagePosition, alt: overview_alt %}
     {% endif %}
   </div>
 {% endcapture %}
