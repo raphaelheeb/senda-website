@@ -39,13 +39,13 @@
 <form class="buy__actions js-signup" data-list="{{ list | default: 'senda' }}" data-states="announced" novalidate>
   <label class="visually-hidden" for="notify-email">{{ t.signup.email }}</label>
   <input class="field" id="notify-email" name="email" type="email" placeholder="{{ t.signup.placeholder }}" autocomplete="email">
-  <button class="btn" type="submit">{{ t.signup.notify }}</button>
+  <button class="btn btn--solid" type="submit">{{ t.signup.notify }}</button>
   <label class="consent"><input type="checkbox" name="consent"> {{ t.signup.notify_consent }}</label>
   <p class="form-msg" role="status" aria-live="polite"></p>
 </form>
 <div class="buy__actions" data-states="preorder">
-  {% if configureUrl %}<a class="btn" href="{{ configureUrl | lurl: lang }}">{% if type == "bike" %}{{ t.buy.configure }}{% else %}{{ t.buy.order }}{% endif %}</a>{% endif %}
+  {% if configureUrl %}<a class="btn btn--solid" href="{{ configureUrl | lurl: lang }}">{% if type == "bike" %}{{ t.buy.configure }}{% else %}{{ t.buy.order }}{% endif %}</a>{% endif %}
 </div>
 <div class="buy__actions" data-states="available">
-  <button class="btn" type="button">{{ t.buy.order }}</button>
+  <button class="btn btn--solid" type="button">{{ t.buy.order }}</button>
 </div>

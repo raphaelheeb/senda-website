@@ -44,7 +44,7 @@ hideSignup: true
         </details>
 
         <div class="config__next">
-          <button class="btn" type="button" data-go="details">{{ c.continue }}</button>
+          <button class="btn btn--solid" type="button" data-go="details">{{ c.continue }}</button>
         </div>
       </div>
 
@@ -68,7 +68,7 @@ hideSignup: true
 
 <div class="order-bar" data-order-bar hidden>
   <div><span class="order-bar__label">{{ c.total }}</span> <strong data-bar-total></strong></div>
-  <button class="btn btn--small" type="button" data-go="details">{{ c.continue }}</button>
+  <button class="btn btn--small btn--solid" type="button" data-go="details">{{ c.continue }}</button>
 </div>
 
 <script id="order-config" type="application/json">{{ configurator | json }}</script>

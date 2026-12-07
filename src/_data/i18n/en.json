@@ -396,5 +396,6 @@
     "card": "Reserve free of charge. {price}",
     "note_vent_full": "Second series, at list price. Reserving is free and not binding. If a place in the first series becomes free, you move up in the order received. The order confirmation with the payment request can come at any time. You then have {days} days to confirm with the {percent}% deposit; otherwise the reservation lapses.",
     "note_momentum_full": "List price. Reserving is free and not binding. If one of the first {limit} places becomes free, you move up in the order received. The order confirmation with the payment request can come at any time. You then have {days} days to confirm by paying the invoice; otherwise the reservation lapses."
-  }
+  },
+  "visual": "Visualisation"
 }

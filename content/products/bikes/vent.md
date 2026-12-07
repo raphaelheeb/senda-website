@@ -30,12 +30,12 @@ kits:
     items: ["Top-tier electronic groupset", "ORMA Momentum 45 wheelset", "ORMA one-piece aero bar", "ORMA saddle, carbon rails"]
 image: /assets/img/web/vent-master-side-2000.jpg
 heroImage:
-  src: /assets/img/web/vent-hero-champagne.jpg
+  src: /assets/img/web/vent-hero-champagne-2000.jpg
   small: /assets/img/web/vent-hero-champagne-1000.jpg
-  width: 2511
-  height: 1398
+  width: 2000
+  height: 1114
 heroAlt: Studio side view of the SENDA Vent in Champagne Silver
-coloursImage: /assets/img/web/vent-colour-black-1.jpg
+coloursImage: /assets/img/web/vent-colour-black-1-2000.jpg
 coloursImageFinish: Black
 imagePosition: center 62%
 alt: SENDA Vent in Slate Blue with ORMA Momentum wheels, in front of a concrete wall
@@ -58,20 +58,20 @@ storyAlt: Side view of the SENDA Vent in Dusky Rose
 closeups:
   - ["/assets/img/web/vent-studio-rose-2000.jpg", "Complete SENDA Vent in Dusky Rose"]
   - ["/assets/img/web/detail-slate-headtube-1000.jpg", "Head tube in Slate Blue with the copper S"]
-  - ["/assets/img/web/vent-colour-champagne-3.jpg", "Full frameset in Champagne Silver"]
-  - ["/assets/img/web/vent-colour-black-1.jpg", "Head tube and top tube in Black"]
+  - ["/assets/img/web/vent-colour-champagne-3-1000.jpg", "Full frameset in Champagne Silver"]
+  - ["/assets/img/web/vent-colour-black-1-1000.jpg", "Head tube and top tube in Black"]
   - ["/assets/img/web/vent-studio-set-blue-2000.jpg", "Complete SENDA Vent in Slate Blue"]
-  - ["/assets/img/web/vent-colour-champagne-2.jpg", "Head tube close-up in Champagne Silver"]
-  - ["/assets/img/web/vent-colour-black-2.jpg", "Full frameset in Black"]
-  - ["/assets/img/web/vent-colour-dusky-rose-1.jpg", "Head tube close-up in Dusky Rose"]
+  - ["/assets/img/web/vent-colour-champagne-2-1000.jpg", "Head tube close-up in Champagne Silver"]
+  - ["/assets/img/web/vent-colour-black-2-1000.jpg", "Full frameset in Black"]
+  - ["/assets/img/web/vent-colour-dusky-rose-1-1000.jpg", "Head tube close-up in Dusky Rose"]
   - ["/assets/img/web/vent-studio-black-2000.jpg", "Complete SENDA Vent in Black"]
-  - ["/assets/img/web/vent-colour-slate-blue-3.jpg", "Head tube close-up in Slate Blue"]
+  - ["/assets/img/web/vent-colour-slate-blue-3-1000.jpg", "Head tube close-up in Slate Blue"]
   - ["/assets/img/web/detail-rose-frame-1000.jpg", "Frame in Dusky Rose, satin"]
   - ["/assets/img/web/detail-vent-lettering-1000.jpg", "VENT lettering on the top tube in Slate Blue"]
-  - ["/assets/img/web/vent-colour-champagne-1.jpg", "Head tube and top tube in Champagne Silver"]
-  - ["/assets/img/web/vent-colour-slate-blue-2.jpg", "Full frameset in Slate Blue"]
+  - ["/assets/img/web/vent-colour-champagne-1-1000.jpg", "Head tube and top tube in Champagne Silver"]
+  - ["/assets/img/web/vent-colour-slate-blue-2-1000.jpg", "Full frameset in Slate Blue"]
   - ["/assets/img/web/frame-black-detail-1000.jpg", "Frame detail in Black, glossy"]
-  - ["/assets/img/web/vent-colour-slate-blue-1.jpg", "Head tube and top tube in Slate Blue"]
+  - ["/assets/img/web/vent-colour-slate-blue-1-1000.jpg", "Head tube and top tube in Slate Blue"]
 momentImage: /assets/img/web/rider-rose-alps-2000.jpg
 momentAlt: A rider with her SENDA Vent in Dusky Rose at the roadside of an Alpine pass
 geometrySource: All values in mm unless stated.

@@ -395,5 +395,6 @@
     "card": "Kostenlos reservieren. {price}",
     "note_vent_full": "Zweite Serie, zum Listenpreis. Die Reservation ist kostenlos und unverbindlich. Wird ein Platz in der ersten Serie frei, rückst Du in der Reihenfolge des Eingangs nach. Die Auftragsbestätigung mit der Zahlungsaufforderung kann jederzeit kommen. Danach hast Du {days} Tage Zeit, mit der Anzahlung von {percent} % zu bestätigen; sonst verfällt die Reservation.",
     "note_momentum_full": "Listenpreis. Die Reservation ist kostenlos und unverbindlich. Wird einer der ersten {limit} Plätze frei, rückst Du in der Reihenfolge des Eingangs nach. Die Auftragsbestätigung mit der Zahlungsaufforderung kann jederzeit kommen. Danach hast Du {days} Tage Zeit, mit der Zahlung der Rechnung zu bestätigen; sonst verfällt die Reservation."
-  }
+  },
+  "visual": "Visualisierung"
 }

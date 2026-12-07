@@ -10,7 +10,7 @@ en:
   vent_title: SENDA Vent
   vent_text: Our allround race bike. A 780 g carbon frame on ORMA carbon wheels, set up to your position.
   vent_link: Discover SENDA Vent
-  vent_alt: Side view of the Slate Blue SENDA Vent against a concrete wall
+  vent_alt: SENDA Vent in Slate Blue in a sunlit courtyard between office buildings
   detail_title: Considered in every detail.
   detail_text: Four finishes we designed ourselves, each with the copper S on the head tube.
   detail_alts:
@@ -44,7 +44,7 @@ de:
   vent_title: SENDA Vent
   vent_text: Unser Allround-Rennvelo. Ein 780 g leichter Carbonrahmen auf ORMA Carbon-Laufrädern, auf Deine Position abgestimmt.
   vent_link: SENDA Vent entdecken
-  vent_alt: SENDA Vent in Slate Blue in der Seitenansicht vor einer Betonwand
+  vent_alt: SENDA Vent in Slate Blue in einem sonnigen Hof zwischen Bürogebäuden
   detail_title: Bis ins Detail durchdacht.
   detail_text: Vier Farben, die wir selbst gestaltet haben, jede mit dem kupferfarbenen S am Steuerrohr.
   detail_alts:
@@ -91,7 +91,7 @@ de:
 </section>
 
 <figure class="bleed">
-  <img src="/assets/img/web/vent-home-side-1536.jpg" srcset="/assets/img/web/vent-home-side-1000.jpg 1000w, /assets/img/web/vent-home-side-1536.jpg 1536w" sizes="100vw" width="1536" height="1024" alt="{{ C.vent_alt }}" loading="lazy">
+  <img src="/assets/img/web/vent-arch-court-2000.jpg" srcset="/assets/img/web/vent-arch-court-1000.jpg 1000w, /assets/img/web/vent-arch-court-2000.jpg 1376w" sizes="100vw" width="1376" height="768" alt="{{ C.vent_alt }}" loading="lazy">
 </figure>
 
 <section class="sec sec--tight-bottom home-details">
@@ -102,7 +102,7 @@ de:
 </section>
 <section class="strip" aria-label="{{ C.detail_title }}">
   <div class="strip__track" data-strip tabindex="0">
-    {% assign detail_images = "detail-slate-headtube-1000.jpg,vent-slate-blue-junction.png,vent-colour-slate-blue-1.jpg,detail-vent-lettering-1000.jpg,vent-colour-slate-blue-2.jpg,vent-deep-section-rim.png,vent-colour-slate-blue-3.jpg" | split: "," %}
+    {% assign detail_images = "detail-slate-headtube-1000.jpg,vent-slate-blue-junction-1000.jpg,vent-colour-slate-blue-1-1000.jpg,detail-vent-lettering-1000.jpg,vent-colour-slate-blue-2-1000.jpg,vent-deep-section-rim-1000.jpg,vent-colour-slate-blue-3-1000.jpg" | split: "," %}
     {% for image in detail_images %}<img src="/assets/img/web/{{ image }}" alt="{{ C.detail_alts[forloop.index0] }}" loading="lazy">{% endfor %}
   </div>
   <div class="wrap strip__nav"><button type="button" class="strip__btn" data-strip-prev aria-label="{{ t.a11y.prev | default: 'Previous' }}">←</button><button type="button" class="strip__btn" data-strip-next aria-label="{{ t.a11y.next | default: 'Next' }}">→</button></div>
@@ -114,7 +114,7 @@ de:
     <div class="tab-a">
       <h2 class="h2 home-claim">{{ C.fit_title }}</h2>
       <p class="sec__text">{{ C.fit_text }}</p>
-      <a class="btn btn--light" href="{{ '/bikes/vent/configure/' | lurl: lang }}">{{ t.buy.configure_vent }}</a>
+      <a class="btn btn--light btn--solid" href="{{ '/bikes/vent/configure/' | lurl: lang }}">{{ t.buy.configure_vent }}</a>
     </div>
   </div>
 </section>
@@ -133,7 +133,7 @@ de:
       </div>
     </div>
   </div>
-  <div class="duo__media duo__media--contain"><img src="/assets/img/web/orma-30h-exact-overlay.png" width="1516" height="1038" alt="{{ C.orma_alt }}" loading="lazy"></div>
+  <div class="duo__media duo__media--contain"><img src="/assets/img/web/orma-30h-exact-overlay-2000.jpg" srcset="/assets/img/web/orma-30h-exact-overlay-1000.jpg 1000w, /assets/img/web/orma-30h-exact-overlay-2000.jpg 1516w" sizes="(max-width: 760px) 100vw, 50vw" width="1516" height="1038" alt="{{ C.orma_alt }}" loading="lazy"><span class="micro media-note">{{ t.visual }}</span></div>
 </section>
 
 <section class="cover cover--furka" aria-labelledby="swiss-title">

@@ -78,7 +78,7 @@ de:
     <h2 class="h2">{{ C.made_title }}</h2>
     <p class="sec__text">{{ C.made_text }}</p>
   </div></div>
-  <div class="duo__media"><img src="/assets/img/web/vent-about-courtyard.jpg" width="1376" height="768" style="object-position: 25% center" alt="{{ C.made_alt }}" loading="lazy"></div>
+  <div class="duo__media"><img src="/assets/img/web/vent-about-courtyard-2000.jpg" srcset="/assets/img/web/vent-about-courtyard-1000.jpg 1000w, /assets/img/web/vent-about-courtyard-2000.jpg 1376w" sizes="(max-width: 760px) 100vw, 50vw" width="1376" height="768" style="object-position: 25% center" alt="{{ C.made_alt }}" loading="lazy"></div>
 </section>
 
 <section class="sec" id="engineering">
@@ -94,7 +94,7 @@ de:
 </section>
 
 <section class="sec sec--grey">
-  <div class="wrap g g--reverse">
+  <div class="wrap g">
     <h2 class="h2 tab-a">{{ C.principles_title }}</h2>
     <ul class="tab-b tab-b--wide principles4">
       {% for p in C.principles %}<li><h3 class="h3">{{ p[0] }}</h3><p>{{ p[1] }}</p></li>
@@ -114,7 +114,7 @@ de:
 
 {% unless env.production %}
 <section class="sec sec--grey draft" id="partners" data-draft="Not in launch: partners to confirm">
-  <div class="wrap g g--reverse">
+  <div class="wrap g">
     <h2 class="h2 tab-a">{{ C.partners_title }}</h2>
     <div class="tab-b"><p class="sec__text">{{ C.partners_text }}</p></div>
   </div>

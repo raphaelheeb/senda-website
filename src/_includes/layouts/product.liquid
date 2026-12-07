@@ -27,7 +27,7 @@ layout: layouts/base.liquid
 {% if type == "bike" %}
 <nav class="subbar{% if orderKey == 'vent' %} subbar--action-visible{% endif %}" aria-label="{{ title }}">
   <div class="wrap subbar__inner">
-    <a class="subbar__name" href="#overview">{{ title }}</a>
+    <span class="subbar__id"><a class="subbar__name" href="#overview">{{ title }}</a>{% if orderKey %}<span class="subbar__price">{% include "partials/offer.liquid", key: orderKey, bare: true %}</span>{% endif %}</span>
     <span class="subbar__links">
       <a href="#overview">{{ t.product.overview }}</a>
       {% unless status == "announced" %}<a href="#colours">{{ t.product.colours }}</a>{% endunless %}
@@ -36,9 +36,9 @@ layout: layouts/base.liquid
       {% if faq_ %}<a href="#faq">{{ t.product.faq }}</a>{% endif %}
     </span>
     <span class="subbar__action">
-      <a class="btn btn--small" href="#buy" data-states="announced">{{ t.product.notify }}</a>
-      <a class="btn btn--small" href="{% if configureUrl %}{{ configureHref }}{% else %}#buy{% endif %}" data-states="preorder">{{ t.product.configure }}</a>
-      <a class="btn btn--small" href="#buy" data-states="available">{{ t.product.order }}</a>
+      <a class="btn btn--small btn--solid" href="#buy" data-states="announced">{{ t.product.notify }}</a>
+      <a class="btn btn--small btn--solid" href="{% if configureUrl %}{{ configureHref }}{% else %}#buy{% endif %}" data-states="preorder">{{ t.product.configure }}</a>
+      <a class="btn btn--small btn--solid" href="#buy" data-states="available">{{ t.product.order }}</a>
     </span>
   </div>
 </nav>
@@ -243,7 +243,7 @@ layout: layouts/base.liquid
         <table class="table table--v4 table--builds">
           <tbody>{% for g in configurator.vent.groupsets %}{% if configurator.vent.earlyBird.full %}{% assign gp = g.price %}{% else %}{% assign gp = g.price | minus: configurator.vent.earlyBird.discount %}{% endif %}<tr><th>{{ g.label }}</th><td>CHF {{ gp | chf }}{% if g.powermeter %}<span>{{ t.product.with_pm | fill: "price", g.powermeter }}</span>{% endif %}</td></tr>{% endfor %}</tbody>
         </table>
-        <a class="btn" href="{{ configureHref }}">{{ t.buy.configure }}</a>
+        <a class="btn btn--solid" href="{{ configureHref }}">{{ t.buy.configure }}</a>
       </div>
     </div>
   </div>

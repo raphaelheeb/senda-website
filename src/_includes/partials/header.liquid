@@ -1,6 +1,8 @@
 {%- if configurator.mode == "reserve" -%}{%- assign header_cta = t.reserve.header -%}{%- else -%}{%- assign header_cta = t.header.order_now -%}{%- endif -%}
 {%- assign outlined_header_cta = false -%}
 {%- assign vent_url = '/bikes/vent/' | lurl: lang -%}
+{%- assign cta_url = '/bikes/vent/configure/' | lurl: lang -%}
+{%- if page.url contains '/wheelsets/' or page.url contains '/orma/' -%}{%- assign cta_url = '/wheelsets/orma-momentum/configure/' | lurl: lang -%}{%- endif -%}
 {%- if page.url == '/' or page.url == '/de/' -%}
   {%- assign header_cta = t.header.configure_now -%}
   {%- assign outlined_header_cta = true -%}
@@ -16,7 +18,7 @@
     <div class="header-tools">
       {% assign other = page.url | alt_url: lang, collections.all %}
       <span class="lang">{% if lang == "de" %}<span aria-current="true">DE</span> / <a href="{{ other }}" lang="en" hreflang="en">EN</a>{% else %}<a href="{{ other }}" lang="de" hreflang="de">DE</a> / <span aria-current="true">EN</span>{% endif %}</span>
-      <a class="header-cta{% if outlined_header_cta %} header-cta--outline{% endif %}" href="{{ '/bikes/vent/configure/' | lurl: lang }}">{{ header_cta }}</a>
+      <a class="header-cta{% if outlined_header_cta %} header-cta--outline{% endif %}" href="{{ cta_url }}">{{ header_cta }}</a>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="{{ t.a11y.menu }}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
       </button>
@@ -28,7 +30,7 @@
   {% for item in site.nav %}{% assign skip = item.hidden %}{% if item.draft and env.production %}{% assign skip = true %}{% endif %}{% unless skip %}{% assign go = item.go | default: item.url %}<a class="drawer__main" href="{{ go | lurl: lang }}">{{ t.nav[item.url] | default: item.label }}</a>{% endunless %}{% endfor %}
   <div class="drawer__secondary">
     <a href="{{ other }}" lang="{{ t.other.code }}">{{ t.other.name }}</a>
-    <a href="{{ '/bikes/vent/configure/' | lurl: lang }}">{{ header_cta }}</a>
+    <a href="{{ cta_url }}">{{ header_cta }}</a>
     <a href="#newsletter">{{ t.header.join }}</a>
   </div>
 </div>

@@ -6,7 +6,7 @@ title: Wheelsets
 category: wheelsets
 orma: true
 cols: 2
-standardImage: /assets/img/web/orma-30h-satin-silver-refined.png
+standardImage: /assets/img/web/orma-30h-satin-silver-refined-2000.jpg
 en:
   title: Wheelsets
   intro: Carbon wheels tested alongside our bikes, and made for most disc-brake road bikes.
