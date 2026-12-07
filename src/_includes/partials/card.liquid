@@ -5,5 +5,5 @@
 <a class="tile" href="{{ p.url }}">
   {% include "partials/frame.liquid", img: thumb, ratio: cr, contain: p.data.imageContain, pos: cpos, alt: pd.alt | default: p.data.alt, label: p.data.imageLabel %}
   <span class="tile__name">{{ p.data.title }}</span>
-  <span class="tile__note">{% case p.data.status %}{% when "announced" %}{{ pd.tileNote | default: p.data.tileNote }}{% when "preorder" %}{% assign cprice = pd.price | default: p.data.price %}{{ t.card.order_now | fill: "price", cprice }}{% else %}{{ pd.price | default: p.data.price }}{% endcase %}</span>
+  <span class="tile__note">{% case p.data.status %}{% when "announced" %}{{ pd.tileNote | default: p.data.tileNote }}{% when "preorder" %}{% assign cprice = pd.price | default: p.data.price %}{% if configurator.mode == "reserve" %}{{ t.reserve.card | fill: "price", cprice }}{% else %}{{ t.card.order_now | fill: "price", cprice }}{% endif %}{% else %}{{ pd.price | default: p.data.price }}{% endcase %}</span>
 </a>

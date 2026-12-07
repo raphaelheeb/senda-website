@@ -10,6 +10,7 @@ description: Choose rim depth front and rear and the freehub for your ORMA Momen
 hideSignup: true
 ---
 {%- assign m = configurator.momentum -%}
+{%- assign reserve_ = false -%}{%- if configurator.mode == "reserve" -%}{%- assign reserve_ = true -%}{%- endif -%}
 {%- assign c = t.config -%}
 <div class="wrap order-page">
   <nav class="crumbs" aria-label="{{ t.a11y.breadcrumb }}"><a href="{{ '/wheelsets/' | lurl: lang }}">{{ t.nav["/wheelsets/"] }}</a><span>/</span><a href="{{ '/wheelsets/orma-momentum/' | lurl: lang }}">{{ m.name }}</a><span>/</span><span>{{ c.crumb_order }}</span></nav>
@@ -49,11 +50,16 @@ hideSignup: true
 
       <div class="config__details" hidden>
         <button class="back" type="button" data-go="build">{{ c.back_wheels }}</button>
+        {%- if reserve_ -%}
+        {%- assign rnote = t.reserve.note_momentum | fill: "days", configurator.reserve.window -%}
+        {% include "partials/order-details.liquid", submitLabel: t.reserve.submit, termsNote: t.reserve.terms_note, note: rnote %}
+        {%- else -%}
         {% include "partials/order-details.liquid", submitLabel: c.place_order, termsNote: c.terms_momentum %}
+        {%- endif -%}
       </div>
     </div>
 
-    {% include "partials/order-summary.liquid", productName: m.name, image: "/assets/img/web/orma-momentum-pair-1000.jpg", terms: c.summary_momentum %}
+    {% include "partials/order-summary.liquid", productName: m.name, image: "/assets/img/web/orma-momentum-pair-1000.jpg", terms: c.summary_momentum, reserveTerms: t.reserve.summary %}
   </form>
 
   {% include "partials/order-done.liquid" %}

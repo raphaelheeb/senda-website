@@ -15,6 +15,7 @@
   </div>
   {%- capture termsA -%}<a href="{{ '/terms/' | lurl: lang }}" target="_blank">{{ dd.terms_link }}</a>{%- endcapture -%}
   {%- capture privacyA -%}<a href="/legal/privacy.html" target="_blank">{{ dd.privacy_link }}</a>{%- endcapture -%}
+  {% if note %}<p class="order-note mt-3">{{ note }}</p>{% endif %}
   <label class="consent mt-3"><input type="checkbox" name="terms" required> <span>{{ dd.accept | fill: "terms", termsA, "privacy", privacyA }} {{ termsNote }}</span></label>
   <label class="consent mt-2"><input type="checkbox" name="newsletter"> <span>{{ dd.newsletter }}</span></label>
   <div class="cf-turnstile mt-3" data-sitekey="{{ site.turnstileSiteKey }}" data-appearance="interaction-only" data-size="flexible" data-language="{{ lang | default: 'en' }}"></div>

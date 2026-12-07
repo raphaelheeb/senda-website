@@ -1164,3 +1164,5 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 :root { --section-air: clamp(72px, 12.2vw, 176px); }
 :is(.hero4, .bleed, .cover, .arc-band) + .sec { padding-top: var(--section-air); }
 .sec:not(.sec--tight-bottom):has(+ :is(.bleed, .cover)) { padding-bottom: var(--section-air); }
+/* Reservation note above the consent box */
+.order-note { font-size: 15px; line-height: 1.55; color: var(--ink-mid); max-width: 38em; padding-left: 12px; border-left: 2px solid var(--ink); }

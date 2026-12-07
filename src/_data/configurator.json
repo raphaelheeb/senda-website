@@ -12,6 +12,13 @@
     "included": true
   },
   "orderEmail": "info@sendabikes.com",
+  "mode": "reserve",
+  "reserve": {
+    "_comment": "mode \"reserve\": free, non-binding reservations; the payment request follows later. Switch mode to \"order\" once SENDA GmbH takes binding orders.",
+    "series": 20,
+    "payBy": "2027-01-31",
+    "window": 14
+  },
   "vent": {
     "name": "SENDA Vent",
     "code": "VENT",

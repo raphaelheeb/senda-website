@@ -315,6 +315,26 @@
       "your_order": "Your order",
       "contact": "Questions, wishes or a fitting: write to {email}. We answer within one working day.",
       "sign": "Your SENDA Team"
+    },
+    "reserve": {
+      "submit": "Reserve without payment",
+      "terms_note": "I understand that this reservation is free and not binding for either side.",
+      "note_vent": "First series: {series} frames, numbered. Reserving is free and not binding. The order confirmation with the payment request can come at any time, at the latest by the end of January 2027. You then have {days} days to confirm with the {percent}% deposit; otherwise the reservation lapses.",
+      "note_momentum": "Reserving is free and not binding. The order confirmation with the payment request can come at any time, at the latest by the end of January 2027. You then have {days} days to confirm by paying the invoice; otherwise the reservation lapses.",
+      "summary": "Free reservation. Delivery from early March 2027.",
+      "buy_vent": "Reserve free of charge. First series of {series} frames, delivery {delivery}.",
+      "buy_momentum": "Reserve free of charge. Delivery {delivery}.",
+      "header": "Reserve",
+      "sending": "Sending your reservation…",
+      "failed": "The reservation could not be sent.",
+      "accept_terms": "Please accept the reservation terms.",
+      "done_title": "Thank you, {first}. Your reservation is in.",
+      "done_now_text": "Your reservation confirmation is on its way to {email}. Reservation number {number}.",
+      "done_confirm": "By the end of January 2027 at the latest",
+      "done_confirm_vent": "We send you the order confirmation with the payment request for the deposit of {deposit}. You then have {days} days to confirm; until then nothing is binding.",
+      "done_confirm_momentum": "We send you the order confirmation with the invoice of {total}. You then have {days} days to confirm; until then nothing is binding.",
+      "pay_line": "Free reservation. Later: deposit {deposit}, balance {balance} before final assembly.",
+      "card": "Reserve free of charge. {price}"
     }
   },
   "notfound": {
@@ -345,5 +365,25 @@
   "home": {},
   "tile": {
     "notify": "Be notified"
+  },
+  "reserve": {
+    "submit": "Reserve without payment",
+    "terms_note": "I understand that this reservation is free and not binding for either side.",
+    "note_vent": "First series: {series} frames, numbered. Reserving is free and not binding. The order confirmation with the payment request can come at any time, at the latest by the end of January 2027. You then have {days} days to confirm with the {percent}% deposit; otherwise the reservation lapses.",
+    "note_momentum": "Reserving is free and not binding. The order confirmation with the payment request can come at any time, at the latest by the end of January 2027. You then have {days} days to confirm by paying the invoice; otherwise the reservation lapses.",
+    "summary": "Free reservation. Delivery from early March 2027.",
+    "buy_vent": "Reserve free of charge. First series of {series} frames, delivery {delivery}.",
+    "buy_momentum": "Reserve free of charge. Delivery {delivery}.",
+    "header": "Reserve",
+    "sending": "Sending your reservation…",
+    "failed": "The reservation could not be sent.",
+    "accept_terms": "Please accept the reservation terms.",
+    "done_title": "Thank you, {first}. Your reservation is in.",
+    "done_now_text": "Your reservation confirmation is on its way to {email}. Reservation number {number}.",
+    "done_confirm": "By the end of January 2027 at the latest",
+    "done_confirm_vent": "We send you the order confirmation with the payment request for the deposit of {deposit}. You then have {days} days to confirm; until then nothing is binding.",
+    "done_confirm_momentum": "We send you the order confirmation with the invoice of {total}. You then have {days} days to confirm; until then nothing is binding.",
+    "pay_line": "Free reservation. Later: deposit {deposit}, balance {balance} before final assembly.",
+    "card": "Reserve free of charge. {price}"
   }
 }

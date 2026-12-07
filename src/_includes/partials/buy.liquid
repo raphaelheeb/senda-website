@@ -26,7 +26,7 @@
   </div>
   <div data-states="preorder">
     {% if orderKey %}{% include "partials/offer.liquid", key: orderKey %}{% else %}<p class="buy__price">{{ price_ }}{% if priceNote_ %} <span class="tiny">{{ priceNote_ }}</span>{% endif %}</p>{% endif %}
-    <p class="buy__note">{% if orderKey == "vent" %}{{ t.buy.vent_note | fill: "delivery", delivery_ }}{% elsif orderKey == "momentum" %}{{ t.buy.momentum_note | fill: "delivery", delivery_ }}{% else %}{{ t.buy.delivery_note | fill: "delivery", delivery_ }}{% endif %}</p>
+    <p class="buy__note">{% if configurator.mode == "reserve" and orderKey == "vent" %}{{ t.reserve.buy_vent | fill: "series", configurator.reserve.series, "delivery", delivery_ }}{% elsif configurator.mode == "reserve" and orderKey == "momentum" %}{{ t.reserve.buy_momentum | fill: "delivery", delivery_ }}{% elsif orderKey == "vent" %}{{ t.buy.vent_note | fill: "delivery", delivery_ }}{% elsif orderKey == "momentum" %}{{ t.buy.momentum_note | fill: "delivery", delivery_ }}{% else %}{{ t.buy.delivery_note | fill: "delivery", delivery_ }}{% endif %}</p>
   </div>
   <div data-states="available">
     <p class="buy__price">{{ price_ }}{% if priceNote_ %} <span class="tiny">{{ priceNote_ }}</span>{% endif %}</p>

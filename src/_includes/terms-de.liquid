@@ -1,8 +1,14 @@
 {%- comment -%} German order terms. Keep in step with the English text in content/terms.liquid. {%- endcomment -%}
   <div class="prose" style="padding-bottom: var(--section)">
+    {% if configurator.mode == "reserve" %}
+    <h2>Reservationen</h2>
+    <p>Bis die Bestellung öffnet, nimmt sendabikes.com Reservationen entgegen. Eine Reservation ist kostenlos und für beide Seiten unverbindlich: Sie begründet keinen Kaufvertrag und keine Zahlungspflicht.</p>
+    <p>Reservationen werden in der Reihenfolge des Eingangs bestätigt. Die erste Serie des {{ configurator.vent.name }} umfasst {{ configurator.reserve.series }} Rahmen. SENDA sendet jeder Reservation jederzeit, spätestens Ende Januar 2027, eine Auftragsbestätigung mit Zahlungsaufforderung. Danach hast Du {{ configurator.reserve.window }} Tage Zeit, Deine Bestellung mit der Zahlung der Anzahlung ({{ configurator.vent.name }}) oder der Rechnung ({{ configurator.momentum.name }}) zu bestätigen. Zahlst Du innert dieser Frist nicht, verfällt die Reservation kostenlos. Der Kaufvertrag kommt mit Deiner Zahlung zustande, zu den folgenden Bedingungen; Verkäuferin ist dann die SENDA GmbH, Zürich.</p>
+    <p>Der Einführungspreis zum Zeitpunkt Deiner Reservation ist für diese Reservation garantiert.</p>
+    {% endif %}
+
     <h2>1. Verkäuferin und Geltungsbereich</h2>
-    <p>Bestellungen werden angenommen, verrechnet und ausgeliefert von der Studio Micha Gamper GmbH, Zürich, Schweiz, die SENDA Bikes und ORMA Produkte unter dem Namen SENDA verkauft («SENDA»), info@sendabikes.com. Diese Bedingungen gelten für jede Bestellung eines SENDA Bikes oder ORMA Produkts über sendabikes.com. Wir verkaufen an Privatkundinnen und Privatkunden mit Lieferadresse in der Schweiz.</p>
-    <p>SENDA kann den Vertrag mit allen Rechten, Pflichten und geleisteten Zahlungen auf die SENDA GmbH übertragen, sobald diese gegründet ist. Du wirst per E-Mail informiert; Deine Rechte aus diesen Bedingungen bleiben unverändert.</p>
+    <p>Bestellungen werden angenommen, verrechnet und ausgeliefert von der SENDA GmbH, Zürich, Schweiz («SENDA»), info@sendabikes.com. Diese Bedingungen gelten für jede Bestellung eines SENDA Bikes oder ORMA Produkts über sendabikes.com. Wir verkaufen an Privatkundinnen und Privatkunden mit Lieferadresse in der Schweiz.</p>
 
     <h2>2. Bestellung und Vertrag</h2>
     <p>Deine Bestellung ist ein verbindliches Angebot, die in der Zusammenfassung gezeigte Konfiguration zum gezeigten Preis zu kaufen. Der Vertrag kommt zustande, wenn SENDA die Bestellung schriftlich per E-Mail zusammen mit der Rechnung bestätigt. Die automatische Nachricht direkt nach Deiner Bestellung bestätigt nur den Eingang. SENDA kann eine Bestellung ablehnen, zum Beispiel wenn eine Konfiguration nicht gebaut werden kann; in diesem Fall ist nichts geschuldet.</p>
