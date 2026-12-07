@@ -167,7 +167,7 @@
   "config": {
     "title_vent": "SENDA Vent konfigurieren",
     "title_momentum": "ORMA Momentum bestellen",
-    "desc_vent": "Wähle Grösse, Farbe, Schaltgruppe, Laufräder, Cockpit und Reifen für Dein SENDA Vent. Verbindliche Bestellung mit 30 % Anzahlung auf Rechnung.",
+    "desc_vent": "Wähle Grösse, Farbe, Schaltgruppe, Laufräder, Cockpit und Reifen für Dein SENDA Vent.",
     "desc_momentum": "Wähle Felgenhöhe vorne und hinten und den Freilauf für Deinen ORMA Momentum. Volle Rechnung nach Bestellung.",
     "crumb_configure": "Konfigurieren",
     "crumb_order": "Bestellen",

@@ -167,7 +167,7 @@
   "config": {
     "title_vent": "Configure SENDA Vent",
     "title_momentum": "Order ORMA Momentum",
-    "desc_vent": "Choose size, colour, groupset, wheels, cockpit and tyres for your SENDA Vent. Binding order with a 30% deposit by invoice.",
+    "desc_vent": "Choose size, colour, groupset, wheels, cockpit and tyres for your SENDA Vent.",
     "desc_momentum": "Choose rim depth front and rear and the freehub for your ORMA Momentum wheelset. Invoiced in full.",
     "crumb_configure": "Configure",
     "crumb_order": "Order",

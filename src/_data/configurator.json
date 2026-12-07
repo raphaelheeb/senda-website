@@ -14,7 +14,7 @@
   "orderEmail": "info@sendabikes.com",
   "mode": "reserve",
   "reserve": {
-    "_comment": "mode \"reserve\": free, non-binding reservations; the payment request follows later. Switch mode to \"order\" once SENDA GmbH takes binding orders.",
+    "_comment": "mode \"reserve\": free, non-binding reservations; the payment request follows later. Switch mode to \"order\" once SENDA GmbH takes binding orders, and then also change the reservation FAQs (bikes.11tydata.json, service.liquid).",
     "series": 20,
     "payBy": "2027-01-31",
     "window": 14
