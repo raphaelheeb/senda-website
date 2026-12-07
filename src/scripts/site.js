@@ -310,10 +310,7 @@
         track.addEventListener("scrollend", recenter);
       });
     };
-    track.addEventListener("scrollend", function () {
-      recenter();
-      updateFinish();
-    });
+    track.addEventListener("scrollend", recenter);
     if ("IntersectionObserver" in window) {
       var observer = new IntersectionObserver(function (entries) {
         if (!entries[0].isIntersecting) return;
