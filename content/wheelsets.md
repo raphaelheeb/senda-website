@@ -6,7 +6,7 @@ title: Wheelsets
 category: wheelsets
 orma: true
 cols: 2
-standardImage: /assets/img/web/road-courtyard-orma-2000.jpg
+standardImage: /assets/img/web/orma-30h-satin-silver-refined.png
 en:
   title: Wheelsets
   intro: Carbon wheels tested alongside our bikes, and made for most disc-brake road bikes.
@@ -23,7 +23,7 @@ en:
   standard_title: Standard on every SENDA.
   standard_text: Every SENDA Vent rolls on ORMA Momentum. A wider ORMA wheelset for SENDA Gravel is in development.
   standard_link: Discover SENDA Vent
-  standard_alt: SENDA Vent on ORMA Momentum wheels in a city courtyard
+  standard_alt: Close-up of the SENDA Vent and its deep-section front wheel against a concrete wall
 de:
   title: Laufräder
   description: ORMA Carbon-Laufräder by SENDA.
@@ -41,5 +41,5 @@ de:
   standard_title: Standard an jedem SENDA.
   standard_text: Jedes SENDA Vent rollt auf ORMA Momentum. Ein breiterer ORMA Laufradsatz für SENDA Gravel ist in Entwicklung.
   standard_link: SENDA Vent entdecken
-  standard_alt: SENDA Vent mit ORMA Momentum Laufrädern in einem Innenhof
+  standard_alt: Detail des SENDA Vent mit Hochprofil-Vorderrad vor einer Betonwand
 ---

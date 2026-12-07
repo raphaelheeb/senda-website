@@ -63,11 +63,11 @@
   --sans: "Inter", Arial, Helvetica, sans-serif;
   --mono: "JetBrains Mono", "Courier New", Courier, monospace;
 
-  /* Type scale: fluid between mobile (390) and desktop (1440) */
-  --t-display: clamp(48px, 6.1vw, 88px);   /* homepage statement */
-  --t-h1: clamp(40px, 4.45vw, 64px);       /* page titles */
-  --t-h2: clamp(36px, 4.45vw, 64px);       /* section headlines */
-  --t-h3: clamp(24px, 2.2vw, 32px);        /* card, product and principle titles */
+  /* Headings scale between 760px and 1920px viewport widths. */
+  --t-display: clamp(42px, 3.97vw + 11.86px, 88px); /* homepage statement */
+  --t-h1: clamp(35px, 2.5vw + 16px, 64px);          /* page titles */
+  --t-h2: clamp(31px, 2.85vw + 9.38px, 64px);       /* section headlines */
+  --t-h3: clamp(22px, 0.8625vw + 15.45px, 32px);    /* card, product and principle titles */
   --t-lead: clamp(17px, 1.25vw, 18px);     /* running text */
   --t-body: clamp(16px, 1.15vw, 17px);
   --t-small: 15px;
@@ -94,7 +94,7 @@
   --head-gap: clamp(32px, 3.4vw, 48px);     /* section headline to content */
 
   /* Layout */
-  --max: 1600px;                             /* page never stretches beyond this */
+  --max: 2400px;                             /* main content width before side padding */
   --margin: clamp(20px, 4.6vw, 76px);        /* V22 gutter */
   --gutter: clamp(16px, 1.7vw, 24px);
   --header-h: 74px;

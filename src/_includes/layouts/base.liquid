@@ -24,7 +24,7 @@
   <script src="/assets/js/cookie-consent.js" defer></script>
   <script src="/scripts/site.js" defer></script>
 </head>
-<body>
+<body{% if page.url == "/" or page.url == "/de/" %} class="home"{% endif %}>
   <a class="visually-hidden" href="#main">{{ t.a11y.skip }}</a>
   {% if published == false %}<div class="draft-banner">Preview only: this page is not part of the launch scope</div>{% endif %}
   {% include "partials/header.liquid" %}

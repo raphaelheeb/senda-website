@@ -42,6 +42,7 @@
   },
   "header": {
     "order_now": "Order now",
+    "configure_now": "Configure now",
     "join": "Join the list"
   },
   "footer": {

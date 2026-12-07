@@ -25,7 +25,7 @@ layout: layouts/base.liquid
 {%- if lang == "de" and L.body -%}{%- assign body_ = L.body | md -%}{%- else -%}{%- assign body_ = content -%}{%- endif -%}
 {%- assign configureHref = configureUrl | lurl: lang -%}
 {% if type == "bike" %}
-<nav class="subbar" aria-label="{{ title }}">
+<nav class="subbar{% if orderKey == 'vent' %} subbar--action-visible{% endif %}" aria-label="{{ title }}">
   <div class="wrap subbar__inner">
     <a class="subbar__name" href="#overview">{{ title }}</a>
     <span class="subbar__links">
@@ -43,7 +43,29 @@ layout: layouts/base.liquid
   </div>
 </nav>
 
+{% assign vent_overview = false %}
+{% if orderKey == "vent" %}{% assign vent_overview = true %}{% endif %}
+{% capture stage_image %}
+  <div class="{% if sketch %}wrap{% else %}stage4__image{% if vent_overview %} stage4__image--vent{% endif %}{% endif %}">
+    {% if sketch %}
+    <figure class="sketch-stage" data-draw>
+      {% include sketch %}
+      <figcaption>
+        <p class="sketch-note">{{ sketchNote_ }}</p>
+        {% if sketchHidden_ %}<dl class="sketch-specs">{% for h in sketchHidden_ %}<div><dt>{{ h[0] }}</dt><dd aria-label="{{ t.product.not_published }}"><span class="blur" aria-hidden="true">{{ h[1] }}</span></dd></div>{% endfor %}</dl>{% endif %}
+      </figcaption>
+    </figure>
+    {% elsif heroImage %}
+    <figure class="bleed">
+      <img src="{{ heroImage.src }}" srcset="{{ heroImage.small }} 1000w, {{ heroImage.src }} {{ heroImage.width }}w" sizes="100vw" width="{{ heroImage.width }}" height="{{ heroImage.height }}" alt="{{ L.heroAlt | default: heroAlt }}" fetchpriority="high">
+    </figure>
+    {% else %}
+    {% include "partials/frame.liquid", img: image, ratio: "hero", pos: imagePosition, alt: alt_ %}
+    {% endif %}
+  </div>
+{% endcapture %}
 <section class="stage" id="overview">
+  {% if vent_overview %}{{ stage_image }}{% endif %}
   <div class="wrap g stage4">
     <div class="tab-a">
       <h1 class="h1">{{ title }}</h1>
@@ -55,22 +77,10 @@ layout: layouts/base.liquid
       </div>
     </div>
   </div>
-  <div class="{% if sketch %}wrap{% else %}stage4__image{% endif %}">
-    {% if sketch %}
-    <figure class="sketch-stage" data-draw>
-      {% include sketch %}
-      <figcaption>
-        <p class="sketch-note">{{ sketchNote_ }}</p>
-        {% if sketchHidden_ %}<dl class="sketch-specs">{% for h in sketchHidden_ %}<div><dt>{{ h[0] }}</dt><dd aria-label="{{ t.product.not_published }}"><span class="blur" aria-hidden="true">{{ h[1] }}</span></dd></div>{% endfor %}</dl>{% endif %}
-      </figcaption>
-    </figure>
-    {% else %}
-    {% include "partials/frame.liquid", img: image, ratio: "hero", pos: imagePosition, alt: alt_ %}
-    {% endif %}
-  </div>
+  {% unless vent_overview %}{{ stage_image }}{% endunless %}
 </section>
 {% if dims_ %}
-<section class="sec sec--grey">
+<section class="sec{% if vent_overview %} sec--line{% else %} sec--grey{% endif %}">
   <div class="wrap">
     <dl class="figs">
       {% for d in dims_ %}<div class="fig"><dt class="fig__label">{{ d[1] }}</dt><dd class="fig__value">{{ d[0] }}</dd></div>{% endfor %}
@@ -104,50 +114,48 @@ layout: layouts/base.liquid
 {% endif %}
 {% endif %}
 
-{% if body_ != blank and storyImage %}
-<section class="duo">
-  <div class="duo__text"><div class="duo__inner">
-    <h2 class="h2">{{ storyTitle_ }}</h2>
-    <div class="prose mt-4">{{ body_ }}</div>
-  </div></div>
-  <div class="duo__media"><img src="{{ storyImage | replace: '-1000', '-2000' }}" alt="{{ storyAlt_ }}" loading="lazy"{% if storyPos %} style="object-position: {{ storyPos }}"{% endif %}></div>
-</section>
-{% endif %}
-
 {% if type == "bike" and status != "announced" %}
-<section class="sec sec--grey" id="colours">
-  <div class="wrap">
-    <div class="g sec-head4"><h2 class="h2 tab-a">{{ t.product.colours_title }}</h2></div>
-    <div class="picker" data-picker>
-      <div class="picker__stage">
-        {% for f in finishes %}
-        <div class="picker__view{% if forloop.first %} is-active{% endif %}" data-finish="{{ f.name | slugify }}">
-          {% assign fimg = f.frameImage | default: f.bikeImage | default: f.image %}{% if fimg %}<img src="{{ fimg | replace: '-1000', '-2000' }}" alt="{{ t.product.frame_in | fill: 'name', f.name }}" loading="lazy">{% else %}<div class="picker__flat" style="background: {{ f.hex }}"></div>{% endif %}
-        </div>
-        {% endfor %}
-      </div>
-      <div class="picker__controls" role="radiogroup" aria-label="{{ t.product.finish }}">
-        {% for f in finishes %}{% assign surface = t.surface_caption[f.surface] | default: f.surface %}<button type="button" class="picker__chip" role="radio" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" data-finish="{{ f.name | slugify }}" data-caption="{{ f.name }}, {{ surface }}"><i style="background: {{ f.hex }}"></i><span>{{ f.name }}</span></button>{% endfor %}
-      </div>
-      {% assign f0 = finishes | first %}{% assign surface0 = t.surface_caption[f0.surface] | default: f0.surface %}<p class="picker__caption micro" aria-live="polite">{{ f0.name }}, {{ surface0 }}</p>
+{% assign champagne_finish = finishes | where: "name", "Champagne Silver" %}
+{% assign remaining_finishes = finishes | reject: "name", "Champagne Silver" %}
+{% assign colour_finishes = champagne_finish | concat: remaining_finishes %}
+{% assign main_finish = colour_finishes | first %}
+{% assign finish_image = coloursImage | default: main_finish.bikeImage | default: main_finish.image | default: main_finish.frameImage %}
+{% assign finish_image_name = coloursImageFinish | default: main_finish.name %}
+<section class="sec sec--grey" id="colours" aria-labelledby="colours-title">
+  <div class="colours__hero{% if coloursImage %} colours__hero--crop-top{% else %} colours__hero--zoomed{% endif %}">
+    {% if finish_image %}
+      <img src="{{ finish_image | replace: '-1000', '-2000' }}" alt="{{ t.product.frame_in | fill: 'name', finish_image_name }}" loading="lazy">
+    {% endif %}
+    <div class="wrap colours__heading">
+      <h2 class="h2" id="colours-title">{{ t.product.colours_title }}</h2>
     </div>
   </div>
-{% if closeups %}
+  <div class="wrap">
+    <ul class="colours__finishes" aria-label="{{ t.product.finish }}">
+      {% for f in colour_finishes %}
+        {% assign surface = t.surface_caption[f.surface] | default: f.surface %}
+        <li>
+          <span class="colours__label"><i style="background: {{ f.hex }}" aria-hidden="true"></i>{{ f.name }}</span>
+          <span class="micro">{{ surface }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% if closeups %}
   <div class="strip strip--in">
     <div class="strip__track" data-strip tabindex="0">{% for c in closeups %}<img src="{{ c[0] }}" alt="{{ L.closeupAlts[forloop.index0] | default: c[1] }}" loading="lazy">{% endfor %}</div>
     <div class="wrap strip__nav"><button type="button" class="strip__btn" data-strip-prev aria-label="{{ t.a11y.prev }}">←</button><button type="button" class="strip__btn" data-strip-next aria-label="{{ t.a11y.next }}">→</button></div>
   </div>
-{% endif %}
+  {% endif %}
 </section>
-{% if momentImage %}
-<figure class="bleed"><img src="{{ momentImage }}" alt="{{ L.momentAlt | default: momentAlt }}" loading="lazy"></figure>
-{% endif %}
-
 {% if ride_ %}
 <section class="sec" id="details">
   <div class="wrap">
     <div class="g">
-      <h2 class="h2 tab-a">{{ ride_.title }}</h2>
+      <h2 class="h2 tab-a">
+        {% if vent_overview %}<img class="ride-mark" src="/assets/logo/senda-s-white.png" alt="" width="23" height="40">{% endif %}
+        {{ ride_.title }}
+      </h2>
       <div class="tab-b tab-b--wide">
         <p class="sec__text">{{ ride_.intro }}</p>
         <ul class="principles4 principles4--below">
@@ -158,7 +166,34 @@ layout: layouts/base.liquid
     </div>
   </div>
 </section>
-{% elsif features_ %}
+{% endif %}
+{% endif %}
+
+{% capture story_chapter %}
+{% if body_ != blank and storyImage %}
+<section class="{% if vent_overview %}cover cover--layup{% else %}duo{% endif %}">
+  <div class="{% if vent_overview %}wrap layup__copy{% else %}duo__text{% endif %}"><div class="{% if vent_overview %}cover__story{% else %}duo__inner{% endif %}">
+    <h2 class="h2">{{ storyTitle_ }}</h2>
+    <div class="prose mt-4">{{ body_ }}</div>
+  </div></div>
+  {% unless vent_overview %}<div class="duo__media">{% endunless %}
+  <img src="{{ storyImage | replace: '-1000', '-2000' }}" alt="{{ storyAlt_ }}" loading="lazy"{% if storyPos %} style="object-position: {{ storyPos }}"{% endif %}>
+  {% unless vent_overview %}</div>{% endunless %}
+</section>
+{% endif %}
+{% endcapture %}
+{% assign story_after_builds = false %}
+{% if vent_overview and configureUrl and status != "announced" %}
+  {% assign story_after_builds = true %}
+{% endif %}
+{% unless story_after_builds %}{{ story_chapter }}{% endunless %}
+
+{% if type == "bike" and status != "announced" %}
+{% if momentImage %}
+<figure class="bleed"><img src="{{ momentImage }}" alt="{{ L.momentAlt | default: momentAlt }}" loading="lazy"></figure>
+{% endif %}
+{% unless ride_ %}
+{% if features_ %}
 <section class="section" id="details">
   <div class="wrap">
     <h2 class="h2 block-title">{{ L.featuresTitle | default: featuresTitle | default: t.product.look_closer }}</h2>
@@ -182,7 +217,7 @@ layout: layouts/base.liquid
     <div class="specced">
       {% include "partials/frame.liquid", img: "/assets/img/web/orma-momentum-pair-1000.jpg", ratio: "bike", contain: true, alt: "ORMA Momentum" %}
       <div>
-        <p class="orma-mark orma-mark--small"><span class="orma-mark__word">{% include "svg/orma-wordmark.svg" %}</span><span class="orma-mark__by">{{ t.product.orma_by }}</span></p>
+        <p class="orma-mark orma-mark--small"><span class="orma-mark__word">{% include "partials/orma-wordmark.liquid" %}</span><span class="orma-mark__by">{{ t.product.orma_by }}</span></p>
         {% if platform == "gravel" %}
         <h3 class="h3 mt-3">{{ t.product.specced_gravel_title }}</h3>
         <p class="small mt-2">{{ t.product.specced_gravel_text | fill: "title", title }}</p>
@@ -196,9 +231,10 @@ layout: layouts/base.liquid
   </div>
 </section>
 {% endif %}
+{% endunless %}
 
 {% if configureUrl and type == "bike" %}
-<section class="sec sec--grey" id="builds">
+<section class="sec{% unless vent_overview %} sec--grey{% endunless %}" id="builds">
   <div class="wrap">
     <div class="g">
       <h2 class="h2 tab-a">{{ t.product.builds_title }}</h2>
@@ -207,11 +243,12 @@ layout: layouts/base.liquid
         <table class="table table--v4 table--builds">
           <tbody>{% for g in configurator.vent.groupsets %}{% if configurator.vent.earlyBird.full %}{% assign gp = g.price %}{% else %}{% assign gp = g.price | minus: configurator.vent.earlyBird.discount %}{% endif %}<tr><th>{{ g.label }}</th><td>CHF {{ gp | chf }}{% if g.powermeter %}<span>{{ t.product.with_pm | fill: "price", g.powermeter }}</span>{% endif %}</td></tr>{% endfor %}</tbody>
         </table>
-        <a class="linkline" href="{{ configureHref }}">{{ t.buy.configure }}</a>
+        <a class="btn" href="{{ configureHref }}">{{ t.buy.configure }}</a>
       </div>
     </div>
   </div>
 </section>
+{% if story_after_builds %}{{ story_chapter }}{% endif %}
 {% endif %}
 
 {%- comment -%} A bike with a teaser drawing shows its geometry there until the numbers are final. {%- endcomment -%}
@@ -243,19 +280,25 @@ layout: layouts/base.liquid
         </tbody>
       </table>
     </div>
-    {% if sizeChart %}
+  </div>
+</section>
+{% if sizeChart %}
+<section class="sec sec--grey" id="size-guide">
+  <div class="wrap">
+    <div class="g sec-head4">
+      <h2 class="h2 tab-a">{{ t.product.sizechart_title }}</h2>
+      <p class="sec__text tab-b">{{ t.product.sizechart_text }}</p>
+    </div>
     <div class="sizechart">
-      <h3 class="h3">{{ t.product.sizechart_title }}</h3>
-      <p class="small">{{ t.product.sizechart_text }}</p>
       <div class="sizechart__rows" style="--from: 150; --to: 200">
         {% for r in sizeChart %}<div class="sizechart__row"><span class="sizechart__size">{{ r[0] }}<span class="sizechart__range"> {{ r[1] }}–{{ r[2] }}</span></span><span class="sizechart__track"><span class="sizechart__bar" style="--a: {{ r[1] }}; --b: {{ r[2] }}"><span class="sizechart__label">{{ r[1] }}–{{ r[2] }} cm</span></span></span></div>
         {% endfor %}
         <div class="sizechart__row sizechart__row--scale"><span class="sizechart__size"></span><span class="sizechart__track">{% for x in (150..200) %}{% assign m = x | modulo: 10 %}{% if m == 0 %}<span class="sizechart__tick" style="--x: {{ x }}">{{ x }}</span>{% endif %}{% endfor %}</span></div>
       </div>
     </div>
-    {% endif %}
   </div>
 </section>
+{% endif %}
 {% endunless %}
 
 {% endif %}
@@ -283,7 +326,7 @@ layout: layouts/base.liquid
     <div class="tab-a">
       <h2 class="h2">{{ t.product.compat_title }}</h2>
       <p class="sec__text">{{ t.product.compat_lead }}</p>
-      {% if type == "wheelset" %}<a class="linkline" href="{{ '/bikes/' | lurl: lang }}">{{ t.product.see_bikes }}</a>{% endif %}
+      {% if type == "wheelset" %}<a class="btn" href="{{ '/bikes/' | lurl: lang }}">{{ t.product.see_bikes }}</a>{% endif %}
     </div>
     <div class="tab-b tab-b--wide">
       <table class="table table--v4 table--compat">
@@ -297,12 +340,17 @@ layout: layouts/base.liquid
 {% endif %}
 
 {% if faq_ %}
-{%- assign faqTone = " sec--grey" -%}{%- if specs_ -%}{%- unless compat_ -%}{%- assign faqTone = "" -%}{%- endunless -%}{%- endif -%}
+{%- assign faqTone = " sec--grey" -%}
+{%- if orderKey == "vent" -%}
+  {%- assign faqTone = "" -%}
+{%- elsif specs_ -%}
+  {%- unless compat_ -%}{%- assign faqTone = "" -%}{%- endunless -%}
+{%- endif -%}
 <section class="sec{{ faqTone }}" id="faq">
   <div class="wrap g">
     <div class="tab-a">
       <h2 class="h2">{{ t.product.faq_title }}</h2>
-      <a class="linkline" href="{{ '/service/' | lurl: lang }}#contact">{{ t.product.write_to_us }}</a>
+      <a class="{% if type == 'wheelset' %}btn{% else %}linkline{% endif %}" href="{{ '/service/' | lurl: lang }}#contact">{{ t.product.write_to_us }}</a>
     </div>
     <div class="tab-b tab-b--wide">
       <div class="faq faq--v4">

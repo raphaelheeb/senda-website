@@ -5,15 +5,22 @@ permalink: "{% if lang == 'de' %}/de/{% else %}/{% endif %}"
 title: SENDA
 en:
   description: Swiss road and gravel bikes, built around you. SENDA Vent and ORMA carbon wheels by SENDA.
-  hero_alt: Two cyclists climbing Alpine switchbacks in evening light
+  hero_alt: SENDA Vent in Champagne Silver against a concrete wall
   usp: Road and gravel bikes, built around you.
   vent_title: SENDA Vent
   vent_text: Our allround race bike. A 780 g carbon frame on ORMA carbon wheels, set up to your position.
   vent_link: Discover SENDA Vent
-  vent_alt: SENDA Vent in Champagne Silver against a concrete wall
+  vent_alt: Side view of the Slate Blue SENDA Vent against a concrete wall
   detail_title: Considered in every detail.
   detail_text: Four finishes we designed ourselves, each with the copper S on the head tube.
-  detail_alts: ["Head tube in Slate Blue with the copper S", "Frame in Dusky Rose, satin", "VENT lettering on the top tube in Slate Blue", "Frame detail in Black, glossy", "Frameset in Champagne Silver"]
+  detail_alts:
+    - Head tube in Slate Blue with the copper S
+    - Copper SENDA S on the Slate Blue top tube beside the cockpit
+    - Slate Blue frame junction and fork from an angle
+    - VENT lettering on the top tube in Slate Blue
+    - Full SENDA Vent frameset in Slate Blue
+    - Slate Blue fork and deep-section front wheel
+    - Side close-up of the Slate Blue head tube and top tube
   fit_title: Built around you.
   fit_text: Size, cockpit, crank length, gearing, wheel depth and colour. Choose them yourself, or let four body measurements suggest them.
   fit_alt: A rider with her SENDA Vent in Champagne Silver on an Alpine pass road
@@ -24,7 +31,7 @@ en:
   gravel_title: SENDA Gravel
   gravel_text: Our race gravel bike, with aero tube shapes and room for tyres up to 55 mm. Coming mid-2027.
   gravel_cta: Notify me
-  gravel_alt: Pencil sketch of the SENDA Gravel frame
+  gravel_alt: Technical outline of the SENDA Gravel frame
   swiss_title: Shaped by Swiss roads.
   swiss_text: SENDA is Raphael Heeb, a materials scientist, and Micha Gamper, an architect. We grew up on Alpine passes and gravel tracks, and build the bikes we want to ride on them.
   swiss_link: About SENDA
@@ -32,15 +39,22 @@ en:
   swiss_caption: Furka Pass, Switzerland
 de:
   description: Rennvelos und Gravelbikes aus der Schweiz, auf Dich abgestimmt. SENDA Vent und ORMA Carbon-Laufräder by SENDA.
-  hero_alt: Zwei Velofahrende in Alpenkehren im Abendlicht
+  hero_alt: SENDA Vent in Champagne Silver vor einer Betonwand
   usp: Rennvelos und Gravelbikes, auf Dich abgestimmt.
   vent_title: SENDA Vent
   vent_text: Unser Allround-Rennvelo. Ein 780 g leichter Carbonrahmen auf ORMA Carbon-Laufrädern, auf Deine Position abgestimmt.
   vent_link: SENDA Vent entdecken
-  vent_alt: SENDA Vent in Champagne Silver vor einer Betonwand
+  vent_alt: SENDA Vent in Slate Blue in der Seitenansicht vor einer Betonwand
   detail_title: Bis ins Detail durchdacht.
   detail_text: Vier Farben, die wir selbst gestaltet haben, jede mit dem kupferfarbenen S am Steuerrohr.
-  detail_alts: ["Steuerrohr in Slate Blue mit dem kupferfarbenen S", "Rahmen in Dusky Rose, seidenmatt", "VENT-Schriftzug auf dem Oberrohr in Slate Blue", "Rahmendetail in Black, glänzend", "Rahmenset in Champagne Silver"]
+  detail_alts:
+    - Steuerrohr in Slate Blue mit dem kupferfarbenen S
+    - Kupferfarbenes SENDA S auf dem Oberrohr in Slate Blue neben dem Cockpit
+    - Rahmenübergang und Gabel in Slate Blue aus schräger Perspektive
+    - VENT-Schriftzug auf dem Oberrohr in Slate Blue
+    - Komplettes SENDA Vent Rahmenset in Slate Blue
+    - Gabel in Slate Blue und Hochprofil-Vorderrad
+    - Seitliche Detailansicht von Steuerrohr und Oberrohr in Slate Blue
   fit_title: Auf Dich abgestimmt.
   fit_text: Grösse, Cockpit, Kurbellänge, Übersetzung, Felgenhöhe und Farbe. Wähle sie selbst, oder lass sie Dir aus vier Körpermassen vorschlagen.
   fit_alt: Eine Fahrerin mit ihrem SENDA Vent in Champagne Silver auf einer Passstrasse
@@ -51,7 +65,7 @@ de:
   gravel_title: SENDA Gravel
   gravel_text: Unser Race-Gravelbike, mit Aero-Rohrformen und Platz für Reifen bis 55 mm. Ab Mitte 2027.
   gravel_cta: Benachrichtige mich
-  gravel_alt: Bleistiftskizze des SENDA Gravel Rahmens
+  gravel_alt: Technische Umrisszeichnung des SENDA Gravel Rahmens
   swiss_title: Geprägt von Schweizer Strassen.
   swiss_text: SENDA sind Raphael Heeb, Materialwissenschaftler, und Micha Gamper, Architekt. Wir sind auf Alpenpässen und Schotterwegen gross geworden und bauen die Bikes, die wir dort fahren wollen.
   swiss_link: Über SENDA
@@ -64,29 +78,23 @@ de:
 {%- assign bikes = collections.products | in_category: "bikes", lang -%}
 {%- for b in bikes %}{% if b.data.status == "announced" %}{% assign gravel = b %}{% endif %}{% endfor -%}
 
-<section class="hero4" aria-label="SENDA">
-  <img src="/assets/img/web/hero-pass-2000.jpg" srcset="/assets/img/web/hero-pass-1000.jpg 1000w, /assets/img/web/hero-pass-2000.jpg 2000w" sizes="100vw" width="2000" height="1116" alt="{{ C.hero_alt }}" fetchpriority="high">
-  <div class="wrap hero4__copy">
-    <h1 class="display hero4__claim">Quietly fast.</h1>
-    <p class="hero4__usp">{{ C.usp }}</p>
-  </div>
-</section>
+{% include "partials/pass-hero.liquid", heading: "Quietly fast.", intro: C.usp, frameset_image: "/assets/img/web/vent-arch-champagne-2000.jpg", frameset_width: 1679, frameset_height: 937, hide_mark: true %}
 
 <section class="sec">
   <div class="wrap g">
     <h2 class="h2 tab-a">{{ C.vent_title }}</h2>
     <div class="tab-b">
       <p class="sec__text">{{ C.vent_text }}</p>
-      <a class="linkline" href="{{ '/bikes/vent/' | lurl: lang }}">{{ C.vent_link }}</a>
+      <a class="btn" href="{{ '/bikes/vent/' | lurl: lang }}">{{ C.vent_link }}</a>
     </div>
   </div>
 </section>
 
 <figure class="bleed">
-  <img src="/assets/img/web/vent-arch-champagne-2000.jpg" srcset="/assets/img/web/vent-arch-champagne-1000.jpg 1000w, /assets/img/web/vent-arch-champagne-2000.jpg 1679w" sizes="100vw" width="1679" height="937" alt="{{ C.vent_alt }}" loading="lazy">
+  <img src="/assets/img/web/vent-home-side-1536.jpg" srcset="/assets/img/web/vent-home-side-1000.jpg 1000w, /assets/img/web/vent-home-side-1536.jpg 1536w" sizes="100vw" width="1536" height="1024" alt="{{ C.vent_alt }}" loading="lazy">
 </figure>
 
-<section class="sec sec--tight-bottom">
+<section class="sec sec--tight-bottom home-details">
   <div class="wrap g">
     <h2 class="h2 tab-a">{{ C.detail_title }}</h2>
     <p class="sec__text tab-b">{{ C.detail_text }}</p>
@@ -94,66 +102,69 @@ de:
 </section>
 <section class="strip" aria-label="{{ C.detail_title }}">
   <div class="strip__track" data-strip tabindex="0">
-    {% assign dimgs = "detail-slate-headtube,detail-rose-frame,detail-vent-lettering,frame-black-detail,frame-champagne" | split: "," %}
-    {% for d in dimgs %}<img src="/assets/img/web/{{ d }}-1000.jpg" alt="{{ C.detail_alts[forloop.index0] }}" loading="lazy">{% endfor %}
+    {% assign detail_images = "detail-slate-headtube-1000.jpg,vent-slate-blue-junction.png,vent-colour-slate-blue-1.jpg,detail-vent-lettering-1000.jpg,vent-colour-slate-blue-2.jpg,vent-deep-section-rim.png,vent-colour-slate-blue-3.jpg" | split: "," %}
+    {% for image in detail_images %}<img src="/assets/img/web/{{ image }}" alt="{{ C.detail_alts[forloop.index0] }}" loading="lazy">{% endfor %}
   </div>
   <div class="wrap strip__nav"><button type="button" class="strip__btn" data-strip-prev aria-label="{{ t.a11y.prev | default: 'Previous' }}">←</button><button type="button" class="strip__btn" data-strip-next aria-label="{{ t.a11y.next | default: 'Next' }}">→</button></div>
 </section>
 
-<section class="cover">
+<section class="cover cover--fit">
   <img src="/assets/img/web/rider-champagne-alps-2000.jpg" srcset="/assets/img/web/rider-champagne-alps-1000.jpg 1000w, /assets/img/web/rider-champagne-alps-2000.jpg 2000w" sizes="100vw" width="2000" height="1116" alt="{{ C.fit_alt }}" loading="lazy">
   <div class="wrap g cover__copy">
     <div class="tab-a">
-      <h2 class="h2">{{ C.fit_title }}</h2>
+      <h2 class="h2 home-claim">{{ C.fit_title }}</h2>
       <p class="sec__text">{{ C.fit_text }}</p>
       <a class="btn btn--light" href="{{ '/bikes/vent/configure/' | lurl: lang }}">{{ t.buy.configure_vent }}</a>
     </div>
   </div>
 </section>
 
-<section class="duo">
+<section class="duo duo--wheels">
   <div class="duo__text">
     <div class="duo__inner">
+      <p class="orma-mark orma-mark--display">
+        <span class="orma-mark__word">{% include "partials/orma-wordmark.liquid" %}</span>
+        <span class="orma-mark__by">{{ t.product.orma_by }}</span>
+      </p>
       <h2 class="h2">{{ C.orma_title }}</h2>
       <p class="sec__text">{{ C.orma_text }}</p>
-      <a class="linkline" href="{{ momentum.url }}">{{ C.orma_link }}</a>
+      <div class="actions">
+        <a class="btn" href="{{ momentum.url }}">{{ C.orma_link }}</a>
+      </div>
     </div>
   </div>
-  <div class="duo__media duo__media--contain"><img src="/assets/img/web/orma-momentum-pair-1000.jpg" srcset="/assets/img/web/orma-momentum-pair-1000.jpg 1000w, /assets/img/web/orma-momentum-pair-2000.jpg 1900w" sizes="50vw" width="1900" height="1300" alt="{{ C.orma_alt }}" loading="lazy"></div>
+  <div class="duo__media duo__media--contain"><img src="/assets/img/web/orma-30h-exact-overlay.png" width="1516" height="1038" alt="{{ C.orma_alt }}" loading="lazy"></div>
+</section>
+
+<section class="cover cover--furka" aria-labelledby="swiss-title">
+  <img src="/assets/img/web/belvedere-pass-2000.jpg" srcset="/assets/img/web/belvedere-pass-1000.jpg 1000w, /assets/img/web/belvedere-pass-2000.jpg 1698w" sizes="100vw" alt="{{ C.swiss_alt }}" loading="lazy">
+  <div class="wrap cover__copy">
+    <div class="cover__story">
+      <p class="label">{{ C.swiss_caption }}</p>
+      <h2 class="h2" id="swiss-title">{{ C.swiss_title }}</h2>
+      <p class="sec__text">{{ C.swiss_text }}</p>
+    </div>
+    <div class="cover__actions">
+      <a class="btn btn--light" href="{{ '/about/' | lurl: lang }}">{{ C.swiss_link }}</a>
+      <img class="cover__mark" src="/assets/logo/senda-s-white.png" width="22" height="38" alt="" loading="lazy">
+    </div>
+  </div>
 </section>
 
 {% if gravel %}
 <section class="duo duo--grey duo--flip" aria-labelledby="gravel-title">
-  <div class="duo__media duo__media--sketch"><img src="/assets/img/web/gravel-frame-sketch-1000.jpg" srcset="/assets/img/web/gravel-frame-sketch-1000.jpg 1000w, /assets/img/web/gravel-frame-sketch-2000.jpg 2000w" sizes="50vw" width="2000" height="2000" alt="{{ C.gravel_alt }}" loading="lazy"></div>
+  <div class="duo__media duo__media--sketch">
+    <img class="gravel-frame-underlay" src="/assets/img/web/gravel-frame-sketch-1000.jpg" srcset="/assets/img/web/gravel-frame-sketch-1000.jpg 1000w, /assets/img/web/gravel-frame-sketch-2000.jpg 2000w" sizes="(max-width: 760px) 100vw, 50vw" width="1000" height="1000" alt="" loading="lazy">
+    <img src="/assets/img/web/gravel-frame-outline.svg" width="1000" height="1000" alt="{{ C.gravel_alt }}" loading="lazy">
+  </div>
   <div class="duo__text">
     <div class="duo__inner">
       <h2 class="h2" id="gravel-title">{{ C.gravel_title }}</h2>
       <p class="sec__text">{{ C.gravel_text }}</p>
-      <form class="js-signup inline-signup" data-list="gravel" novalidate>
-        <div class="signup__form">
-          <label class="visually-hidden" for="gravel-email">{{ t.signup.email }}</label>
-          <input class="field" id="gravel-email" name="email" type="email" placeholder="{{ t.signup.email }}" autocomplete="email" required>
-          <button type="submit">{{ C.gravel_cta }}</button>
-        </div>
-        <label class="consent"><input type="checkbox" name="consent" required> {{ t.signup.consent }} <a href="/legal/privacy.html">{{ t.signup.privacy }}</a></label>
-        <p class="form-msg" role="status" aria-live="polite"></p>
-      </form>
+      <div class="actions">
+        <a class="btn" href="#signup-email">{{ C.gravel_cta }}</a>
+      </div>
     </div>
   </div>
 </section>
 {% endif %}
-
-<section class="sec">
-  <div class="wrap g">
-    <h2 class="h2 tab-a">{{ C.swiss_title }}</h2>
-    <div class="tab-b">
-      <p class="sec__text">{{ C.swiss_text }}</p>
-      <a class="linkline" href="{{ '/about/' | lurl: lang }}">{{ C.swiss_link }}</a>
-    </div>
-  </div>
-</section>
-
-<figure class="bleed bleed--caption">
-  <img src="/assets/img/web/belvedere-pass-2000.jpg" srcset="/assets/img/web/belvedere-pass-1000.jpg 1000w, /assets/img/web/belvedere-pass-2000.jpg 2000w" sizes="100vw" alt="{{ C.swiss_alt }}" loading="lazy">
-  <figcaption class="wrap label">{{ C.swiss_caption }}</figcaption>
-</figure>

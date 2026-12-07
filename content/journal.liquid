@@ -15,6 +15,7 @@ title: Journal
       {% include "partials/frame.liquid", img: post.data.image, ratio: "journal", contain: post.data.imageContain, alt: "" %}
       <span class="tile__name">{{ post.data.title }}</span>
       <time class="tile__note" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.data.topic }}, {{ post.date | date: "%d.%m.%Y" }}</time>
+      <span class="btn mt-3">Read article</span>
     </a>
     {% endfor %}
   </div>
