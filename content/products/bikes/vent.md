@@ -29,6 +29,12 @@ kits:
     price: From CHF 8’500 (indicative)
     items: ["Top-tier electronic groupset", "ORMA Momentum 45 wheelset", "ORMA one-piece aero bar", "ORMA saddle, carbon rails"]
 image: /assets/img/web/vent-master-side-2000.jpg
+heroImage:
+  src: /assets/img/web/vent-hero-champagne.jpg
+  small: /assets/img/web/vent-hero-champagne-1000.jpg
+  width: 2511
+  height: 1398
+heroAlt: Studio side view of the SENDA VENT in Champagne Silver
 coloursImage: /assets/img/web/vent-colour-black-1.jpg
 coloursImageFinish: Black
 imagePosition: center 62%
@@ -50,22 +56,22 @@ image3: /assets/img/web/frame-detail-champagne-1000.jpg
 storyImage: /assets/img/web/vent-studio-rose-2000.jpg
 storyAlt: Side view of the SENDA VENT in Dusky Rose
 closeups:
-  - ["/assets/img/web/detail-rose-frame-1000.jpg", "Frame in Dusky Rose, satin"]
+  - ["/assets/img/web/vent-studio-rose-2000.jpg", "Complete SENDA VENT in Dusky Rose"]
   - ["/assets/img/web/detail-slate-headtube-1000.jpg", "Head tube in Slate Blue with the copper S"]
   - ["/assets/img/web/vent-colour-champagne-3.jpg", "Full frameset in Champagne Silver"]
-  - ["/assets/img/web/vent-studio-set-blue-2000.jpg", "Complete SENDA VENT in Slate Blue"]
   - ["/assets/img/web/vent-colour-black-1.jpg", "Head tube and top tube in Black"]
-  - ["/assets/img/web/vent-colour-slate-blue-3.jpg", "Head tube close-up in Slate Blue"]
-  - ["/assets/img/web/vent-studio-black-2000.jpg", "Complete SENDA VENT in Black"]
+  - ["/assets/img/web/vent-studio-set-blue-2000.jpg", "Complete SENDA VENT in Slate Blue"]
   - ["/assets/img/web/vent-colour-champagne-2.jpg", "Head tube close-up in Champagne Silver"]
+  - ["/assets/img/web/vent-colour-black-2.jpg", "Full frameset in Black"]
+  - ["/assets/img/web/vent-colour-dusky-rose-1.jpg", "Head tube close-up in Dusky Rose"]
+  - ["/assets/img/web/vent-studio-black-2000.jpg", "Complete SENDA VENT in Black"]
+  - ["/assets/img/web/vent-colour-slate-blue-3.jpg", "Head tube close-up in Slate Blue"]
+  - ["/assets/img/web/detail-rose-frame-1000.jpg", "Frame in Dusky Rose, satin"]
+  - ["/assets/img/web/detail-vent-lettering-1000.jpg", "VENT lettering on the top tube in Slate Blue"]
+  - ["/assets/img/web/vent-colour-champagne-1.jpg", "Head tube and top tube in Champagne Silver"]
   - ["/assets/img/web/vent-colour-slate-blue-2.jpg", "Full frameset in Slate Blue"]
   - ["/assets/img/web/frame-black-detail-1000.jpg", "Frame detail in Black, glossy"]
-  - ["/assets/img/web/detail-vent-lettering-1000.jpg", "VENT lettering on the top tube in Slate Blue"]
-  - ["/assets/img/web/vent-studio-rose-2000.jpg", "Complete SENDA VENT in Dusky Rose"]
-  - ["/assets/img/web/vent-colour-champagne-1.jpg", "Head tube and top tube in Champagne Silver"]
-  - ["/assets/img/web/vent-colour-dusky-rose-1.jpg", "Head tube close-up in Dusky Rose"]
   - ["/assets/img/web/vent-colour-slate-blue-1.jpg", "Head tube and top tube in Slate Blue"]
-  - ["/assets/img/web/vent-colour-black-2.jpg", "Full frameset in Black"]
 momentImage: /assets/img/web/rider-rose-alps-2000.jpg
 momentAlt: A rider with her SENDA VENT in Dusky Rose at the roadside of an Alpine pass
 geometrySource: All values in mm unless stated.
@@ -90,6 +96,7 @@ geometryRows:
   - ["Seat tube angle", "75°", "74.5°", "74°", "73.5°", "73°", "73°"]
   - ["Wheelbase", "971", "976", "983", "993", "1005", "1020"]
 de:
+  heroAlt: Studioaufnahme des SENDA VENT in Champagne Silver in der Seitenansicht
   price: Ab CHF 5’050
   priceNote: Inkl. MWST
   delivery: Anfang März 2027
@@ -103,22 +110,22 @@ de:
   storyTitle: Carbon-Lagenaufbau, ausbalanciert zwischen Steifigkeit und Komfort.
   storyAlt: SENDA VENT in Dusky Rose in der Seitenansicht
   closeupAlts:
-    - Rahmen in Dusky Rose, seidenmatt
+    - Komplettes SENDA VENT in Dusky Rose
     - Steuerrohr in Slate Blue mit dem kupferfarbenen S
     - Komplettes Rahmenset in Champagne Silver
-    - Komplettes SENDA VENT in Slate Blue
     - Steuerrohr und Oberrohr in Black
-    - Steuerrohr im Detail in Slate Blue
-    - Komplettes SENDA VENT in Black
+    - Komplettes SENDA VENT in Slate Blue
     - Steuerrohr im Detail in Champagne Silver
+    - Komplettes Rahmenset in Black
+    - Steuerrohr im Detail in Dusky Rose
+    - Komplettes SENDA VENT in Black
+    - Steuerrohr im Detail in Slate Blue
+    - Rahmen in Dusky Rose, seidenmatt
+    - VENT-Schriftzug auf dem Oberrohr in Slate Blue
+    - Steuerrohr und Oberrohr in Champagne Silver
     - Komplettes Rahmenset in Slate Blue
     - Rahmendetail in Black, glänzend
-    - VENT-Schriftzug auf dem Oberrohr in Slate Blue
-    - Komplettes SENDA VENT in Dusky Rose
-    - Steuerrohr und Oberrohr in Champagne Silver
-    - Steuerrohr im Detail in Dusky Rose
     - Steuerrohr und Oberrohr in Slate Blue
-    - Komplettes Rahmenset in Black
   momentAlt: Eine Fahrerin mit ihrem SENDA VENT in Dusky Rose am Strassenrand eines Alpenpasses
   tileNote: Jetzt bestellen, Lieferung Anfang März 2027
   tileAlt: SENDA VENT in Slate Blue, Ansicht von links

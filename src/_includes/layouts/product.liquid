@@ -55,6 +55,10 @@ layout: layouts/base.liquid
         {% if sketchHidden_ %}<dl class="sketch-specs">{% for h in sketchHidden_ %}<div><dt>{{ h[0] }}</dt><dd aria-label="{{ t.product.not_published }}"><span class="blur" aria-hidden="true">{{ h[1] }}</span></dd></div>{% endfor %}</dl>{% endif %}
       </figcaption>
     </figure>
+    {% elsif heroImage %}
+    <figure class="bleed">
+      <img src="{{ heroImage.src }}" srcset="{{ heroImage.small }} 1000w, {{ heroImage.src }} {{ heroImage.width }}w" sizes="100vw" width="{{ heroImage.width }}" height="{{ heroImage.height }}" alt="{{ L.heroAlt | default: heroAlt }}" fetchpriority="high">
+    </figure>
     {% else %}
     {% include "partials/frame.liquid", img: image, ratio: "hero", pos: imagePosition, alt: alt_ %}
     {% endif %}
@@ -148,7 +152,10 @@ layout: layouts/base.liquid
 <section class="sec" id="details">
   <div class="wrap">
     <div class="g">
-      <h2 class="h2 tab-a">{{ ride_.title }}</h2>
+      <h2 class="h2 tab-a">
+        {% if vent_overview %}<img class="ride-mark" src="/assets/logo/senda-s-white.png" alt="" width="23" height="40">{% endif %}
+        {{ ride_.title }}
+      </h2>
       <div class="tab-b tab-b--wide">
         <p class="sec__text">{{ ride_.intro }}</p>
         <ul class="principles4 principles4--below">
