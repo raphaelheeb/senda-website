@@ -205,7 +205,7 @@ layout: layouts/base.liquid
       <div class="tab-b tab-b--wide">
         <p class="sec__text">{{ t.product.builds_text }}</p>
         <table class="table table--v4 table--builds">
-          <tbody>{% for g in configurator.vent.groupsets %}{% assign gp = g.price | minus: configurator.vent.earlyBird.discount %}<tr><th>{{ g.label }}</th><td>CHF {{ gp | chf }}{% if g.powermeter %}<span>{{ t.product.with_pm | fill: "price", g.powermeter }}</span>{% endif %}</td></tr>{% endfor %}</tbody>
+          <tbody>{% for g in configurator.vent.groupsets %}{% if configurator.vent.earlyBird.full %}{% assign gp = g.price %}{% else %}{% assign gp = g.price | minus: configurator.vent.earlyBird.discount %}{% endif %}<tr><th>{{ g.label }}</th><td>CHF {{ gp | chf }}{% if g.powermeter %}<span>{{ t.product.with_pm | fill: "price", g.powermeter }}</span>{% endif %}</td></tr>{% endfor %}</tbody>
         </table>
         <a class="linkline" href="{{ configureHref }}">{{ t.buy.configure }}</a>
       </div>

@@ -22,7 +22,7 @@ hideSignup: true
       <header class="order-head">
         <h1 class="h2" data-stage-title="build">{{ c.your | fill: "name", m.name }}</h1>
         <h1 class="h2" data-stage-title="details" hidden>{{ c.your_details }}</h1>
-        <p class="order-head__offer">{% assign off = m.price | minus: m.earlyBird.price %}{{ t.offer.head_momentum | fill: "discount", off }}</p>
+        <p class="order-head__offer">{% assign off = m.price | minus: m.earlyBird.price %}{% if m.earlyBird.full %}{{ t.offer.head_momentum_full | fill: "limit", m.earlyBird.limit }}{% else %}{{ t.offer.head_momentum | fill: "discount", off, "limit", m.earlyBird.limit }}{% endif %}</p>
       </header>
 
       <div class="config__build">
@@ -51,7 +51,8 @@ hideSignup: true
       <div class="config__details" hidden>
         <button class="back" type="button" data-go="build">{{ c.back_wheels }}</button>
         {%- if reserve_ -%}
-        {%- assign rnote = t.reserve.note_momentum | fill: "days", configurator.reserve.window -%}
+        {%- if m.earlyBird.full -%}{%- assign rtext = t.reserve.note_momentum_full -%}{%- else -%}{%- assign rtext = t.reserve.note_momentum -%}{%- endif -%}
+        {%- assign rnote = rtext | fill: "days", configurator.reserve.window, "limit", m.earlyBird.limit -%}
         {% include "partials/order-details.liquid", submitLabel: t.reserve.submit, termsNote: t.reserve.terms_note, note: rnote %}
         {%- else -%}
         {% include "partials/order-details.liquid", submitLabel: c.place_order, termsNote: c.terms_momentum %}

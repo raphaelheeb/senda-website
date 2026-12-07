@@ -1,12 +1,16 @@
-{%- comment -%} Price of an orderable product with the running introductory offer (no end date). key: "vent" or "momentum". Premium: no struck-through price. {%- endcomment -%}
+{%- comment -%} Price of an orderable product with the introductory offer for the first series (earlyBird.limit units).
+  Manual switch: earlyBird.full = true in configurator.json once the first series is reserved; then list price. Premium: no struck-through price. {%- endcomment -%}
 {%- if key == "vent" -%}
-  {%- assign o = configurator.vent -%}{%- assign g = o.groupsets | first -%}{%- assign now = g.price | minus: o.earlyBird.discount -%}{%- assign off = o.earlyBird.discount -%}{%- assign from = t.offer.from -%}{%- assign note = t.offer.early_note -%}
+  {%- assign o = configurator.vent -%}{%- assign g = o.groupsets | first -%}{%- assign from = t.offer.from -%}
+  {%- if o.earlyBird.full -%}{%- assign now = g.price -%}{%- assign note = t.offer.full_note_vent -%}{%- else -%}{%- assign now = g.price | minus: o.earlyBird.discount -%}{%- assign note = t.offer.early_note -%}{%- endif -%}
+  {%- assign off = o.earlyBird.discount -%}
 {%- else -%}
-  {%- assign o = configurator.momentum -%}{%- assign now = o.earlyBird.price -%}{%- assign off = o.price | minus: o.earlyBird.price -%}{%- assign from = "" -%}{%- assign note = t.offer.intro_note -%}
+  {%- assign o = configurator.momentum -%}{%- assign from = "" -%}{%- assign off = o.price | minus: o.earlyBird.price -%}
+  {%- if o.earlyBird.full -%}{%- assign now = o.price -%}{%- assign note = t.offer.full_note_momentum -%}{%- else -%}{%- assign now = o.earlyBird.price -%}{%- assign note = t.offer.intro_note -%}{%- endif -%}
 {%- endif -%}
 {%- if bare -%}{{ from }}CHF {{ now | chf }}{%- else -%}
 <div class="offer{% if class %} {{ class }}{% endif %}">
   <p class="offer__price">{{ from }}CHF {{ now | chf }}</p>
-  <p class="offer__note">{{ note | fill: "discount", off }}</p>
+  <p class="offer__note">{{ note | fill: "discount", off, "limit", o.earlyBird.limit }}</p>
 </div>
 {%- endif -%}

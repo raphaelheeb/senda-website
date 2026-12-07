@@ -4,7 +4,7 @@
     <h2>Reservationen</h2>
     <p>Bis die Bestellung öffnet, nimmt sendabikes.com Reservationen entgegen. Eine Reservation ist kostenlos und für beide Seiten unverbindlich: Sie begründet keinen Kaufvertrag und keine Zahlungspflicht.</p>
     <p>Reservationen werden in der Reihenfolge des Eingangs bestätigt. Die erste Serie des {{ configurator.vent.name }} umfasst {{ configurator.reserve.series }} Rahmen. SENDA sendet jeder Reservation jederzeit, spätestens Ende Januar 2027, eine Auftragsbestätigung mit Zahlungsaufforderung. Danach hast Du {{ configurator.reserve.window }} Tage Zeit, Deine Bestellung mit der Zahlung der Anzahlung ({{ configurator.vent.name }}) oder der Rechnung ({{ configurator.momentum.name }}) zu bestätigen. Zahlst Du innert dieser Frist nicht, verfällt die Reservation kostenlos. Der Kaufvertrag kommt mit Deiner Zahlung zustande, zu den folgenden Bedingungen; Verkäuferin ist dann die SENDA GmbH, Zürich.</p>
-    <p>Der Einführungspreis zum Zeitpunkt Deiner Reservation ist für diese Reservation garantiert.</p>
+    <p>Der Einführungspreis gilt für die ersten {{ configurator.vent.earlyBird.limit }} Reservationen des {{ configurator.vent.name }} (erste Serie) und die ersten {{ configurator.momentum.earlyBird.limit }} Reservationen des {{ configurator.momentum.name }}, in der Reihenfolge des Eingangs. Verfällt eine davon, rückt die nächste Reservation nach und erhält den Einführungspreis. Spätere Reservationen gelten zum Listenpreis. Der in Deiner Reservationsbestätigung genannte Preis ist für diese Reservation garantiert, beim Nachrücken der Einführungspreis.</p>
     {% endif %}
 
     <h2>1. Verkäuferin und Geltungsbereich</h2>
@@ -14,7 +14,7 @@
     <p>Deine Bestellung ist ein verbindliches Angebot, die in der Zusammenfassung gezeigte Konfiguration zum gezeigten Preis zu kaufen. Der Vertrag kommt zustande, wenn SENDA die Bestellung schriftlich per E-Mail zusammen mit der Rechnung bestätigt. Die automatische Nachricht direkt nach Deiner Bestellung bestätigt nur den Eingang. SENDA kann eine Bestellung ablehnen, zum Beispiel wenn eine Konfiguration nicht gebaut werden kann; in diesem Fall ist nichts geschuldet.</p>
 
     <h2>3. Preise</h2>
-    <p>Alle Preise verstehen sich in Schweizer Franken inklusive Schweizer Mehrwertsteuer. Der Versand innerhalb der Schweiz ist inbegriffen. Die Einführungspreise von {{ v.name }} und {{ m.name }} gelten, bis SENDA sie beendet; der Preis in Deiner Auftragsbestätigung ist fest.</p>
+    <p>Alle Preise verstehen sich in Schweizer Franken inklusive Schweizer Mehrwertsteuer. Der Versand innerhalb der Schweiz ist inbegriffen. Die Einführungspreise gelten für die ersten {{ v.earlyBird.limit }} Rahmen des {{ v.name }} und die ersten {{ m.earlyBird.limit }} Laufradsätze des {{ m.name }}, wie unter Reservationen beschrieben; der Preis in Deiner Auftragsbestätigung ist fest.</p>
 
     <h2>4. Zahlung</h2>
     <p>{{ v.name }}: Eine Anzahlung von {{ v.deposit.percent }} % des Bikepreises ist innert 10 Tagen nach Rechnungsstellung fällig. Der Restbetrag wird vor der Endmontage in Rechnung gestellt und ist innert 10 Tagen fällig. Das Bike wird innert zwei Wochen nach Zahlungseingang versandt.</p>

@@ -79,3 +79,15 @@ test("ORMA Momentum: paid in full, mixed rims, intro price, shipping included", 
   assert.equal(priceMomentum(cfg, { rimFront: "45", rimRear: "50", freehub: "N3W" }).ok, false, "Campagnolo not offered");
   assert.equal(priceMomentum(cfg, { rimFront: "60", rimRear: "50", freehub: "HG" }).ok, false);
 });
+
+test("first series full (manual switch): list price for Vent and ORMA Momentum", () => {
+  const full = JSON.parse(JSON.stringify(cfg));
+  full.vent.earlyBird.full = true;
+  full.momentum.earlyBird.full = true;
+  assert.equal(cfg.vent.earlyBird.limit, 20);
+  assert.equal(cfg.momentum.earlyBird.limit, 20);
+  assert.equal(priceVent(full, ventDefaults(full.vent, "M")).total, 6350);
+  assert.equal(priceVent(cfg, ventDefaults(cfg.vent, "M")).total, 5950);
+  const m = priceMomentum(full, { rimFront: "45", rimRear: "50", freehub: full.momentum.freehubs[0].id || full.momentum.freehubs[0] });
+  assert.equal(m.total, full.momentum.price);
+});

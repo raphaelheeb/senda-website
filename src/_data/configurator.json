@@ -29,7 +29,9 @@
     "earlyBird": {
       "discount": 400,
       "until": null,
-      "label": "Introductory discount"
+      "label": "Introductory discount",
+      "limit": 20,
+      "full": false
     },
     "sizes": [
       {
@@ -314,7 +316,9 @@
     "earlyBird": {
       "price": 1080,
       "until": null,
-      "label": "Introductory price"
+      "label": "Introductory price",
+      "limit": 20,
+      "full": false
     },
     "delivery": "2027-03-01",
     "rims": [

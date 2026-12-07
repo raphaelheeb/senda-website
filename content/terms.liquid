@@ -26,7 +26,7 @@ description: Terms for orders of SENDA bikes and ORMA wheels placed on sendabike
     <h2>Reservations</h2>
     <p>Until ordering opens, sendabikes.com takes reservations. A reservation is free and not binding for either side: it creates no purchase contract and no obligation to pay.</p>
     <p>Reservations are confirmed in the order received. The first series of {{ v.name }} comprises {{ configurator.reserve.series }} frames. SENDA sends each reservation an order confirmation with a payment request at any time, at the latest by the end of January 2027. With it you have {{ configurator.reserve.window }} days to confirm your order by paying the deposit ({{ v.name }}) or the invoice ({{ m.name }}). If you do not pay within this period, the reservation lapses without cost. The purchase contract is concluded with your payment, under the terms below; the seller is then SENDA GmbH, Zürich.</p>
-    <p>The introductory price shown at the time of your reservation is guaranteed for that reservation.</p>
+    <p>The introductory price applies to the first {{ v.earlyBird.limit }} reservations of {{ v.name }} (the first series) and the first {{ m.earlyBird.limit }} reservations of {{ m.name }}, in the order received. If one of them lapses, the next reservation in line moves up and receives the introductory price. Later reservations are at list price. The price stated in your reservation confirmation is guaranteed for that reservation, or the introductory price if you move up.</p>
     {% endif %}
 
     <h2>1. Seller and scope</h2>
@@ -36,7 +36,7 @@ description: Terms for orders of SENDA bikes and ORMA wheels placed on sendabike
     <p>Your order is a binding offer to buy the configuration shown in the summary at the price shown. The contract is concluded when SENDA confirms the order in writing by email together with the invoice. The automatic message sent right after your order confirms receipt only. SENDA may decline an order, for example if a configuration cannot be built; in that case nothing is owed.</p>
 
     <h2>3. Prices</h2>
-    <p>All prices are in Swiss francs and include Swiss VAT. Shipping within Switzerland is included. The introductory prices of {{ v.name }} and {{ m.name }} apply until SENDA ends them; the price in your order confirmation is fixed.</p>
+    <p>All prices are in Swiss francs and include Swiss VAT. Shipping within Switzerland is included. The introductory prices apply to the first {{ v.earlyBird.limit }} frames of {{ v.name }} and the first {{ m.earlyBird.limit }} wheelsets of {{ m.name }}, as described under Reservations; the price in your order confirmation is fixed.</p>
 
     <h2>4. Payment</h2>
     <p>{{ v.name }}: a deposit of {{ v.deposit.percent }}% of the bike price is due within 10 days of the invoice. The balance is invoiced before final assembly and are due within 10 days. The bike ships within two weeks of payment.</p>
