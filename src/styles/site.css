@@ -167,12 +167,12 @@ button, input, select { font: inherit; color: inherit; }
 .journal-entry {
   display: grid;
   grid-template-areas: "image text";
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: clamp(24px, 5vw, 80px);
-  padding: clamp(28px, 5vw, 72px) clamp(16px, 5vw, 80px);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  gap: clamp(20px, 3.5vw, 56px);
+  padding: clamp(28px, 5vw, 72px) clamp(12px, 3.5vw, 56px);
   border-bottom: 1px solid var(--line);
 }
-.journal-entry__image { grid-area: image; position: relative; align-self: start; width: 100%; max-width: 600px; }
+.journal-entry__image { grid-area: image; position: relative; align-self: start; width: 100%; max-width: 780px; }
 .journal-entry__image::before { content: ""; display: block; aspect-ratio: 16 / 10; }
 .journal-entry__image img {
   position: absolute;
@@ -192,19 +192,19 @@ button, input, select { font: inherit; color: inherit; }
   mix-blend-mode: multiply;
 }
 .journal-entry__image--fill img { object-fit: cover; object-position: 65% center; }
-.journal-entry__image--natural { max-width: 24rem; }
+.journal-entry__image--natural { max-width: 30rem; }
 .journal-entry__image--natural::before { content: none; }
 .journal-entry__image--natural img { position: static; height: auto; }
-.journal-entry__text { grid-area: text; place-self: start center; width: 100%; max-width: 40ch; padding-inline: var(--s-4); }
+.journal-entry__text { grid-area: text; place-self: start center; width: 100%; max-width: 40ch; padding-inline: var(--s-4); font-size: clamp(18px, 1.5vw, 21px); }
 .journal-entry__text time { display: block; margin-bottom: var(--s-1); }
-.journal-entry__text h2 { margin: 0 0 var(--s-2); font-size: clamp(1.25rem, 2.3vw, 2rem); }
+.journal-entry__text h2 { margin: 0 0 var(--s-2); }
 .journal-entry__text p { margin: 0; color: var(--ink-mid); }
 .journal-entry__text p + p { margin-top: var(--s-2); }
 .journal-entry__read { display: inline-block; margin-top: var(--s-2); font-size: var(--t-small); text-decoration: underline; text-underline-offset: 0.18em; }
 @media (min-width: 769px) {
   .journal-entry:nth-child(even) {
     grid-template-areas: "text image";
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
   }
   .journal-entry:nth-child(even) .journal-entry__image { justify-self: end; }
   .journal-entry:nth-child(even) .journal-entry__text { justify-self: start; padding-inline: 0; }

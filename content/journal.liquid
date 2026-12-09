@@ -17,7 +17,7 @@ title: Journal
       </div>
       <div class="journal-entry__text">
         <time class="micro" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time>
-        <h2>{{ post.data.title }}</h2>
+        <h2 class="h2">{{ post.data.title }}</h2>
         <p>{{ post.data.excerpt }}</p>
         {% if post.data.showFullInJournal %}
           {{ post.templateContent }}
