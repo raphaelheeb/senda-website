@@ -162,6 +162,57 @@ button, input, select { font: inherit; color: inherit; }
 .ratio-portrait { --ratio: var(--ratio-portrait); }
 .ratio-clothing { --ratio: var(--ratio-clothing); }
 .ratio-journal { --ratio: var(--ratio-journal); }
+
+.journal-entries { margin-bottom: var(--section); border-top: 1px solid var(--line); }
+.journal-entry {
+  display: grid;
+  grid-template-areas: "image text";
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(24px, 5vw, 80px);
+  padding: clamp(28px, 5vw, 72px) clamp(16px, 5vw, 80px);
+  border-bottom: 1px solid var(--line);
+}
+.journal-entry__image { grid-area: image; position: relative; align-self: start; width: 100%; max-width: 600px; }
+.journal-entry__image::before { content: ""; display: block; aspect-ratio: 16 / 10; }
+.journal-entry__image img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.journal-entry__image--grey,
+.journal-post .frame--contain {
+  background: #e4e4e4;
+  isolation: isolate;
+}
+.journal-entry__image--grey img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.journal-entry__image--fill img { object-fit: cover; object-position: 65% center; }
+.journal-entry__image--natural { max-width: 24rem; }
+.journal-entry__image--natural::before { content: none; }
+.journal-entry__image--natural img { position: static; height: auto; }
+.journal-entry__text { grid-area: text; place-self: start center; width: 100%; max-width: 40ch; padding-inline: var(--s-4); }
+.journal-entry__text time { display: block; margin-bottom: var(--s-1); }
+.journal-entry__text h2 { margin: 0 0 var(--s-2); font-size: clamp(1.25rem, 2.3vw, 2rem); }
+.journal-entry__text p { margin: 0; color: var(--ink-mid); }
+.journal-entry__text p + p { margin-top: var(--s-2); }
+.journal-entry__read { display: inline-block; margin-top: var(--s-2); font-size: var(--t-small); text-decoration: underline; text-underline-offset: 0.18em; }
+@media (min-width: 769px) {
+  .journal-entry:nth-child(even) {
+    grid-template-areas: "text image";
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+  .journal-entry:nth-child(even) .journal-entry__image { justify-self: end; }
+  .journal-entry:nth-child(even) .journal-entry__text { justify-self: start; padding-inline: 0; }
+}
+@media (max-width: 768px) {
+  .journal-entry { grid-template-areas: "image" "text"; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+  .journal-entry__text { justify-self: start; padding: 0; }
+}
 .ratio-part { --ratio: var(--ratio-part); }
 .caption { display: flex; justify-content: space-between; gap: var(--s-2); margin-top: 12px; }
 
@@ -357,10 +408,26 @@ button, input, select { font: inherit; color: inherit; }
 .faq details p { padding: 0 0 22px; color: var(--ink-mid); max-width: 42em; }
 
 /* Journal */
-.post-head { padding: clamp(56px, 7vw, 112px) 0 var(--head-gap); max-width: 52em; }
+.post-head { padding: clamp(28px, 4vw, 64px) 0 var(--s-4); max-width: 52em; }
 .post-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: var(--s-3); }
-.post-body { padding: var(--s-6) 0 var(--section); }
+.post-body {
+  display: grid;
+  grid-template-areas: "text image";
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(24px, 5vw, 80px);
+  padding-bottom: var(--section);
+}
+.post-body > .prose { grid-area: text; }
+.post-images { grid-area: image; min-width: 0; }
+.post-images__figure { max-width: 24rem; margin: 0; }
+.post-images__figure img { display: block; width: 100%; height: auto; }
+.post-images__figure figcaption { margin-top: var(--s-1); color: var(--ink-mid); font-size: var(--t-small); }
+.post-images__detail { display: block; width: 100%; max-width: 25rem; height: auto; margin-top: var(--s-4); }
 .post-body .prose p:first-child { font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; color: var(--ink); }
+@media (max-width: 768px) {
+  .post-body { gap: var(--s-2); }
+}
 
 /* Service and about */
 .toc { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: var(--s-2) 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }

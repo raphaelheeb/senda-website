@@ -1,13 +1,12 @@
 ---
-title: What we test on Momentum 45
+title: What We Tested on ORMA Momentum
 topic: Engineering
-date: 2026-09-20
-image: /assets/img/web/orma-wheels-1000.jpg
-imageContain: true
-excerpt: Ride feel over long distances, tyre compatibility and durability in changing conditions. Notes from the first test season.
+date: 2026-10-31
+image: /assets/img/journal/orma-rim-measurement-study.png
+imageAlt: Glossy ORMA rim with paper decals and red measurements marked at the top and bottom
+imageCaption: Checking the size and placement of the ORMA wordmark on a prototype rim.
+excerpt: We had these first ORMA Momentum prototypes made to see how different rim designs affected the look and performance of the wheelset. We’ve been testing them in the Swiss Alps and on UK roads since summer 2026.
 ---
-The current test wheelset sets the foundation. Over the season we are looking at ride feel over long distances, tyre compatibility, durability in changing conditions and the balance between aerodynamic performance and handling.
+We compared different rim depths and profile shapes to see how they changed the proportions of the wheel and how it sat against the frame. We also tried different finishes and decal applications. The paper mock-ups let us check the size and placement of the lettering on the curve of the rim.
 
-Final production specifications may still change as testing continues. When they do, we will write about why.
-
-*Sample post for the proposal. Final text to come.*
+On the performance side, we evaluated strength, stiffness, handling in crosswinds and rolling resistance. We wanted the wheels to feel responsive and predictable when the wind picked up, while meeting our expectations for strength and efficiency.
