@@ -6,7 +6,7 @@ layout: layouts/base.liquid
 {%- comment -%} One featured product, v4: intro on tab A / tab B, the product on grey, then where it rides. {%- endcomment -%}
 {%- assign first_ = items | first -%}
 <section class="duo duo--flip">
-  <div class="duo__media duo__media--natural"><img src="{{ standardImage }}" width="1122" height="1402" alt="{{ C.standard_alt }}" fetchpriority="high"></div>
+  <div class="duo__media duo__media--natural"><img src="{{ standardImage }}" width="1122" height="1402" alt="{{ C.standard_alt }}" fetchpriority="high">{% if standardImage contains "orma-30h" %}<span class="micro media-note">{{ t.visual }}</span>{% endif %}</div>
   <div class="duo__text"><div class="duo__inner">
     {% if orma %}<a href="{{ '/orma/' | lurl: lang }}" class="orma-mark orma-mark--display orma-head__mark"><span class="orma-mark__word">{% include "partials/orma-wordmark.liquid" %}</span><span class="orma-mark__by">{{ t.product.orma_by }}</span></a>{% endif %}
     <h1 class="h1">{{ C.title | default: title }}</h1>

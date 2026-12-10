@@ -13,11 +13,11 @@ en:
   story_text: We grew up on Alpine passes and bring materials science and architecture to every bike, from the fibre to the finish.
   made_title: Developed with our partners.
   made_text: We work with the engineering teams of our frame makers, audit materials and processes, and design every finish ourselves.
-  made_alt: Slate Blue SENDA VENT in a sunlit courtyard
+  made_alt: Slate Blue SENDA Vent in a sunlit courtyard
   carbon_title: Stiff where it counts.
   carbon_text: "Different layups and fibre types in each section: stiff where power goes in, compliant where you sit, light overall."
   dims:
-    - ["6.75 kg", "SENDA VENT from, top build"]
+    - ["6.75 kg", "SENDA Vent from, top build"]
     - ["1’180 g", "ORMA Momentum wheelset, 45/45"]
     - ["2026", "Test bikes on the road since"]
   principles_title: Nothing added for show.
@@ -43,11 +43,11 @@ de:
   story_text: Wir sind auf Alpenpässen aufgewachsen und bringen Materialwissenschaft und Architektur in jedes Bike, von der Faser bis zur Farbe.
   made_title: Mit unseren Partnern entwickelt.
   made_text: Wir arbeiten mit den Engineering-Teams unserer Rahmenhersteller, prüfen Materialien und Prozesse und gestalten jede Farbe selbst.
-  made_alt: SENDA VENT in Slate Blue in einem sonnigen Innenhof
+  made_alt: SENDA Vent in Slate Blue in einem sonnigen Innenhof
   carbon_title: Steif, wo es zählt.
   carbon_text: "Unterschiedliche Lagenaufbauten und Fasertypen in jedem Abschnitt: steif, wo die Kraft hineingeht, nachgiebig, wo Du sitzt, und leicht im Ganzen."
   dims:
-    - ["6.75 kg", "SENDA VENT ab, Topausstattung"]
+    - ["6.75 kg", "SENDA Vent ab, Topausstattung"]
     - ["1’180 g", "ORMA Momentum Laufradsatz, 45/45"]
     - ["2026", "Testbikes auf der Strasse seit"]
   principles_title: Nichts nur für den Auftritt.
@@ -78,7 +78,7 @@ de:
     <h2 class="h2">{{ C.made_title }}</h2>
     <p class="sec__text">{{ C.made_text }}</p>
   </div></div>
-  <div class="duo__media"><img src="/assets/img/web/vent-about-courtyard.jpg" width="1376" height="768" style="object-position: 25% center" alt="{{ C.made_alt }}" loading="lazy"></div>
+  <div class="duo__media"><img src="/assets/img/web/vent-about-courtyard-2000.jpg" srcset="/assets/img/web/vent-about-courtyard-1000.jpg 1000w, /assets/img/web/vent-about-courtyard-2000.jpg 1376w" sizes="(max-width: 760px) 100vw, 50vw" width="1376" height="768" style="object-position: 25% center" alt="{{ C.made_alt }}" loading="lazy"></div>
 </section>
 
 <section class="sec" id="engineering">
@@ -94,7 +94,7 @@ de:
 </section>
 
 <section class="sec sec--grey">
-  <div class="wrap g g--reverse">
+  <div class="wrap g">
     <h2 class="h2 tab-a">{{ C.principles_title }}</h2>
     <ul class="tab-b tab-b--wide principles4">
       {% for p in C.principles %}<li><h3 class="h3">{{ p[0] }}</h3><p>{{ p[1] }}</p></li>
@@ -114,7 +114,7 @@ de:
 
 {% unless env.production %}
 <section class="sec sec--grey draft" id="partners" data-draft="Not in launch: partners to confirm">
-  <div class="wrap g g--reverse">
+  <div class="wrap g">
     <h2 class="h2 tab-a">{{ C.partners_title }}</h2>
     <div class="tab-b"><p class="sec__text">{{ C.partners_text }}</p></div>
   </div>

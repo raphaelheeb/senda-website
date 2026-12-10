@@ -54,10 +54,16 @@
     "until": "until",
     "early": "Introductory discount",
     "intro": "Introductory price",
-    "head_vent": "Introductory discount: CHF {discount} off every build. Shipping within Switzerland included.",
-    "head_momentum": "Introductory price: CHF {discount} below list. Shipping within Switzerland included.",
-    "early_note": "Introductory price, CHF {discount} below list. Shipping within Switzerland included.",
-    "intro_note": "Introductory price, CHF {discount} below list. Shipping within Switzerland included."
+    "head_vent": "First series: CHF {discount} off every build, for the first {limit} frames. Shipping within Switzerland included.",
+    "head_momentum": "Introductory price: CHF {discount} below list, for the first {limit} wheelsets. Shipping within Switzerland included.",
+    "early_note": "Introductory price for the first series of {limit} frames, CHF {discount} below list. Shipping within Switzerland included.",
+    "intro_note": "Introductory price for the first {limit} wheelsets, CHF {discount} below list. Shipping within Switzerland included.",
+    "calm_vent": "Introductory price for the first series of {limit} frames.",
+    "calm_momentum": "Introductory price for the first {limit} wheelsets.",
+    "head_vent_full": "The first series is fully reserved. New reservations go to the second series at list price; if a place in the first series becomes free, you move up in the order received. Shipping within Switzerland included.",
+    "head_momentum_full": "The first {limit} wheelsets are reserved. New reservations are at list price; if a place becomes free, you move up in the order received. Shipping within Switzerland included.",
+    "full_note_vent": "Second series, list price. Shipping within Switzerland included.",
+    "full_note_momentum": "List price. Shipping within Switzerland included."
   },
   "signup": {
     "title": "Ride along.",
@@ -82,10 +88,10 @@
     "momentum_note": "Invoiced in full. Delivery {delivery}.",
     "delivery_note": "Delivery {delivery}.",
     "available_note": "In stock. Ships from Zürich in 2 to 3 working days.",
-    "configure": "Customize your SENDA VENT",
+    "configure": "Customize your SENDA Vent",
     "order": "Order",
     "promise_draft": "Service promises: to confirm",
-    "configure_vent": "Customize your SENDA VENT"
+    "configure_vent": "Customize your SENDA Vent"
   },
   "product": {
     "overview": "Overview",
@@ -124,7 +130,7 @@
       "planned": "Planned",
       "confirm": "To confirm"
     },
-    "wheelset_note": "Standard on SENDA VENT. A wider ORMA wheelset for SENDA Gravel is in development.",
+    "wheelset_note": "Standard on SENDA Vent. A wider ORMA wheelset for SENDA Gravel is in development.",
     "see_bikes": "See the bikes",
     "faq_title": "Good to know.",
     "faq_lead": "Anything else:",
@@ -159,9 +165,9 @@
     "discover": "Discover {title}"
   },
   "config": {
-    "title_vent": "Configure SENDA VENT",
+    "title_vent": "Configure SENDA Vent",
     "title_momentum": "Order ORMA Momentum",
-    "desc_vent": "Choose size, colour, groupset, wheels, cockpit and tyres for your SENDA VENT. Binding order with a 30% deposit by invoice.",
+    "desc_vent": "Choose size, colour, groupset, wheels, cockpit and tyres for your SENDA Vent.",
     "desc_momentum": "Choose rim depth front and rear and the freehub for your ORMA Momentum wheelset. Invoiced in full.",
     "crumb_configure": "Configure",
     "crumb_order": "Order",
@@ -276,7 +282,7 @@
     "fit_standover": "Your inseam is below our smallest frame. Write to us and we look at it together.",
     "fit_close": "Close to {sizes} as well.",
     "fit_and": "and",
-    "fit_limit_relaxed": "This is as upright as the SENDA VENT goes. Write to us before you order.",
+    "fit_limit_relaxed": "This is as upright as the SENDA Vent goes. Write to us before you order.",
     "fit_limit": "Your proportions are at the edge of what the cockpit covers. Write to us before you order.",
     "fit_rows": {
       "size": "Size",
@@ -316,6 +322,28 @@
       "your_order": "Your order",
       "contact": "Questions, wishes or a fitting: write to {email}. We answer within one working day.",
       "sign": "Your SENDA Team"
+    },
+    "reserve": {
+      "submit": "Reserve without payment",
+      "terms_note": "I understand that this reservation is free and not binding for either side.",
+      "note_vent": "First series: {series} frames, numbered, at the introductory price. Reserving is free and not binding. The order confirmation with the payment request can come at any time, at the latest by the end of January 2027. You then have {days} days to confirm with the {percent}% deposit; otherwise the reservation lapses.",
+      "note_momentum": "Introductory price for the first {limit} wheelsets. Reserving is free and not binding. The order confirmation with the payment request can come at any time, at the latest by the end of January 2027. You then have {days} days to confirm by paying the invoice; otherwise the reservation lapses.",
+      "summary": "Free reservation. Delivery from early March 2027.",
+      "buy_vent": "Reserve free of charge. First series of {series} frames, delivery {delivery}.",
+      "buy_momentum": "Reserve free of charge. Delivery {delivery}.",
+      "header": "Reserve",
+      "sending": "Sending your reservation…",
+      "failed": "The reservation could not be sent.",
+      "accept_terms": "Please accept the reservation terms.",
+      "done_title": "Thank you, {first}. Your reservation is in.",
+      "done_now_text": "Your reservation confirmation is on its way to {email}. Reservation number {number}.",
+      "done_confirm": "By the end of January 2027 at the latest",
+      "done_confirm_vent": "We send you the order confirmation with the payment request for the deposit of {deposit}. You then have {days} days to confirm; until then nothing is binding.",
+      "done_confirm_momentum": "We send you the order confirmation with the invoice of {total}. You then have {days} days to confirm; until then nothing is binding.",
+      "pay_line": "Free reservation. Later: deposit {deposit}, balance {balance} before final assembly.",
+      "card": "Reserve free of charge. {price}",
+      "note_vent_full": "Second series, at list price. Reserving is free and not binding. If a place in the first series becomes free, you move up in the order received. The order confirmation with the payment request can come at any time. You then have {days} days to confirm with the {percent}% deposit; otherwise the reservation lapses.",
+      "note_momentum_full": "List price. Reserving is free and not binding. If one of the first {limit} places becomes free, you move up in the order received. The order confirmation with the payment request can come at any time. You then have {days} days to confirm by paying the invoice; otherwise the reservation lapses."
     }
   },
   "notfound": {
@@ -346,5 +374,28 @@
   "home": {},
   "tile": {
     "notify": "Be notified"
-  }
+  },
+  "reserve": {
+    "submit": "Reserve without payment",
+    "terms_note": "I understand that this reservation is free and not binding for either side.",
+    "note_vent": "First series: {series} frames, numbered, at the introductory price. Reserving is free and not binding. The order confirmation with the payment request can come at any time, at the latest by the end of January 2027. You then have {days} days to confirm with the {percent}% deposit; otherwise the reservation lapses.",
+    "note_momentum": "Introductory price for the first {limit} wheelsets. Reserving is free and not binding. The order confirmation with the payment request can come at any time, at the latest by the end of January 2027. You then have {days} days to confirm by paying the invoice; otherwise the reservation lapses.",
+    "summary": "Free reservation. Delivery from early March 2027.",
+    "buy_vent": "Reserve free of charge. First series of {series} frames, delivery {delivery}.",
+    "buy_momentum": "Reserve free of charge. Delivery {delivery}.",
+    "header": "Reserve",
+    "sending": "Sending your reservation…",
+    "failed": "The reservation could not be sent.",
+    "accept_terms": "Please accept the reservation terms.",
+    "done_title": "Thank you, {first}. Your reservation is in.",
+    "done_now_text": "Your reservation confirmation is on its way to {email}. Reservation number {number}.",
+    "done_confirm": "By the end of January 2027 at the latest",
+    "done_confirm_vent": "We send you the order confirmation with the payment request for the deposit of {deposit}. You then have {days} days to confirm; until then nothing is binding.",
+    "done_confirm_momentum": "We send you the order confirmation with the invoice of {total}. You then have {days} days to confirm; until then nothing is binding.",
+    "pay_line": "Free reservation. Later: deposit {deposit}, balance {balance} before final assembly.",
+    "card": "Reserve free of charge. {price}",
+    "note_vent_full": "Second series, at list price. Reserving is free and not binding. If a place in the first series becomes free, you move up in the order received. The order confirmation with the payment request can come at any time. You then have {days} days to confirm with the {percent}% deposit; otherwise the reservation lapses.",
+    "note_momentum_full": "List price. Reserving is free and not binding. If one of the first {limit} places becomes free, you move up in the order received. The order confirmation with the payment request can come at any time. You then have {days} days to confirm by paying the invoice; otherwise the reservation lapses."
+  },
+  "visual": "Visualisation"
 }

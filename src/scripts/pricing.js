@@ -97,7 +97,8 @@ export function priceVent(cfg, sel, now = new Date(), lang = "en") {
   const finish = find(vent.finishes, sel.finish);
   const power = sel.power === "yes" ? groupset.powermeter : 0;
   const base = groupset.price + power + (finish.surcharge || 0);
-  const early = offerActive(vent.earlyBird.until, now);
+  // Manual switch: "full": true once the first series (limit) is reserved; later reservations pay list price.
+  const early = !vent.earlyBird.full && offerActive(vent.earlyBird.until, now);
   const discount = early ? vent.earlyBird.discount : 0;
   const shipping = cfg.shipping.included ? 0 : (vent.shipping ?? cfg.shipping.price);
   const total = base - discount + shipping;
@@ -143,7 +144,7 @@ export function priceMomentum(cfg, sel, now = new Date(), lang = "en") {
   const allowed = { rimFront: m.rims, rimRear: m.rims, freehub: ids(m.freehubs) };
   const errors = MOMENTUM_FIELDS.filter((f) => !sel || !allowed[f].includes(String(sel[f])));
   if (errors.length) return { ok: false, errors };
-  const early = offerActive(m.earlyBird.until, now);
+  const early = !m.earlyBird.full && offerActive(m.earlyBird.until, now);
   const discount = early ? m.price - m.earlyBird.price : 0;
   const shipping = cfg.shipping.included ? 0 : (m.shipping ?? cfg.shipping.price);
   const total = m.price - discount + shipping;

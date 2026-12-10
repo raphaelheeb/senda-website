@@ -30,7 +30,7 @@ kits:
 image: /assets/img/web/gravel-frame-sketch-2000.jpg
 imagePosition: center 50%
 alt: Pencil sketch of the SENDA Gravel frame
-sketchNote: Longer chainstays, a lower bottom bracket and a slacker head angle than SENDA VENT. The rest follows when the frame is final.
+sketchNote: Longer chainstays, a lower bottom bracket and a slacker head angle than SENDA Vent. The rest follows when the frame is final.
 sketchHidden:
   - ["Reach", "000"]
   - ["Stack", "000"]
@@ -56,7 +56,7 @@ de:
   storyAlt: Bleistiftstudie des SENDA Rahmens
   tileNote: Demnächst, Mitte 2027
   tileAlt: Bleistiftskizze des SENDA Gravel Rahmens
-  sketchNote: Längere Kettenstreben, ein tieferes Tretlager und ein flacherer Lenkwinkel als beim SENDA VENT. Der Rest folgt, wenn der Rahmen final ist.
+  sketchNote: Längere Kettenstreben, ein tieferes Tretlager und ein flacherer Lenkwinkel als beim SENDA Vent. Der Rest folgt, wenn der Rahmen final ist.
   sketchHidden:
     - ["Reach", "000"]
     - ["Stack", "000"]

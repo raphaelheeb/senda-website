@@ -17,13 +17,6 @@ a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-@media (hover: hover) and (pointer: fine) {
-  .home { cursor: url("/assets/logo/senda-cursor.png") 10 4, auto; }
-  .home :where(a[href], button:enabled, summary) { cursor: pointer; }
-  .home :where(input[type="email"], input[type="text"], input:not([type]), textarea) { cursor: text; }
-  .home :where(select, input[type="checkbox"], input[type="radio"], button:disabled) { cursor: auto; }
-}
-
 .wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--margin)); margin: 0 auto; padding: 0 var(--margin); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -53,6 +46,9 @@ button, input, select { font: inherit; color: inherit; }
 }
 .btn:hover { opacity: 0.82; }
 .btn--light { color: var(--paper); }
+/* The one commercial action per screen: solid (ink on paper, paper on images). */
+.btn--solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn--light.btn--solid { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .btn--ghost-light { background: transparent; color: var(--paper); border-color: rgba(255, 255, 255, 0.6); }
 .btn--wide { width: 100%; }
 .text-link, .linkline {
@@ -728,6 +724,9 @@ main > .section:last-child, main > div:last-child { padding-bottom: var(--sectio
 .subbar { position: sticky; top: var(--header-h); z-index: 40; background: var(--paper); border-bottom: 1px solid var(--line); }
 .subbar__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s-3); height: 52px; }
 .subbar__name { font-size: 15px; font-weight: 600; letter-spacing: var(--track-h3); }
+.subbar__id { display: flex; align-items: baseline; gap: 14px; min-width: 0; white-space: nowrap; }
+.subbar__price { font-size: 15px; color: var(--ink-mid); }
+@media (max-width: 760px) { .subbar__price { display: none; } }
 .subbar__links { display: flex; gap: clamp(16px, 2.2vw, 32px); font: 400 var(--t-label)/1 var(--mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); }
 .subbar__links a { padding: 19px 0 17px; border-bottom: 1px solid transparent; }
 .subbar__links a:hover, .subbar__links a[aria-current] { color: var(--ink); border-bottom-color: var(--ink); }
@@ -1150,6 +1149,7 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 .duo__inner { width: 100%; padding: var(--section) var(--margin); max-width: calc(var(--max) / 2 + var(--margin)); }
 .duo .label { margin-bottom: var(--s-2); }
 .duo__media { position: relative; overflow: hidden; }
+.media-note { position: absolute; left: 16px; bottom: 12px; z-index: 1; pointer-events: none; color: var(--ink-mid); }
 .duo__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .duo__media--contain img { object-fit: contain; padding: 0; }
 .duo__media--sketch img { object-fit: cover; mix-blend-mode: multiply; }
@@ -1367,3 +1367,5 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 :root { --section-air: clamp(72px, 12.2vw, 176px); }
 :is(.hero4, .bleed, .cover, .arc-band) + .sec { padding-top: var(--section-air); }
 .sec:not(.sec--tight-bottom):has(+ :is(.bleed, .cover)) { padding-bottom: var(--section-air); }
+/* Reservation note above the consent box */
+.order-note { font-size: 15px; line-height: 1.55; color: var(--ink-mid); max-width: 38em; padding-left: 12px; border-left: 2px solid var(--ink); }

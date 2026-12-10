@@ -45,6 +45,14 @@ const MAIL = {
     termsUrl: "https://sendabikes.com/terms/",
     close: "Questions, wishes or a fitting: just reply to this email. We answer within one working day.",
     sign: "Your SENDA Team",
+    r_subject: "Your {name} reservation {number}",
+    r_intro: "Thank you for your reservation. We have noted it as follows.",
+    r_number: "Reservation number",
+    r_pay_vent: "Your reservation is free and not binding for either side. We send you the order confirmation with the payment request for the deposit of {deposit} ({percent}%) at any time, at the latest by the end of January 2027. You then have {days} days to confirm; otherwise the reservation lapses.",
+    r_pay_full: "Your reservation is free and not binding for either side. We send you the order confirmation with the invoice of {total} at any time, at the latest by the end of January 2027. You then have {days} days to confirm; otherwise the reservation lapses.",
+    r_balance: "After confirmation: balance {balance}, invoiced before final assembly.",
+    r_terms: "Nothing is owed until you confirm the order confirmation by paying. The introductory price shown here is guaranteed for your reservation.",
+    r_termsLabel: "Reservation and order terms",
   },
   de: {
     subject: "Deine Bestellung {name} {number}",
@@ -65,6 +73,14 @@ const MAIL = {
     termsUrl: "https://sendabikes.com/de/terms/",
     close: "Fragen, Wünsche oder ein Fitting: antworte einfach auf diese E-Mail. Wir antworten innert eines Arbeitstags.",
     sign: "Dein SENDA Team",
+    r_subject: "Deine Reservation {name} {number}",
+    r_intro: "Danke für Deine Reservation. Wir haben sie wie folgt notiert.",
+    r_number: "Reservationsnummer",
+    r_pay_vent: "Deine Reservation ist kostenlos und für beide Seiten unverbindlich. Die Auftragsbestätigung mit der Zahlungsaufforderung für die Anzahlung von {deposit} ({percent} %) senden wir Dir jederzeit, spätestens Ende Januar 2027. Danach hast Du {days} Tage Zeit zu bestätigen; sonst verfällt die Reservation.",
+    r_pay_full: "Deine Reservation ist kostenlos und für beide Seiten unverbindlich. Die Auftragsbestätigung mit der Rechnung über {total} senden wir Dir jederzeit, spätestens Ende Januar 2027. Danach hast Du {days} Tage Zeit zu bestätigen; sonst verfällt die Reservation.",
+    r_balance: "Nach der Bestätigung: Restbetrag {balance}, in Rechnung gestellt vor der Endmontage.",
+    r_terms: "Du schuldest nichts, bis Du die Auftragsbestätigung mit Deiner Zahlung bestätigst. Der hier gezeigte Einführungspreis ist für Deine Reservation garantiert.",
+    r_termsLabel: "Reservations- und Bestellbedingungen",
   },
 };
 const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
@@ -76,15 +92,21 @@ export function customerMailContent(order, cfg) {
   const p = order.price;
   const c = order.customer;
   const name = order.product === "vent" ? cfg.vent.name : cfg.momentum.name;
-  const pay = p.payment === "deposit"
-    ? [fill(w.deposit, { percent: p.depositPercent, deposit: chf2(p.deposit) }), fill(w.balance, { balance: chf2(p.balance) })]
-    : [fill(w.full, { total: chf2(p.total) })];
+  const res = order.type === "reservation";
+  const days = (cfg.reserve && cfg.reserve.window) || 14;
+  const pay = res
+    ? (p.payment === "deposit"
+      ? [fill(w.r_pay_vent, { deposit: chf2(p.deposit), percent: p.depositPercent, days }), fill(w.r_balance, { balance: chf2(p.balance) })]
+      : [fill(w.r_pay_full, { total: chf2(p.total), days })])
+    : p.payment === "deposit"
+      ? [fill(w.deposit, { percent: p.depositPercent, deposit: chf2(p.deposit) }), fill(w.balance, { balance: chf2(p.balance) })]
+      : [fill(w.full, { total: chf2(p.total) })];
   return {
     lang,
-    labels: w,
-    subject: fill(w.subject, { name, number: order.number }),
+    labels: res ? { ...w, number: w.r_number, terms: w.r_termsLabel } : w,
+    subject: fill(res ? w.r_subject : w.subject, { name, number: order.number }),
     greeting: fill(w.greeting, { first: c.firstName, last: c.lastName }),
-    intro: w.intro,
+    intro: res ? w.r_intro : w.intro,
     number: order.number,
     summary: p.summary,
     code: p.code,
@@ -94,7 +116,7 @@ export function customerMailContent(order, cfg) {
     pay,
     delivery: fill(w.delivery, { date: monthYear(p.delivery, lang) }),
     address: [`${c.firstName} ${c.lastName}`, c.street, `${c.zip} ${c.city}`, w.country],
-    refund: p.payment === "deposit" ? w.refundDeposit : w.refundFull,
+    refund: res ? w.r_terms : p.payment === "deposit" ? w.refundDeposit : w.refundFull,
     terms: w.termsUrl,
     close: w.close,
     sign: w.sign,
@@ -173,7 +195,7 @@ export function internalMailText(order) {
   const c = order.customer;
   const p = order.price;
   return [
-    `New order ${order.number}, received ${order.receivedAt}`, "",
+    `New ${order.type === "reservation" ? "reservation (free, not binding)" : "order"} ${order.number}, received ${order.receivedAt}`, "",
     `${c.firstName} ${c.lastName}`, c.email, c.phone, c.street, `${c.zip} ${c.city}`, "",
     ...p.summary.map(([k, v]) => `${k}: ${v}`), `Article code: ${p.code}`, "",
     ...p.lines.map(([k, v]) => `${k}: ${typeof v === "number" ? chf(v) : v}`), `Total incl. VAT: ${chf2(p.total)}`,
@@ -190,7 +212,7 @@ export async function sendInternalMail(env, order) {
   await mailersend(env, {
     to: [{ email: env.ORDER_INBOX || "info@sendabikes.com", name: "SENDA orders" }],
     reply_to: { email: c.email, name: `${c.firstName} ${c.lastName}` },
-    subject: `New order ${order.number} · ${c.firstName} ${c.lastName} · ${chf(order.price.total)}`,
+    subject: `New ${order.type === "reservation" ? "reservation" : "order"} ${order.number} · ${c.firstName} ${c.lastName} · ${chf(order.price.total)}`,
     text: internalMailText(order),
   });
 }
@@ -210,7 +232,7 @@ export function sheetRow(order) {
   const p = order.price;
   const received = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Zurich", dateStyle: "short", timeStyle: "short" }).format(new Date(order.receivedAt));
   return [
-    received, order.number, order.product === "vent" ? "SENDA VENT" : "ORMA Momentum", p.code,
+    received, order.number, (order.product === "vent" ? "SENDA Vent" : "ORMA Momentum") + (order.type === "reservation" ? " (reservation)" : ""), p.code,
     c.firstName, c.lastName, c.email, c.phone, c.street, c.zip, c.city,
     s.size || "", s.finish || "", (s.groupset || "") + (s.power === "yes" ? " + power meter" : ""), s.crank || "", s.chainring || "", s.cassette || "",
     s.rimFront || "", s.rimRear || "", s.bar || "", s.stem || "", s.spacers || "", s.tyre || "",

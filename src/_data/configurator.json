@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for the SENDA VENT configurator and ORMA Momentum orders. Prices in CHF incl. Swiss VAT. The order endpoint (worker/) recalculates every price from this file; values sent by the browser are never trusted. Dates are inclusive, Europe/Zurich.",
+  "_comment": "Single source of truth for the SENDA Vent configurator and ORMA Momentum orders. Prices in CHF incl. Swiss VAT. The order endpoint (worker/) recalculates every price from this file; values sent by the browser are never trusted. Dates are inclusive, Europe/Zurich.",
   "currency": "CHF",
   "vatNote": "Prices incl. 8.1% Swiss VAT.",
   "shipping": {
@@ -12,8 +12,15 @@
     "included": true
   },
   "orderEmail": "info@sendabikes.com",
+  "mode": "reserve",
+  "reserve": {
+    "_comment": "mode \"reserve\": free, non-binding reservations; the payment request follows later. Switch mode to \"order\" once SENDA GmbH takes binding orders, and then also change the reservation FAQs (bikes.11tydata.json, service.liquid).",
+    "series": 20,
+    "payBy": "2027-01-31",
+    "window": 14
+  },
   "vent": {
-    "name": "SENDA VENT",
+    "name": "SENDA Vent",
     "code": "VENT",
     "deposit": {
       "percent": 30
@@ -22,7 +29,9 @@
     "earlyBird": {
       "discount": 400,
       "until": null,
-      "label": "Introductory discount"
+      "label": "Introductory discount",
+      "limit": 20,
+      "full": false
     },
     "sizes": [
       {
@@ -307,7 +316,9 @@
     "earlyBird": {
       "price": 1080,
       "until": null,
-      "label": "Introductory price"
+      "label": "Introductory price",
+      "limit": 20,
+      "full": false
     },
     "delivery": "2027-03-01",
     "rims": [
