@@ -1,9 +1,9 @@
 ---
 title: ORMA — The Sum of Its Parts
 topic: Development
-date: 2026-11-07
-image: /assets/img/web/orma-30h-exact-overlay.png
-imageAlt: A pair of ORMA Momentum wheels
+date: 2026-10-31
+image: /assets/logo/orma-master-31-black.svg
+imageAlt: ORMA wordmark
 imageContain: true
 excerpt: In developing ORMA, our ambition is to create wheelsets that complement both the performance and design philosophy of SENDA.
 ---
@@ -15,4 +15,6 @@ While low weight and aerodynamic efficiency are important considerations, we pla
 
 Our current wheelsets form the basis for further testing and refinement. Alongside their technical development, we are exploring a visual identity for ORMA that follows the same principles of restraint, precision and attention to detail that guide the design of our bicycles.
 
-The ambition is to find a considered balance between performance, quality and design.
+While wheelsets are the starting point for ORMA, we see the potential to gradually extend the range to other high-end bicycle components, such as saddles and bottle cages. Each will be approached with the same care in the selection of materials, manufacturing partners and design.
+
+Across the range, our ambition remains the same: to find a considered balance between performance, quality and design.
