@@ -46,8 +46,8 @@ button, input, select { font: inherit; color: inherit; }
 }
 .btn:hover { opacity: 0.82; }
 .btn--light { color: var(--paper); }
-/* The one commercial action per screen: solid (ink on paper, paper on images). */
-.btn--solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+/* Solid commercial actions use a white fill. */
+.btn--solid { background: var(--paper); color: var(--ink); border-color: var(--ink); }
 .btn--light.btn--solid { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .btn--ghost-light { background: transparent; color: var(--paper); border-color: rgba(255, 255, 255, 0.6); }
 .btn--wide { width: 100%; }
@@ -963,7 +963,7 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 .geo-pick__row dt { display: flex; align-items: center; }
 .geo-pick__row dd { font-variant-numeric: tabular-nums; }
 .geo-chip { min-width: 52px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); background: #fff; font: 400 var(--t-label)/1 var(--mono); letter-spacing: var(--track-label); cursor: pointer; }
-.geo-chip[aria-checked="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.geo-chip[aria-checked="true"] { border-color: var(--ink); background: var(--tint); color: var(--ink); }
 @media (max-width: 760px) { .footer-signup { grid-template-columns: 1fr; gap: var(--s-2); } }
 
 /* ---------- Homepage 2026-11-23 evening ---------- */
@@ -1062,6 +1062,14 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 /* Images edge to edge */
 .bleed { margin: 0; position: relative; }
 .bleed img { display: block; width: 100%; height: auto; }
+.bleed--frameset { display: grid; grid-template-columns: 5% 90% 5%; }
+/* Reflect the outer strips of the photo to continue the grey backdrop. */
+.bleed--frameset::before, .bleed--frameset::after {
+  content: "";
+  background: url("/assets/img/web/vent-colour-slate-blue-2-2000.jpg") left center / auto 100% no-repeat;
+  transform: scaleX(-1);
+}
+.bleed--frameset::after { background-position: right center; }
 .bleed--caption figcaption { position: absolute; left: 0; right: 0; bottom: 16px; color: #fff; }
 
 /* Hero: one line claim, one line offer of SENDA */
