@@ -3,7 +3,7 @@ title: Built Around You.
 topic: Fit
 date: 2026-12-09
 image: /assets/img/web/rider-champagne-alps-2000.jpg
-imageAlt: A rider with her Champagne Silver SENDA VENT on an Alpine pass road
+imageAlt: A rider with her Champagne Silver SENDA Vent on an Alpine pass road
 excerpt: We believe a bicycle should adapt to the rider, rather than the rider having to adapt to the bicycle.
 ---
 Our approach is to offer greater flexibility in the configuration of each bicycle, allowing it to be built around the individual.

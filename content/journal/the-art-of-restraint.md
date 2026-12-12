@@ -3,7 +3,7 @@ title: The Art of Restraint
 topic: Design
 date: 2026-11-14
 image: /assets/img/web/frame-detail-slate-blue-2000.jpg
-imageAlt: Close-up of the SENDA VENT frame in Slate Blue
+imageAlt: Close-up of the SENDA Vent frame in Slate Blue
 excerpt: Our interest in design extends beyond cycling. We draw much of our inspiration from architecture, where proportion, materiality, simplicity and rigorous attention to detail are fundamental principles.
 ---
 These are principles we seek to translate into the design of our bicycles. We are drawn to clean lines, understated graphics and carefully considered colour palettes. An aesthetic that allows the form of the bicycle to speak for itself.

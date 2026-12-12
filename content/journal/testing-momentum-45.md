@@ -2,7 +2,7 @@
 title: What We Tested on ORMA Momentum
 topic: Engineering
 date: 2026-11-07
-image: /assets/img/journal/orma-rim-measurement-study.png
+image: /assets/img/journal/orma-rim-measurement-study-2000.jpg
 imageAlt: Glossy ORMA rim with paper decals and red measurements marked at the top and bottom
 imageCaption: Checking the size and placement of the ORMA wordmark on a prototype rim.
 excerpt: We had these first ORMA Momentum prototypes made to see how different rim designs affected the look and performance of the wheelset. We’ve been testing them in the Swiss Alps and on UK roads since summer 2026.
