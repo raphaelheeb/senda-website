@@ -1,5 +1,4 @@
 {
   "layout": "layouts/post.liquid",
-  "permalink": "/journal/{{ page.fileSlug }}/",
-  "published": false
+  "permalink": "/journal/{{ page.fileSlug }}/"
 }

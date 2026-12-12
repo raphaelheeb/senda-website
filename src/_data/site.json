@@ -30,8 +30,7 @@
     },
     {
       "label": "Journal",
-      "url": "/journal/",
-      "draft": true
+      "url": "/journal/"
     },
     {
       "label": "About",
@@ -77,8 +76,7 @@
         },
         {
           "label": "Journal",
-          "url": "/journal/",
-          "draft": true
+          "url": "/journal/"
         }
       ]
     },
