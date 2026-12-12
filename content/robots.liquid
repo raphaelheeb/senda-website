@@ -1,0 +1,14 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+{%- comment -%} Previews stay out of search engines; production points them to the sitemap. {%- endcomment -%}
+{%- if env.production -%}
+User-agent: *
+Allow: /
+
+Sitemap: {{ site.url }}/sitemap.xml
+{%- else -%}
+User-agent: *
+Disallow: /
+{%- endif %}
