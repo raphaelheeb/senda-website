@@ -25,7 +25,9 @@ const tmp = `${outDir}/.pages`;
 
 // ---- Serve _site/ (unless a base URL is given) ----
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".ico": "image/x-icon", ".xml": "application/xml" };
-let BASE = process.argv[2]?.replace(/\/$/, "");
+// --journal: the Journal (preview-only, English only) as its own PDF; build without SENDA_BUILD first.
+const JOURNAL = process.argv.includes("--journal");
+let BASE = process.argv.slice(2).find((a) => !a.startsWith("--"))?.replace(/\/$/, "");
 let server;
 if (!BASE) {
   server = createServer(async (req, res) => {
@@ -72,7 +74,7 @@ async function apiOrder(route) {
 
 // ---- Pages ----
 const SAMPLE = { firstName: "Anna", lastName: "Muster", email: "anna.muster@example.ch", phone: "+41 79 123 45 67", street: "Bahnhofstrasse 1", zip: "8001", city: "Zürich" };
-const PAGES = [
+const SITE_PAGES = [
   ["01", "Home", "/"],
   ["02", "Bikes", "/bikes/"],
   ["03", "SENDA Vent", "/bikes/vent/"],
@@ -93,7 +95,13 @@ const PAGES = [
   ["18", "Order terms", "/terms/"],
 ];
 const WIDTHS = [["desktop", 1440, 900], ["mobile", 390, 844]];
-const LANGS = ["en", "de"];
+const JOURNAL_PAGES = existsSync("content/journal")
+  ? [["01", "Journal", "/journal/"], ...(await import("node:fs")).readdirSync("content/journal")
+      .filter((f) => f.endsWith(".md")).sort()
+      .map((f, i) => [String(i + 2).padStart(2, "0"), "Journal: " + f.replace(/\.md$/, ""), `/journal/${f.replace(/\.md$/, "")}/`])]
+  : [];
+const PAGES = JOURNAL ? JOURNAL_PAGES : SITE_PAGES;
+const LANGS = JOURNAL ? ["en"] : ["en", "de"];
 
 const chromePath = [
   process.env.REVIEW_CHROME,
@@ -202,7 +210,7 @@ for (const lang of LANGS) {
       await page.close();
     }
     await context.close();
-    const out = `${outDir}/SENDA-review-${day}-${lang.toUpperCase()}-${label}.pdf`;
+    const out = `${outDir}/SENDA-review-${day}-${JOURNAL ? "Journal-" : ""}${lang.toUpperCase()}-${label}.pdf`;
     execFileSync("qpdf", ["--empty", "--pages", ...files, "--", out]);
     console.log(out);
   }
