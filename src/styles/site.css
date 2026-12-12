@@ -837,7 +837,10 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 .sizechart__label { font: 400 11px/1 var(--mono); white-space: nowrap; }
 .sizechart__row--scale .sizechart__track { height: 18px; border-top: 1px solid var(--line); }
 .sizechart__tick { position: absolute; top: 6px; left: calc((var(--x) - 150) / 50 * 100%); transform: translateX(-50%); font: 400 11px/1 var(--mono); color: var(--grey); }
-/* Axis labels: frame size above the size column, rider height centred under the scale */
+/* Axis labels: frame size turned -90° along the size column, rider height centred under the scale */
+.sizechart__rows { grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; }
+.sizechart__rows > .sizechart__row { grid-column: 2; }
+.sizechart__axis--y { grid-column: 1; align-self: center; justify-self: center; writing-mode: vertical-rl; transform: rotate(180deg); }
 .sizechart__axis { font: 400 var(--t-label)/1 var(--mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); white-space: nowrap; }
 .sizechart__axis--x { display: block; text-align: center; margin-top: 4px; }
 /* Hover: the bar fills with ink, the others step back, the size name darkens */
