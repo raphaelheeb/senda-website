@@ -1319,3 +1319,15 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 .sec:not(.sec--tight-bottom):has(+ :is(.bleed, .cover)) { padding-bottom: var(--section-air); }
 /* Reservation note above the consent box */
 .order-note { font-size: 15px; line-height: 1.55; color: var(--ink-mid); max-width: 38em; padding-left: 12px; border-left: 2px solid var(--ink); }
+
+/* ORMA head (ORMA page, Wheelsets page): calmer and balanced.
+   The wordmark is a signature, not a second headline: smaller, with "by SENDA" close beside it on the baseline.
+   Clear space separates the brand from the statement; the sentence follows the headline closely. */
+.orma-head__mark.orma-mark--display { align-items: baseline; gap: 4px; margin-bottom: var(--s-6); }
+.orma-head__mark.orma-mark--display .orma-logo { width: clamp(180px, 15vw, 240px); }
+.orma-head__mark.orma-mark--display .orma-mark__by { margin-bottom: 0; position: relative; top: -0.45em; }  /* sits on the letters' baseline, not the image edge */
+.orma-head__mark + .h1 + .sec__text { margin-top: var(--s-3); max-width: 28em; }
+@media (max-width: 760px) {
+  .orma-head__mark.orma-mark--display { margin-bottom: var(--s-5); }
+  .orma-head__mark.orma-mark--display .orma-logo { width: 168px; }
+}
