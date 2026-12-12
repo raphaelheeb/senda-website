@@ -256,7 +256,7 @@ layout: layouts/base.liquid
 {% unless sketch %}
 <section class="sec" id="geometry">
   <div class="wrap">
-    <div class="g sec-head4"><h2 class="h2 tab-a">{{ t.product.geometry }}</h2><p class="sec__text tab-b">{{ geometrySource_ | default: t.product.geometry_pending }}</p></div>
+    <div class="g sec-head4"><h2 class="h2 tab-a">{{ t.product.geometry }}</h2>{%- comment -%} The tables carry their units; a note only while the numbers are still to come, or when a product sets geometrySource. {%- endcomment -%}{% if geometrySource_ %}<p class="sec__text tab-b">{{ geometrySource_ }}</p>{% elsif geometryRows == nil %}<p class="sec__text tab-b">{{ t.product.geometry_pending }}</p>{% endif %}</div>
     {% if geometryImage %}<img class="geometry-drawing" src="{{ geometryImage }}" alt="{{ t.product.geometry }} {{ title }}" loading="lazy">{% endif %}
     {% if geometryRows %}
     <div class="geo-pick" data-geo>
