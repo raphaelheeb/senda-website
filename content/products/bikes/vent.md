@@ -46,11 +46,11 @@ tileImage: /assets/img/web/vent-master-nondrive-1000.jpg
 tileAlt: SENDA Vent in Slate Blue from the non-drive side
 ride:
   title: How it rides.
-  intro: A race bike that balances aero and weight. Fast on the flat, light enough for long climbs.
+  intro: A race bike that balances aero and weight. Fast on the flat, light for long climbs.
   items:
     - ["Fast on the flat", "Aero tube shapes and 45 or 50 mm ORMA rims hold the speed when the road runs straight."]
-    - ["Light on the climbs", "From 6.75 kg, with a 780 g frame, so long climbs stay a pleasure."]
-    - ["Direct when you push", "A stiff carbon layup and a one-piece carbon cockpit put your power on the road."]
+    - ["Light on the climbs", "From 6.75 kg, with a sub-800 g frame (size M), so long climbs stay a pleasure."]
+    - ["Direct when you push", "A stiff carbon layup and a one-piece carbon cockpit transfer your power on the road."]
 image2: /assets/img/web/frame-detail-slate-blue-1000.jpg
 image3: /assets/img/web/frame-detail-champagne-1000.jpg
 storyImage: /assets/img/web/vent-studio-rose-2000.jpg
