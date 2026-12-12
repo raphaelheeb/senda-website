@@ -41,8 +41,9 @@ export default function (eleventyConfig) {
       .getFilteredByGlob("content/products/**/*.md")
       .sort((a, b) => (a.data.order || 99) - (b.data.order || 99))
   );
+  // Journal posts, newest first; each language page of a post is in the collection (filter with in_lang)
   eleventyConfig.addCollection("journal", (api) =>
-    api.getFilteredByGlob("content/journal/*.md").sort((a, b) => b.date - a.date)
+    api.getFilteredByGlob("content/journal/*.md").filter((p) => p.url).sort((a, b) => b.date - a.date)
   );
 
   // Products of one category in one language:
@@ -50,6 +51,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("in_category", (items, category, lang = "en") =>
     (items || []).filter((p) => p.data.category === category && (p.data.lang || "en") === lang)
   );
+
+  // Pages of one language: {% assign posts = collections.journal | in_lang: "en" %}
+  eleventyConfig.addFilter("in_lang", (items, lang = "en") => (items || []).filter((p) => (p.data.lang || "en") === lang));
 
   // Swiss number format with apostrophe: 5400 -> "5’400"
   eleventyConfig.addFilter("chf", (n) => String(Math.round(Math.abs(Number(n)))).replace(/\B(?=(\d{3})+(?!\d))/g, "’"));
@@ -72,7 +76,7 @@ export default function (eleventyConfig) {
   });
 
   // Internal link in the page's language: "/bikes/" | lurl: lang -> "/de/bikes/"
-  const shared = /^\/(legal|assets|scripts|styles|api|journal)\/|^\/story\.html/;
+  const shared = /^\/(legal|assets|scripts|styles|api)\/|^\/story\.html/;
   const lurl = (url, lang) => {
     const u = String(url ?? "");
     if (lang !== "de" || !u.startsWith("/") || shared.test(u) || u.startsWith("/de/")) return u;
@@ -83,11 +87,14 @@ export default function (eleventyConfig) {
   // The same page in the other language, or that language's home page if there is none.
   const altTarget = (url, lang) => (lang === "de" ? (url.replace(/^\/de(\/|$)/, "/") || "/") : lurl(url, "de"));
   const altExists = (url, lang, all) => {
+    if (typeof url !== "string") return false; // pages that are not written (permalink: false)
     const target = altTarget(url, lang);
     return target !== url && (all || []).some((p) => p.url === target);
   };
   eleventyConfig.addFilter("alt_url", (url, lang, all) =>
-    altExists(url, lang, all) ? altTarget(url, lang) : lang === "de" ? "/" : "/de/");
+    typeof url !== "string" ? "/" : altExists(url, lang, all) ? altTarget(url, lang)
+      : url.includes("/journal/") ? (lang === "de" ? "/journal/" : "/de/journal/")
+      : lang === "de" ? "/" : "/de/");
   // True when the page has a real counterpart in the other language (for hreflang links)
   eleventyConfig.addFilter("has_alt", (url, lang, all) => altExists(url, lang, all));
 

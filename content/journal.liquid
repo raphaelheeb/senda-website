@@ -1,27 +1,48 @@
 ---
 layout: layouts/base.liquid
-permalink: /journal/
+pagination: { data: site.langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{% if lang == 'de' %}/de{% endif %}/journal/"
 title: Journal
+en:
+  title: Journal
+  description: Notes from the development of SENDA Vent and ORMA Momentum.
+  lead: Notes from the development of SENDA Vent and ORMA Momentum.
+de:
+  title: Journal
+  description: Notizen aus der Entwicklung von SENDA Vent und ORMA Momentum.
+  lead: Notizen aus der Entwicklung von SENDA Vent und ORMA Momentum.
 ---
+{%- comment -%}
+  Every post is listed in both languages. In German a post shows its `de:` text and links to its German page;
+  a post without a German version yet is shown in English (marked lang="en") and links to the English page.
+{%- endcomment -%}
 <div class="wrap">
   <header class="page-head">
     <h1 class="h1 journal-title">Journal</h1>
-    <p class="lead">Notes from the development of SENDA Vent and ORMA Momentum.</p>
+    <p class="lead">{{ C.lead }}</p>
   </header>
   <section class="journal-entries" aria-label="Journal entries">
-    {% for post in collections.journal %}
-    <article class="journal-entry">
+    {% assign posts = collections.journal | in_lang: "en" %}
+    {% assign posts_de = collections.journal | in_lang: "de" %}
+    {% for post in posts %}
+    {%- assign pd = post.data.de -%}
+    {%- assign translated = false -%}{%- assign link = post.url -%}
+    {%- if lang == "de" -%}{%- for q in posts_de -%}{%- if q.page.fileSlug == post.page.fileSlug -%}{%- assign translated = true -%}{%- assign link = q.url -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+    <article class="journal-entry"{% if lang == "de" and translated == false %} lang="en"{% endif %}>
       <div class="journal-entry__image{% if post.data.imageContain %} journal-entry__image--grey{% endif %}{% if post.data.imageFill %} journal-entry__image--fill{% endif %}{% if post.data.imageCaption %} journal-entry__image--natural{% endif %}">
-        <img src="{{ post.data.image }}" alt="{{ post.data.imageAlt | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+        <img src="{{ post.data.image }}" alt="{% if translated and pd.imageAlt %}{{ pd.imageAlt | escape }}{% else %}{{ post.data.imageAlt | escape }}{% endif %}"{% unless forloop.first %} loading="lazy"{% endunless %}>
       </div>
       <div class="journal-entry__text">
         <time class="micro" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time>
+        {% if translated %}
+        <h2 class="h2">{{ pd.title }}</h2>
+        <p>{{ pd.excerpt }}</p>
+        {% if post.data.showFullInJournal %}{{ pd.body | md }}{% else %}<a class="journal-entry__read" href="{{ link }}">{{ t.journal.read }}</a>{% endif %}
+        {% else %}
+        {% if lang == "de" %}<p class="micro journal-entry__lang" lang="de">{{ t.journal.english }}</p>{% endif %}
         <h2 class="h2">{{ post.data.title }}</h2>
         <p>{{ post.data.excerpt }}</p>
-        {% if post.data.showFullInJournal %}
-          {{ post.templateContent }}
-        {% else %}
-          <a class="journal-entry__read" href="{{ post.url }}" aria-label="Read the story: {{ post.data.title | escape }}">Read the story</a>
+        {% if post.data.showFullInJournal %}{{ post.templateContent }}{% else %}<a class="journal-entry__read" href="{{ link }}">{% if lang == "de" %}<span lang="de">{{ t.journal.read }}</span>{% else %}{{ t.journal.read }}{% endif %}</a>{% endif %}
         {% endif %}
       </div>
     </article>

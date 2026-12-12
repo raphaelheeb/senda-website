@@ -24,7 +24,8 @@ This repo is the brand site; it becomes a Shopify shop later (theme in a separat
 - Languages: every page is built in English and German (`pagination` over `site.langs`, German under `/de/`).
   Interface text: `src/_data/i18n/en.json` and `de.json` (same keys, available as `t`). Page copy: `en:` and `de:` blocks in each page's
   front matter (available as `C`). Product text: English in the product file, German in its `de:` block (available as `L`, used as
-  `{{ L.summary | default: summary }}`). Internal links go through `| lurl: lang`. German: Swiss spelling (ss), Du capitalised.
+  `{{ L.summary | default: summary }}`). Journal posts: English in the post, German in its `de:` block (title, excerpt, body in Markdown, optional imageAlt/imageCaption/detailImageAlt);
+  the German page `/de/journal/<slug>/` is built only once `de.title` exists, until then the German overview lists the post in English. Internal links go through `| lurl: lang`. German: Swiss spelling (ss), Du capitalised.
 - Numbers: Swiss apostrophe as thousands separator (CHF 5’400), on both languages.
 - Merging the redesign into `main` only changes the live site once production serves the Eleventy build (Vercel or Cloudflare Pages).
   Until that hosting move, review on Vercel previews only.
