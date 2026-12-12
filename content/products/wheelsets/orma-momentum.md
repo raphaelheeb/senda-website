@@ -67,7 +67,7 @@ de:
     - ["Innen- / Aussenbreite", "24 mm / 29.5 mm"]
     - ["Felgenhöhe", "45 oder 50 mm"]
     - ["Naben", "Unter 290 g vorne und hinten; gedichtete Lager, 6802 vorne, 15267 / 6802 hinten"]
-    - ["Freilaufmechanik", "Innenliegender Zahnscheibenfreilauf, 36T"]
+    - ["Freilaufmechanik", "Innenliegender Star-Ratchet-Freilauf, 36T"]
     - ["Freilauf", "Shimano HG oder SRAM XDR"]
     - ["Bremsscheibenaufnahme", "Center Lock"]
     - ["Speichensystem", "Straight-Pull"]

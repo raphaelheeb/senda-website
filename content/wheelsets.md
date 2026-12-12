@@ -35,7 +35,7 @@ de:
     - Hooked-Carbonfelgen, tubeless-tauglich
     - 45 oder 50 mm hoch, vorne und hinten frei wählbar
     - 20 / 20 Carbonspeichen, 3.8 mm
-    - Naben unter 290 g, Zahnscheibenfreilauf 36T
+    - Naben unter 290 g, Star-Ratchet-Freilauf 36T
     - Von Hand eingespeicht
     - 1’180 g in 45/45, ohne Felgenband
   standard_title: Standard an jedem SENDA.
