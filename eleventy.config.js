@@ -10,6 +10,7 @@
 // on GitHub Pages serves them) but replaced in the build.
 
 import markdownIt from "markdown-it";
+import { protectEmails } from "./src/_lib/protect-email.js";
 
 const production = process.env.SENDA_BUILD === "production";
 
@@ -89,6 +90,13 @@ export default function (eleventyConfig) {
     altExists(url, lang, all) ? altTarget(url, lang) : lang === "de" ? "/" : "/de/");
   // True when the page has a real counterpart in the other language (for hreflang links)
   eleventyConfig.addFilter("has_alt", (url, lang, all) => altExists(url, lang, all));
+
+  // Email addresses stay out of the HTML for harvesting bots; /scripts/mail.js restores them.
+  eleventyConfig.addTransform("protect-email", function (content) {
+    const out = this.page.outputPath || "";
+    if (!out.endsWith(".html")) return content;
+    return protectEmails(content, out.includes("/de/") ? "/de/service/" : "/service/");
+  });
 
   // Markdown for translated body text kept in front matter (de.body)
   const md = markdownIt({ html: true });
