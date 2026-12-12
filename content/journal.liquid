@@ -28,7 +28,7 @@ de:
     {%- assign pd = post.data.de -%}
     {%- assign translated = false -%}{%- assign link = post.url -%}
     {%- if lang == "de" -%}{%- for q in posts_de -%}{%- if q.page.fileSlug == post.page.fileSlug -%}{%- assign translated = true -%}{%- assign link = q.url -%}{%- endif -%}{%- endfor -%}{%- endif -%}
-    <article class="journal-entry"{% if lang == "de" and translated == false %} lang="en"{% endif %}>
+    <article class="journal-entry{% unless env.production %}{% if post.data.scheduled %} draft{% endif %}{% endunless %}"{% if post.data.scheduled %} data-draft="Scheduled {{ post.date | date: '%d.%m.%Y' }}"{% endif %}{% if lang == "de" and translated == false %} lang="en"{% endif %}>
       <div class="journal-entry__image{% if post.data.imageContain %} journal-entry__image--grey{% endif %}{% if post.data.imageFill %} journal-entry__image--fill{% endif %}{% if post.data.imageCaption %} journal-entry__image--natural{% endif %}">
         <img src="{{ post.data.image }}" alt="{% if translated and pd.imageAlt %}{{ pd.imageAlt | escape }}{% else %}{{ post.data.imageAlt | escape }}{% endif %}"{% unless forloop.first %} loading="lazy"{% endunless %}>
       </div>

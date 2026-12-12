@@ -1,0 +1,30 @@
+# Publishes scheduled journal posts: rebuilds the production site every morning and deploys it
+# to the Cloudflare Worker. A post appears on the first build on or after the date in its front matter.
+#
+# Needs two repository secrets (GitHub > Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   token with the "Edit Cloudflare Workers" template
+#   CLOUDFLARE_ACCOUNT_ID  the account id shown in the Cloudflare dashboard
+name: Publish scheduled posts
+on:
+  schedule:
+    - cron: "0 5 * * *"   # 05:00 UTC = 06:00 in Zürich in winter, 07:00 in summer
+  workflow_dispatch:       # "Run workflow" button for a manual rebuild
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: launch
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SENDA_BUILD: production
+      - run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

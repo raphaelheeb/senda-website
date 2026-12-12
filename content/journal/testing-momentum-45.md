@@ -1,7 +1,7 @@
 ---
 title: What We Tested on ORMA Momentum
 topic: Engineering
-date: 2026-11-07
+date: 2026-12-20
 image: /assets/img/journal/orma-rim-measurement-study-2000.jpg
 imageAlt: Glossy ORMA rim with paper decals and red measurements marked at the top and bottom
 imageCaption: Checking the size and placement of the ORMA wordmark on a prototype rim.

@@ -1,6 +1,7 @@
 ---
 layout: layouts/base.liquid
 ---
+{% unless env.production %}{% if scheduled %}<div class="draft-banner">Scheduled: published on {{ page.date | date: "%d.%m.%Y" }}</div>{% endif %}{% endunless %}
 <article class="journal-post">
   <div class="wrap">
     <header class="post-head">

@@ -16,8 +16,13 @@ const production = process.env.SENDA_BUILD === "production";
 
 export default function (eleventyConfig) {
   // Launch scope: pages marked `published: false` exist in previews only.
+  // Journal posts dated in the future are scheduled: left out of production until their date
+  // (a daily rebuild, .github/workflows/publish-daily.yml, publishes them); previews show them marked.
+  const buildTime = new Date();
   eleventyConfig.addPreprocessor("launch-scope", "*", (data) => {
     if (production && data.published === false) return false;
+    const input = (data.page && data.page.inputPath) || "";
+    if (production && input.includes("/content/journal/") && data.date && new Date(data.date) > buildTime) return false;
   });
 
   const passthrough = [

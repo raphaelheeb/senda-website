@@ -1,7 +1,7 @@
 ---
 title: Built Around You.
 topic: Fit
-date: 2026-12-09
+date: 2027-01-01
 image: /assets/img/web/rider-champagne-alps-2000.jpg
 imageAlt: A rider with her Champagne Silver SENDA Vent on an Alpine pass road
 excerpt: We believe a bicycle should adapt to the rider, rather than the rider having to adapt to the bicycle.

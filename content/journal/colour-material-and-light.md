@@ -1,7 +1,7 @@
 ---
 title: Colour, Material and Light
 topic: Design
-date: 2026-11-21
+date: 2026-12-28
 image: /assets/img/journal/paint-samples.jpg
 imageAlt: Numbered tubes in silver, brown, blue and black finishes
 detailImage: /assets/img/journal/paint-finishes.jpg

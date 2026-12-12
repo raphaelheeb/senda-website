@@ -19,4 +19,8 @@ export default {
     before: (langs, data) => (data.de && data.de.title ? langs : langs.filter((l) => l !== "de")),
   },
   permalink: "{% if lang == 'de' %}/de{% endif %}/journal/{{ page.fileSlug }}/",
+  eleventyComputed: {
+    // Dated in the future: only in previews until that day (see launch-scope in eleventy.config.js)
+    scheduled: (data) => Boolean(data.date) && new Date(data.date) > new Date(),
+  },
 };

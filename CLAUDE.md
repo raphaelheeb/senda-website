@@ -53,6 +53,9 @@ This repo is the brand site; it becomes a Shopify shop later (theme in a separat
 - `{% unless env.production %}...{% endunless %}` wraps draft sections; give them `class="draft" data-draft="reason"`.
 - `SENDA_BUILD=production npm run build` builds the launch scope only (set this env var for production on the host).
 - Rule for publishing a page: real text, real images, no "to come" visible.
+- Journal scheduling: a post whose `date` is in the future is left out of the production build until that day; previews show it
+  marked "Scheduled". `.github/workflows/publish-daily.yml` rebuilds and deploys production every morning (needs the secrets
+  CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID). To schedule a post, give it the date it should appear.
 
 ## Site structure (target)
 - Header: Bikes · Wheelsets · Components · Clothing | Journal · About · Search · DE/EN · Cart (or "Join the list" before the shop).
