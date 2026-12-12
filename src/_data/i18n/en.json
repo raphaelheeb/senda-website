@@ -329,8 +329,8 @@
     "reserve": {
       "submit": "Reserve without payment",
       "terms_note": "I understand that this reservation is free and not binding for either side.",
-      "note_vent": "First series: {series} frames, numbered, at the introductory price. Reserving is free and not binding. The order confirmation with the payment request can come at any time, at the latest by the end of January 2027. You then have {days} days to confirm with the {percent}% deposit; otherwise the reservation lapses.",
-      "note_momentum": "Introductory price for the first {limit} wheelsets. Reserving is free and not binding. The order confirmation with the payment request can come at any time, at the latest by the end of January 2027. You then have {days} days to confirm by paying the invoice; otherwise the reservation lapses.",
+      "note_vent": "First series: {series} frames, numbered, at the introductory price. Reserving is free and not binding. Before ordering opens, we write to you with the final details. You then have {days} days to order with the {percent}% deposit; otherwise the reservation lapses.",
+      "note_momentum": "Introductory price for the first {limit} wheelsets. Reserving is free and not binding. Before ordering opens, we write to you with the final details. You then have {days} days to order; otherwise the reservation lapses.",
       "summary": "Free reservation. Delivery from early March 2027.",
       "buy_vent": "Reserve free of charge. First series of {series} frames, delivery {delivery}.",
       "buy_momentum": "Reserve free of charge. Delivery {delivery}.",
@@ -340,13 +340,13 @@
       "accept_terms": "Please accept the reservation terms.",
       "done_title": "Thank you, {first}. Your reservation is in.",
       "done_now_text": "Your reservation confirmation is on its way to {email}. Reservation number {number}.",
-      "done_confirm": "By the end of January 2027 at the latest",
-      "done_confirm_vent": "We send you the order confirmation with the payment request for the deposit of {deposit}. You then have {days} days to confirm; until then nothing is binding.",
-      "done_confirm_momentum": "We send you the order confirmation with the invoice of {total}. You then have {days} days to confirm; until then nothing is binding.",
+      "done_confirm": "Before ordering opens",
+      "done_confirm_vent": "We write to you with the final details and the payment request for the deposit of {deposit}. You then have {days} days to order; until then nothing is binding.",
+      "done_confirm_momentum": "We write to you with the final details and the invoice of {total}. You then have {days} days to order; until then nothing is binding.",
       "pay_line": "Free reservation. Later: deposit {deposit}, balance {balance} before final assembly.",
       "card": "Reserve free of charge. {price}",
-      "note_vent_full": "Second series, at list price. Reserving is free and not binding. If a place in the first series becomes free, you move up in the order received. The order confirmation with the payment request can come at any time. You then have {days} days to confirm with the {percent}% deposit; otherwise the reservation lapses.",
-      "note_momentum_full": "List price. Reserving is free and not binding. If one of the first {limit} places becomes free, you move up in the order received. The order confirmation with the payment request can come at any time. You then have {days} days to confirm by paying the invoice; otherwise the reservation lapses."
+      "note_vent_full": "Second series, at list price. Reserving is free and not binding. If a place in the first series becomes free, you move up in the order received. Before ordering opens, we write to you with the final details. You then have {days} days to order with the {percent}% deposit; otherwise the reservation lapses.",
+      "note_momentum_full": "List price. Reserving is free and not binding. If one of the first {limit} places becomes free, you move up in the order received. Before ordering opens, we write to you with the final details. You then have {days} days to order; otherwise the reservation lapses."
     }
   },
   "notfound": {
@@ -381,8 +381,8 @@
   "reserve": {
     "submit": "Reserve without payment",
     "terms_note": "I understand that this reservation is free and not binding for either side.",
-    "note_vent": "First series: {series} frames, numbered, at the introductory price. Reserving is free and not binding. The order confirmation with the payment request can come at any time, at the latest by the end of January 2027. You then have {days} days to confirm with the {percent}% deposit; otherwise the reservation lapses.",
-    "note_momentum": "Introductory price for the first {limit} wheelsets. Reserving is free and not binding. The order confirmation with the payment request can come at any time, at the latest by the end of January 2027. You then have {days} days to confirm by paying the invoice; otherwise the reservation lapses.",
+    "note_vent": "First series: {series} frames, numbered, at the introductory price. Reserving is free and not binding. Before ordering opens, we write to you with the final details. You then have {days} days to order with the {percent}% deposit; otherwise the reservation lapses.",
+    "note_momentum": "Introductory price for the first {limit} wheelsets. Reserving is free and not binding. Before ordering opens, we write to you with the final details. You then have {days} days to order; otherwise the reservation lapses.",
     "summary": "Free reservation. Delivery from early March 2027.",
     "buy_vent": "Reserve free of charge. First series of {series} frames, delivery {delivery}.",
     "buy_momentum": "Reserve free of charge. Delivery {delivery}.",
@@ -392,13 +392,13 @@
     "accept_terms": "Please accept the reservation terms.",
     "done_title": "Thank you, {first}. Your reservation is in.",
     "done_now_text": "Your reservation confirmation is on its way to {email}. Reservation number {number}.",
-    "done_confirm": "By the end of January 2027 at the latest",
-    "done_confirm_vent": "We send you the order confirmation with the payment request for the deposit of {deposit}. You then have {days} days to confirm; until then nothing is binding.",
-    "done_confirm_momentum": "We send you the order confirmation with the invoice of {total}. You then have {days} days to confirm; until then nothing is binding.",
+    "done_confirm": "Before ordering opens",
+    "done_confirm_vent": "We write to you with the final details and the payment request for the deposit of {deposit}. You then have {days} days to order; until then nothing is binding.",
+    "done_confirm_momentum": "We write to you with the final details and the invoice of {total}. You then have {days} days to order; until then nothing is binding.",
     "pay_line": "Free reservation. Later: deposit {deposit}, balance {balance} before final assembly.",
     "card": "Reserve free of charge. {price}",
-    "note_vent_full": "Second series, at list price. Reserving is free and not binding. If a place in the first series becomes free, you move up in the order received. The order confirmation with the payment request can come at any time. You then have {days} days to confirm with the {percent}% deposit; otherwise the reservation lapses.",
-    "note_momentum_full": "List price. Reserving is free and not binding. If one of the first {limit} places becomes free, you move up in the order received. The order confirmation with the payment request can come at any time. You then have {days} days to confirm by paying the invoice; otherwise the reservation lapses."
+    "note_vent_full": "Second series, at list price. Reserving is free and not binding. If a place in the first series becomes free, you move up in the order received. Before ordering opens, we write to you with the final details. You then have {days} days to order with the {percent}% deposit; otherwise the reservation lapses.",
+    "note_momentum_full": "List price. Reserving is free and not binding. If one of the first {limit} places becomes free, you move up in the order received. Before ordering opens, we write to you with the final details. You then have {days} days to order; otherwise the reservation lapses."
   },
   "journal": {
     "read": "Read the story",

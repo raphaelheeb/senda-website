@@ -13,24 +13,24 @@ description: Terms for orders of SENDA bikes and ORMA wheels placed on sendabike
 <div class="wrap">
   <header class="page-head">
     <h1 class="h1">{% if lang == "de" %}Bestellbedingungen{% else %}Order terms{% endif %}</h1>
-    <p class="lead">{% if lang == "de" %}Für Bestellungen über sendabikes.com. Fassung vom 18. November 2026.{% else %}For orders placed on sendabikes.com. Version of 18 November 2026.{% endif %}</p>
+    <p class="lead">{% if lang == "de" %}Für Bestellungen über sendabikes.com. Fassung vom 12. Dezember 2026.{% else %}For orders placed on sendabikes.com. Version of 12 December 2026.{% endif %}</p>
   </header>
 
   {% unless env.production %}
-  <p class="draft" data-draft="Draft: to be reviewed by a lawyer before launch">Add the address and UID of SENDA GmbH once registered (also in the imprint). Every clause still needs legal review.</p>
+  <p class="draft" data-draft="Draft: to be reviewed by a lawyer before launch">Once SENDA GmbH is registered, replace the operator (Raphael Heeb) with the company, its address and UID here, in the imprint and in the privacy notice. Every clause still needs legal review.</p>
   {% endunless %}
 
   {% if lang == "de" %}{% include "terms-de.liquid" %}{% else %}
   <div class="prose" style="padding-bottom: var(--section)">
     {% if configurator.mode == "reserve" %}
     <h2>Reservations</h2>
-    <p>Until ordering opens, sendabikes.com takes reservations. A reservation is free and not binding for either side: it creates no purchase contract and no obligation to pay.</p>
-    <p>Reservations are confirmed in the order received. The first series of {{ v.name }} comprises {{ configurator.reserve.series }} frames. SENDA sends each reservation an order confirmation with a payment request at any time, at the latest by the end of January 2027. With it you have {{ configurator.reserve.window }} days to confirm your order by paying the deposit ({{ v.name }}) or the invoice ({{ m.name }}). If you do not pay within this period, the reservation lapses without cost. The purchase contract is concluded with your payment, under the terms below; the seller is then SENDA GmbH, Zürich.</p>
+    <p>Until ordering opens, sendabikes.com takes reservations. Website and reservations are run by Raphael Heeb, c/o Kalandergasse 1, 8045 Zürich, Switzerland, until SENDA GmbH is founded. A reservation is free and not binding for either side: it is an expression of interest and creates no purchase contract and no obligation to pay.</p>
+    <p>Reservations are confirmed in the order received. The first series of {{ v.name }} comprises {{ configurator.reserve.series }} frames. Before ordering opens, we write to everyone with a reservation, with the final details and a payment request. You then have {{ configurator.reserve.window }} days to order by paying the deposit ({{ v.name }}) or the invoice ({{ m.name }}). If you do not pay within this period, the reservation lapses without cost. The purchase contract is concluded with your payment, under the terms below, with SENDA GmbH, Zürich. If SENDA GmbH is not founded or a product is not built, all reservations lapse without cost.</p>
     <p>The introductory price applies to the first {{ v.earlyBird.limit }} reservations of {{ v.name }} (the first series) and the first {{ m.earlyBird.limit }} reservations of {{ m.name }}, in the order received. If one of them lapses, the next reservation in line moves up and receives the introductory price. Later reservations are at list price. The price stated in your reservation confirmation is guaranteed for that reservation, or the introductory price if you move up.</p>
     {% endif %}
 
     <h2>1. Seller and scope</h2>
-    <p>Orders are accepted, invoiced and delivered by SENDA GmbH, Zürich, Switzerland ("SENDA"), info@sendabikes.com. These terms apply to every order of a SENDA bike or ORMA product placed through sendabikes.com. We sell to private customers with a delivery address in Switzerland.</p>
+    <p>Once ordering opens, orders are accepted, invoiced and delivered by SENDA GmbH, Zürich, Switzerland ("SENDA"), info@sendabikes.com. These terms apply to every order of a SENDA bike or ORMA product placed through sendabikes.com. We sell to private customers with a delivery address in Switzerland.</p>
 
     <h2>2. Order and contract</h2>
     <p>Your order is a binding offer to buy the configuration shown in the summary at the price shown. The contract is concluded when SENDA confirms the order in writing by email together with the invoice. The automatic message sent right after your order confirms receipt only. SENDA may decline an order, for example if a configuration cannot be built; in that case nothing is owed.</p>
