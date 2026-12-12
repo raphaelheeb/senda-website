@@ -10,7 +10,7 @@ en:
   vent_title: SENDA Vent
   vent_text: Our allround race bike. Full builds from 6.75 kg with an aero carbon frame on ORMA carbon wheels, set up to your position.
   vent_link: Discover SENDA Vent
-  vent_alt: SENDA Vent in Slate Blue in a sunlit courtyard between office buildings
+  vent_alt: SENDA Vent frame and fork in Slate Blue against a light grey background
   detail_title: Considered in every detail.
   detail_text: Four finishes, shaped by our love for clean, calm design and attention to detail.
   detail_alts:
@@ -18,7 +18,6 @@ en:
     - Copper SENDA S on the Slate Blue top tube beside the cockpit
     - Slate Blue frame junction and fork from an angle
     - VENT lettering on the top tube in Slate Blue
-    - Full SENDA Vent frameset in Slate Blue
     - Slate Blue fork and deep-section front wheel
     - Side close-up of the Slate Blue head tube and top tube
   fit_title: Built around you.
@@ -44,7 +43,7 @@ de:
   vent_title: SENDA Vent
   vent_text: Unser Allround Rennvelo. Ab 6.75 kg mit Aero Carbonrahmen auf ORMA Carbon-Laufrädern, auf Deine Position abgestimmt.
   vent_link: SENDA Vent entdecken
-  vent_alt: SENDA Vent in Slate Blue in einem sonnigen Hof zwischen Bürogebäuden
+  vent_alt: SENDA Vent Rahmen und Gabel in Slate Blue vor hellgrauem Hintergrund
   detail_title: Bis ins Detail durchdacht.
   detail_text: Vier Farben, entstanden durch unsere Vorliebe für klare, ruhige Designs und Liebe zum Detail.
   detail_alts:
@@ -52,7 +51,6 @@ de:
     - Kupferfarbenes SENDA S auf dem Oberrohr in Slate Blue neben dem Cockpit
     - Rahmenübergang und Gabel in Slate Blue aus schräger Perspektive
     - VENT-Schriftzug auf dem Oberrohr in Slate Blue
-    - Komplettes SENDA Vent Rahmenset in Slate Blue
     - Gabel in Slate Blue und Hochprofil-Vorderrad
     - Seitliche Detailansicht von Steuerrohr und Oberrohr in Slate Blue
   fit_title: Auf Dich abgestimmt.
@@ -90,8 +88,8 @@ de:
   </div>
 </section>
 
-<figure class="bleed">
-  <img src="/assets/img/web/vent-arch-court-2000.jpg" srcset="/assets/img/web/vent-arch-court-1000.jpg 1000w, /assets/img/web/vent-arch-court-2000.jpg 1376w" sizes="100vw" width="1376" height="768" alt="{{ C.vent_alt }}" loading="lazy">
+<figure class="bleed bleed--frameset">
+  <img src="/assets/img/web/vent-colour-slate-blue-2-2000.jpg" width="1376" height="768" alt="{{ C.vent_alt }}" loading="lazy">
 </figure>
 
 <section class="sec sec--tight-bottom home-details">
@@ -102,7 +100,7 @@ de:
 </section>
 <section class="strip" aria-label="{{ C.detail_title }}">
   <div class="strip__track" data-strip tabindex="0">
-    {% assign detail_images = "detail-slate-headtube-1000.jpg,vent-slate-blue-junction-1000.jpg,vent-colour-slate-blue-1-1000.jpg,detail-vent-lettering-1000.jpg,vent-colour-slate-blue-2-1000.jpg,vent-deep-section-rim-1000.jpg,vent-colour-slate-blue-3-1000.jpg" | split: "," %}
+    {% assign detail_images = "detail-slate-headtube-1000.jpg,vent-slate-blue-junction-1000.jpg,vent-colour-slate-blue-1-1000.jpg,detail-vent-lettering-1000.jpg,vent-deep-section-rim-1000.jpg,vent-colour-slate-blue-3-1000.jpg" | split: "," %}
     {% for image in detail_images %}<img src="/assets/img/web/{{ image }}" alt="{{ C.detail_alts[forloop.index0] }}" loading="lazy">{% endfor %}
   </div>
   <div class="wrap strip__nav"><button type="button" class="strip__btn" data-strip-prev aria-label="{{ t.a11y.prev | default: 'Previous' }}">←</button><button type="button" class="strip__btn" data-strip-next aria-label="{{ t.a11y.next | default: 'Next' }}">→</button></div>

@@ -1,14 +1,32 @@
 ---
 layout: layouts/base.liquid
 ---
-<article>
+<article class="journal-post">
   <div class="wrap">
     <header class="post-head">
       <p class="post-meta micro"><a href="/journal/">Journal</a><span>{{ topic }}</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%d.%m.%Y" }}</time></p>
       <h1 class="h1">{{ title }}</h1>
-      {% if excerpt %}<p class="lead mt-3">{{ excerpt }}</p>{% endif %}
     </header>
-    {% include "partials/frame.liquid", img: image, ratio: "journal", contain: imageContain, alt: imageAlt %}
-    <div class="post-body"><div class="prose">{{ content }}</div></div>
+    <div class="post-body">
+      <div class="prose">
+        {% if excerpt %}<p>{{ excerpt }}</p>{% endif %}
+        {{ content }}
+      </div>
+      {% if image %}
+        <div class="post-images">
+          {% if imageCaption %}
+            <figure class="post-images__figure">
+              <img src="{{ image }}" alt="{{ imageAlt | escape }}" loading="lazy">
+              <figcaption>{{ imageCaption }}</figcaption>
+            </figure>
+          {% else %}
+            {% include "partials/frame.liquid", img: image, ratio: "journal", contain: imageContain, alt: imageAlt %}
+          {% endif %}
+          {% if detailImage %}
+            <img class="post-images__detail" src="{{ detailImage }}" alt="{{ detailImageAlt | escape }}" loading="lazy">
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
   </div>
 </article>

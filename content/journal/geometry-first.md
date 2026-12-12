@@ -1,13 +1,18 @@
 ---
-title: Geometry first
+title: Geometry with Purpose
 topic: Development
-date: 2026-10-10
-image: /assets/img/web/geometry-drawing-1000.jpg
-imageContain: true
-excerpt: Before the first carbon layer, there were months of drawings. Why we started with the rider's position, not the frame.
+date: 2026-03-14
+image: /assets/img/journal/geometry-first-render.png
+imageAlt: Grey 3D render of the SENDA frame and fork, with the SENDA wordmark on the down tube
+imageFill: true
+excerpt: In developing our first bicycle, we asked ourselves what kind of road bike we would most enjoy riding across a variety of terrains and riding conditions.
 ---
-Before the first carbon layer, there were months of drawings. We started with the rider: where the hands sit after five hours, how the weight moves over the front wheel on a descent, how much the bike should forgive when the road turns rough.
+With our roots in Switzerland, we are drawn to the diversity of the Alpine landscape. Long climbs, technical descents, fast valley roads and rolling terrain. Each presents different demands on both the bicycle and the rider.
 
-Only then did we draw tubes around that position. Stack and reach first, then the angles that make a bike feel calm at speed and alert in a hairpin.
+This led us towards a performance-oriented all-round road bike. Rather than optimising the bicycle for one particular discipline, we are interested in finding a balance between low weight, aerodynamic efficiency, responsiveness and ride quality.
 
-*Sample post for the proposal. Final text to come.*
+Geometry plays a fundamental role in this. We are particularly interested in the relationship between agility and stability, as well as the ability to achieve a performance-oriented riding position without unnecessarily compromising comfort over longer distances.
+
+We believe an all-round road bike is a natural starting point for SENDA. Our ambition, however, extends beyond this first model. A gravel bike is the next step, with the potential to explore more specialised lightweight and aero road bikes in the future.
+
+Each model will respond to the specific demands of its intended use, while following the same principles of performance, precision and considered design.

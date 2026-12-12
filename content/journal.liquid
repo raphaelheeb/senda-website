@@ -6,17 +6,26 @@ title: Journal
 ---
 <div class="wrap">
   <header class="page-head">
-    <h1 class="h1">Journal</h1>
-    <p class="lead">Testing, decisions and the people who shape SENDA, documented along the way.</p>
+    <h1 class="h1 journal-title">Journal</h1>
+    <p class="lead">Notes from the development of SENDA VENT and ORMA Momentum.</p>
   </header>
-  <div class="trio" style="padding-bottom: var(--section); row-gap: var(--s-6)">
+  <section class="journal-entries" aria-label="Journal entries">
     {% for post in collections.journal %}
-    <a class="tile" href="{{ post.url }}">
-      {% include "partials/frame.liquid", img: post.data.image, ratio: "journal", contain: post.data.imageContain, alt: "" %}
-      <span class="tile__name">{{ post.data.title }}</span>
-      <time class="tile__note" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.data.topic }}, {{ post.date | date: "%d.%m.%Y" }}</time>
-      <span class="btn mt-3">Read article</span>
-    </a>
+    <article class="journal-entry">
+      <div class="journal-entry__image{% if post.data.imageContain %} journal-entry__image--grey{% endif %}{% if post.data.imageFill %} journal-entry__image--fill{% endif %}{% if post.data.imageCaption %} journal-entry__image--natural{% endif %}">
+        <img src="{{ post.data.image }}" alt="{{ post.data.imageAlt | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+      </div>
+      <div class="journal-entry__text">
+        <time class="micro" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time>
+        <h2 class="h2">{{ post.data.title }}</h2>
+        <p>{{ post.data.excerpt }}</p>
+        {% if post.data.showFullInJournal %}
+          {{ post.templateContent }}
+        {% else %}
+          <a class="journal-entry__read" href="{{ post.url }}" aria-label="Read the story: {{ post.data.title | escape }}">Read the story</a>
+        {% endif %}
+      </div>
+    </article>
     {% endfor %}
-  </div>
+  </section>
 </div>
