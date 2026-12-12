@@ -246,17 +246,24 @@
       "email": "E-Mail",
       "phone": "Telefon",
       "street": "Strasse und Nummer",
-      "zip": "PLZ (Schweiz)",
+      "zip": "PLZ",
       "city": "Ort",
-      "country": "Land (vorerst Schweiz, weitere Länder folgen)",
-      "country_value": "Schweiz",
+      "country": "Land",
       "message": "Nachricht (optional)",
       "message_placeholder": "Zum Beispiel: Ich möchte vor der Bestätigung der Grösse ein Fitting.",
       "accept": "Ich akzeptiere die {terms} und die {privacy}.",
       "terms_link": "Bestellbedingungen",
       "privacy_link": "Datenschutzerklärung",
       "newsletter": "Schickt mir ab und zu Neuigkeiten von SENDA. Abmelden jederzeit.",
-      "phone_placeholder": "+41 79 123 45 67"
+      "phone_placeholder": "+41 79 123 45 67",
+      "countries": {
+        "CH": "Schweiz",
+        "LI": "Liechtenstein",
+        "GB": "Grossbritannien"
+      },
+      "country_other": "Ein anderes Land? Schreib uns an {email}.",
+      "uk_note": "Lieferung nach Grossbritannien: Die gezeigten Preise sind Schweizer Preise inkl. Schweizer MWST. Mit der Auftragsbestätigung bestätigen wir Dir den Preis in GBP (ohne Schweizer MWST), den Versand und die britischen Importkosten. Britische Einfuhrumsatzsteuer und Zoll zahlst Du bei der Ankunft.",
+      "uk_note_reserve": "Lieferung nach Grossbritannien: Die gezeigten Preise sind Schweizer Preise inkl. Schweizer MWST. Mit der Zahlungsaufforderung bestätigen wir Dir den Preis in GBP (ohne Schweizer MWST), den Versand und die britischen Importkosten. Britische Einfuhrumsatzsteuer und Zoll zahlst Du bei der Ankunft. Die Reservation bleibt kostenlos und unverbindlich."
     },
     "done": {
       "title": "Danke. Deine Bestellung ist eingegangen.",
@@ -271,7 +278,8 @@
     "power": "Leistungsmesser",
     "power_no": "Ohne Leistungsmesser",
     "power_yes": "Shimano Kurbel mit Leistungsmesser",
-    "power_note": "Erhältlich mit Ultegra Di2 und Dura-Ace Di2."
+    "power_note": "Erhältlich mit Ultegra Di2 und Dura-Ace Di2.",
+    "vat_gb": "Schweizer Preis inkl. {rate}% MWST; für Grossbritannien siehe den Hinweis bei Deinen Angaben."
   },
   "js": {
     "deposit": "Anzahlung {deposit} nach der Bestellung, Restbetrag {balance} vor der Endmontage.",
@@ -298,7 +306,6 @@
     },
     "applied": "Übernommen",
     "fill": "Bitte fülle die markierten Felder aus.",
-    "swiss_only": "Wir liefern vorerst nur innerhalb der Schweiz. Bitte gib eine Schweizer PLZ mit vier Ziffern ein, oder schreib uns an {email}, dann schauen wir es gemeinsam an.",
     "accept_terms": "Bitte akzeptiere die Bestellbedingungen.",
     "sending": "Deine Bestellung wird gesendet…",
     "failed": "Die Bestellung konnte nicht gesendet werden.",
@@ -347,7 +354,8 @@
       "card": "Kostenlos reservieren. {price}",
       "note_vent_full": "Zweite Serie, zum Listenpreis. Die Reservation ist kostenlos und unverbindlich. Wird ein Platz in der ersten Serie frei, rückst Du in der Reihenfolge des Eingangs nach. Bevor die Bestellung öffnet, melden wir uns mit allen Details. Danach hast Du {days} Tage Zeit, mit der Anzahlung von {percent} % zu bestellen; sonst verfällt die Reservation.",
       "note_momentum_full": "Listenpreis. Die Reservation ist kostenlos und unverbindlich. Wird einer der ersten {limit} Plätze frei, rückst Du in der Reihenfolge des Eingangs nach. Bevor die Bestellung öffnet, melden wir uns mit allen Details. Danach hast Du {days} Tage Zeit zu bestellen; sonst verfällt die Reservation."
-    }
+    },
+    "zip_check": "Bitte prüfe die Postleitzahl für das gewählte Land."
   },
   "notfound": {
     "title": "Hier endet die Strasse.",

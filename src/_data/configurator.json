@@ -6,9 +6,11 @@
     "price": 0,
     "label": "Shipping within Switzerland",
     "countries": [
-      "CH"
+      "CH",
+      "LI",
+      "GB"
     ],
-    "_comment": "Shipping within Switzerland is included in every price (bike CHF 50, wheels CHF 30 absorbed).",
+    "_comment": "Shipping within Switzerland and to Liechtenstein is included in every price (bike CHF 50, wheels CHF 30 absorbed). GB: reservations accepted; price in GBP without Swiss VAT, shipping and UK import costs are confirmed with the order confirmation. Bikes may only be sold to these three countries (selling rights); ORMA could go further, by email.",
     "included": true
   },
   "orderEmail": "info@sendabikes.com",

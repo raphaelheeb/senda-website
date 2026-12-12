@@ -53,9 +53,9 @@ hideSignup: true
         {%- if reserve_ -%}
         {%- if m.earlyBird.full -%}{%- assign rtext = t.reserve.note_momentum_full -%}{%- else -%}{%- assign rtext = t.reserve.note_momentum -%}{%- endif -%}
         {%- assign rnote = rtext | fill: "days", configurator.reserve.window, "limit", m.earlyBird.limit -%}
-        {% include "partials/order-details.liquid", submitLabel: t.reserve.submit, termsNote: t.reserve.terms_note, note: rnote %}
+        {% include "partials/order-details.liquid", submitLabel: t.reserve.submit, termsNote: t.reserve.terms_note, note: rnote, otherCountries: true %}
         {%- else -%}
-        {% include "partials/order-details.liquid", submitLabel: c.place_order, termsNote: c.terms_momentum %}
+        {% include "partials/order-details.liquid", submitLabel: c.place_order, termsNote: c.terms_momentum, otherCountries: true %}
         {%- endif -%}
       </div>
     </div>

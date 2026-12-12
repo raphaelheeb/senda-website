@@ -2,7 +2,7 @@
 // Emails, the Google Sheet row and the newsletter sign-up run afterwards
 // (processOrder) and are retried by the cron trigger until each one is done.
 import cfg from "../src/_data/configurator.json" with { type: "json" };
-import { priceOrder, zurichDate } from "../src/scripts/pricing.js";
+import { priceOrder, zurichDate, forCountry, postcodeOk, normalizePostcode } from "../src/scripts/pricing.js";
 import { sendCustomerMail, sendInternalMail, appendSheetRow, subscribeNewsletter } from "./integrations.js";
 
 const TURNSTILE_TEST_SECRET = "1x0000000000000000000000000000000AA";
@@ -17,7 +17,7 @@ const CUSTOMER_FIELDS = {
   email: { required: true, max: 160, test: (v) => EMAIL.test(v) },
   phone: { required: true, max: 40, test: (v) => /^[+0-9 ()./-]{6,40}$/.test(v) },
   street: { required: true, max: 120 },
-  zip: { required: true, max: 4, test: (v) => /^[1-9][0-9]{3}$/.test(v) },
+  zip: { required: true, max: 10 }, // checked per delivery country below
   city: { required: true, max: 80 },
   message: { required: false, max: 1000 },
 };
@@ -26,7 +26,8 @@ const CUSTOMER_FIELDS = {
 const DE = {
   "Please fill in your details.": "Bitte fülle Deine Angaben aus.",
   "Please check the marked fields.": "Bitte prüfe die markierten Felder.",
-  "For now we deliver within Switzerland only. Please enter a Swiss postcode with four digits.": "Wir liefern vorerst nur innerhalb der Schweiz. Bitte gib eine Schweizer PLZ mit vier Ziffern ein.",
+  "Please check the postcode for the country you chose.": "Bitte prüfe die Postleitzahl für das gewählte Land.",
+  "We deliver to Switzerland, Liechtenstein and the UK. For other countries, please write to us.": "Wir liefern in die Schweiz, nach Liechtenstein und nach Grossbritannien. Für andere Länder schreib uns bitte.",
   "Orders are briefly unavailable.": "Bestellungen sind kurz nicht möglich.",
   "The spam check did not complete.": "Die Spam-Prüfung wurde nicht abgeschlossen.",
   "The spam check is briefly unavailable.": "Die Spam-Prüfung ist kurz nicht verfügbar.",
@@ -66,10 +67,16 @@ export function validateCustomer(c) {
     if ((rule.required && !v) || v.length > rule.max || (v && rule.test && !rule.test(v))) bad.push(k);
     out[k] = v;
   }
-  if (c.country && c.country !== "CH") bad.push("country");
-  if (bad.includes("zip") && out.zip) throw new OrderError(400, "For now we deliver within Switzerland only. Please enter a Swiss postcode with four digits.", bad);
+  // Delivery countries come from configurator.json (shipping.countries); older pages send nothing, which means CH.
+  const country = c.country === undefined || c.country === "" ? "CH" : String(c.country);
+  if (!(cfg.shipping.countries || ["CH"]).includes(country)) {
+    throw new OrderError(400, "We deliver to Switzerland, Liechtenstein and the UK. For other countries, please write to us.", ["country"]);
+  }
+  if (out.zip && !bad.includes("zip") && !postcodeOk(country, out.zip)) bad.push("zip");
+  if (bad.length === 1 && bad[0] === "zip" && out.zip) throw new OrderError(400, "Please check the postcode for the country you chose.", bad);
   if (bad.length) throw new OrderError(400, "Please check the marked fields.", bad);
-  out.country = "CH";
+  out.zip = normalizePostcode(country, out.zip);
+  out.country = country;
   out.newsletter = c.newsletter === true;
   return out;
 }
@@ -156,7 +163,7 @@ async function storeOrder(env, ctx, now, request, { requestId, product, selectio
   const cust = validateCustomer(customer);
   const sel = {};
   for (const [k, v] of Object.entries(selection || {})) sel[k] = String(v).slice(0, 20);
-  const price = priceOrder(cfg, product, sel, now, lang);
+  const price = forCountry(priceOrder(cfg, product, sel, now, lang), cust.country, lang);
   if (!price.ok) throw new OrderError(400, "This configuration is not available. Please reload the page.", price.errors);
 
   const ip = request.headers.get("cf-connecting-ip") || "";

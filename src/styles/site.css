@@ -547,6 +547,9 @@ button, input, select { font: inherit; color: inherit; }
 .fit-fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
 .fit-fields label { font: 400 var(--t-label)/1.5 var(--mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); }
 .fit-fields .field { margin-top: 8px; font: 400 16px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); }
+select.field { appearance: none; padding-right: 40px; cursor: pointer;
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23151515' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 14px center; }
+.field-note { display: block; margin-top: 6px; font: 400 16px/1.5 var(--sans); letter-spacing: 0; text-transform: none; color: var(--grey); }
 .fit-fields .field::placeholder { color: var(--grey); }
 .order-fields__wide { grid-column: 1 / -1; }
 .field:disabled { color: var(--grey); background: var(--tint); }

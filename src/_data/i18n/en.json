@@ -246,17 +246,24 @@
       "email": "Email",
       "phone": "Phone",
       "street": "Street and number",
-      "zip": "Postcode (Switzerland)",
+      "zip": "Postcode",
       "city": "Town",
-      "country": "Country (Switzerland for now, other countries to follow)",
-      "country_value": "Switzerland",
+      "country": "Country",
       "message": "Message (optional)",
       "message_placeholder": "For example: I would like a fitting before the size is confirmed.",
       "accept": "I accept the {terms} and the {privacy}.",
       "terms_link": "order terms",
       "privacy_link": "privacy notice",
       "newsletter": "Send me occasional news from SENDA. Unsubscribe at any time.",
-      "phone_placeholder": "+41 79 123 45 67"
+      "phone_placeholder": "+41 79 123 45 67",
+      "countries": {
+        "CH": "Switzerland",
+        "LI": "Liechtenstein",
+        "GB": "United Kingdom"
+      },
+      "country_other": "Another country? Write to {email}.",
+      "uk_note": "Delivery to the UK: the prices shown are Swiss prices incl. Swiss VAT. With the order confirmation we confirm your price in GBP (without Swiss VAT), the shipping and the UK import costs. UK import VAT and duty are paid on arrival.",
+      "uk_note_reserve": "Delivery to the UK: the prices shown are Swiss prices incl. Swiss VAT. With the payment request we confirm your price in GBP (without Swiss VAT), the shipping and the UK import costs. UK import VAT and duty are paid on arrival. Reserving stays free and not binding."
     },
     "done": {
       "title": "Thank you. Your order is in.",
@@ -271,7 +278,8 @@
     "power": "Power meter",
     "power_no": "Without power meter",
     "power_yes": "Shimano power meter crank",
-    "power_note": "Available with Ultegra Di2 and Dura-Ace Di2."
+    "power_note": "Available with Ultegra Di2 and Dura-Ace Di2.",
+    "vat_gb": "Swiss price incl. {rate}% VAT; for the UK see the note with your details."
   },
   "js": {
     "deposit": "Deposit {deposit} after your order, balance {balance} before final assembly.",
@@ -298,7 +306,6 @@
     },
     "applied": "Applied",
     "fill": "Please fill in the marked fields.",
-    "swiss_only": "For now we deliver within Switzerland only. Please enter a Swiss postcode with four digits, or write to {email} and we look at it together.",
     "accept_terms": "Please accept the order terms.",
     "sending": "Sending your order…",
     "failed": "The order could not be sent.",
@@ -347,7 +354,8 @@
       "card": "Reserve free of charge. {price}",
       "note_vent_full": "Second series, at list price. Reserving is free and not binding. If a place in the first series becomes free, you move up in the order received. Before ordering opens, we write to you with the final details. You then have {days} days to order with the {percent}% deposit; otherwise the reservation lapses.",
       "note_momentum_full": "List price. Reserving is free and not binding. If one of the first {limit} places becomes free, you move up in the order received. Before ordering opens, we write to you with the final details. You then have {days} days to order; otherwise the reservation lapses."
-    }
+    },
+    "zip_check": "Please check the postcode for the country you chose."
   },
   "notfound": {
     "title": "This road ends here.",

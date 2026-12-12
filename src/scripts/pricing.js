@@ -59,7 +59,7 @@ export const WORDS = {
     size: "Frame size", colour: "Colour", groupset: "Groupset", crank: "Crank length", chainrings: "Chainrings",
     cassette: "Cassette", wheels: "Wheels", wheelsValue: "ORMA Momentum {f} front / {r} rear", bar: "Handlebar width",
     stem: "Stem length", spacers: "Spacers", tyres: "Tyres", rim: "Rim depth", rimValue: "{f} mm front / {r} mm rear",
-    freehub: "Freehub", shipping: "Shipping within Switzerland", included: "included", early: "Introductory discount", intro: "Introductory price",
+    freehub: "Freehub", shipping: "Shipping within Switzerland", shippingLI: "Shipping to Liechtenstein", shippingGB: "Shipping to the UK", onRequest: "confirmed with your order", included: "included", early: "Introductory discount", intro: "Introductory price",
     power: "Power meter", powerYes: "Shimano power meter crank", powerNo: "None",
     spacerAll: "All spacers fitted (recommended)", spacerFewer: "Fewer spacers on request, at my own risk",
     surface: { Glossy: "glossy", Satin: "satin", Pearl: "pearl", Matte: "matte" },
@@ -69,7 +69,7 @@ export const WORDS = {
     size: "Rahmengrösse", colour: "Farbe", groupset: "Schaltgruppe", crank: "Kurbellänge", chainrings: "Kettenblätter",
     cassette: "Kassette", wheels: "Laufräder", wheelsValue: "ORMA Momentum {f} vorne / {r} hinten", bar: "Lenkerbreite",
     stem: "Vorbaulänge", spacers: "Spacer", tyres: "Reifen", rim: "Felgenhöhe", rimValue: "{f} mm vorne / {r} mm hinten",
-    freehub: "Freilauf", shipping: "Versand innerhalb der Schweiz", included: "inbegriffen", early: "Einführungsrabatt", intro: "Einführungspreis",
+    freehub: "Freilauf", shipping: "Versand innerhalb der Schweiz", shippingLI: "Versand nach Liechtenstein", shippingGB: "Versand nach Grossbritannien", onRequest: "mit der Auftragsbestätigung", included: "inbegriffen", early: "Einführungsrabatt", intro: "Einführungspreis",
     power: "Leistungsmesser", powerYes: "Shimano Kurbel mit Leistungsmesser", powerNo: "Keiner",
     spacerAll: "Alle Spacer montiert (empfohlen)", spacerFewer: "Weniger Spacer auf Wunsch, auf eigenes Risiko",
     surface: { Glossy: "glänzend", Satin: "seidenmatt", Pearl: "Perlmutt", Matte: "matt" },
@@ -164,6 +164,40 @@ export function priceMomentum(cfg, sel, now = new Date(), lang = "en") {
 /** Defaults for an ORMA Momentum order. */
 export function momentumDefaults(m) {
   return { rimFront: m.rims[0], rimRear: m.rims[m.rims.length - 1], freehub: ids(m.freehubs)[0] };
+}
+
+/**
+ * Delivery countries. CH and LI: Swiss prices incl. Swiss VAT, shipping included.
+ * GB: the Swiss price is shown as reference; price in GBP (without Swiss VAT), shipping and
+ * import costs are confirmed with the order confirmation. Bikes may only be sold to these three;
+ * other countries (ORMA only) go by email.
+ */
+export const COUNTRIES = ["CH", "LI", "GB"];
+const POSTCODE = {
+  CH: /^[1-9][0-9]{3}$/,
+  LI: /^94(8[5-9]|9[0-8])$/,
+  GB: /^[A-Z]{1,2}[0-9][0-9A-Z]? ?[0-9][A-Z]{2}$/i,
+};
+export const POSTCODE_PATTERN = {
+  CH: "[1-9][0-9]{3}",
+  LI: "94(8[5-9]|9[0-8])",
+  GB: "[A-Za-z]{1,2}[0-9][0-9A-Za-z]? ?[0-9][A-Za-z]{2}",
+};
+export function postcodeOk(country, zip) {
+  return Boolean(POSTCODE[country] && POSTCODE[country].test(String(zip || "").trim()));
+}
+export function normalizePostcode(country, zip) {
+  const z = String(zip || "").trim().toUpperCase().replace(/\s+/g, "");
+  return country === "GB" ? `${z.slice(0, -3)} ${z.slice(-3)}` : z;
+}
+/** The price result for a delivery country: only the shipping line changes. */
+export function forCountry(r, country, lang = "en") {
+  if (!r || !r.lines || !country || country === "CH") return r;
+  const w = words(lang);
+  const lines = r.lines.map(([k, v]) => k === w.shipping
+    ? (country === "GB" ? [w.shippingGB, w.onRequest] : [w.shippingLI, v])
+    : [k, v]);
+  return { ...r, lines, country };
 }
 
 export function priceOrder(cfg, product, sel, now, lang = "en") {

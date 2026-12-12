@@ -1,6 +1,6 @@
 // Order pages: keeps the selection, shows the live price and sends the order.
 // The price shown here is for the visitor only; the server recalculates it.
-import { priceOrder, ventDefaults, momentumDefaults, chf } from "./pricing.js";
+import { priceOrder, ventDefaults, momentumDefaults, chf, forCountry, POSTCODE_PATTERN } from "./pricing.js";
 import { fitVent } from "./fit.js";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -17,6 +17,18 @@ function init(form) {
   const product = form.dataset.order;
   const lang = form.dataset.lang === "de" ? "de" : "en";
   const cfg = JSON.parse(document.getElementById("order-config").textContent);
+  const countrySelect = form.querySelector("[data-country]");
+  const country = () => (countrySelect && countrySelect.value) || "CH";
+  const applyCountry = () => {
+    const c = country();
+    const zipField = form.querySelector("[name=zip]");
+    if (zipField) {
+      zipField.pattern = POSTCODE_PATTERN[c] || POSTCODE_PATTERN.CH;
+      zipField.inputMode = c === "GB" ? "text" : "numeric";
+    }
+    form.querySelectorAll("[data-country-note]").forEach((el) => { el.hidden = el.dataset.countryNote !== c; });
+    document.querySelectorAll("[data-vat]").forEach((el) => { el.hidden = (el.dataset.vat === "GB") !== (c === "GB"); });
+  };
   const imgData = document.getElementById("order-images");
   const images = imgData ? JSON.parse(imgData.textContent) : {};
   const $ = (sel) => document.querySelector(sel);
@@ -50,7 +62,7 @@ function init(form) {
   };
 
   const render = () => {
-    const r = priceOrder(cfg, product, sel, undefined, lang);
+    const r = forCountry(priceOrder(cfg, product, sel, undefined, lang), country(), lang);
     if (!r.ok) { sel = defaults(); apply(); return render(); }
     form.querySelectorAll("[data-show]").forEach((el) => {
       const key = el.dataset.show;
@@ -172,15 +184,19 @@ function init(form) {
   apply();
   render();
   form.addEventListener("submit", (e) => submit(e, form, product, () => sel, cfg, lang));
-  // A non-Swiss postcode gets the delivery note as soon as the field is left.
+  // A postcode that does not fit the chosen country is marked as soon as the field is left.
   const zip = form.querySelector("[name=zip]");
   const msg = form.querySelector(".order-msg");
-  zip?.addEventListener("blur", () => {
-    const foreign = zip.value.trim() !== "" && !zip.checkValidity();
-    if (foreign) zip.setAttribute("aria-invalid", "true"); else zip.removeAttribute("aria-invalid");
-    if (foreign) msg.textContent = tr("swiss_only", { email: cfg.orderEmail });
-    else if (msg.textContent === tr("swiss_only", { email: cfg.orderEmail })) msg.textContent = "";
-  });
+  const checkZip = () => {
+    const wrong = zip.value.trim() !== "" && !zip.checkValidity();
+    if (wrong) zip.setAttribute("aria-invalid", "true"); else zip.removeAttribute("aria-invalid");
+    if (wrong) msg.textContent = tr("zip_check");
+    else if (msg.textContent === tr("zip_check")) msg.textContent = "";
+  };
+  zip?.addEventListener("blur", checkZip);
+  // Delivery country: postcode format, UK note, VAT line and the shipping line follow it.
+  countrySelect?.addEventListener("change", () => { applyCountry(); render(); if (zip.value.trim()) checkZip(); });
+  applyCountry();
 }
 
 // One id per filled-in form: a double click or a retry sends the same id,
@@ -194,7 +210,7 @@ async function submit(e, form, product, getSel, cfg, lang) {
   const data = new FormData(form);
   const customer = {};
   for (const k of ["firstName", "lastName", "email", "phone", "street", "zip", "city", "message"]) customer[k] = String(data.get(k) || "").trim();
-  customer.country = "CH";
+  customer.country = String(data.get("country") || "CH");
   customer.newsletter = data.get("newsletter") === "on";
   const terms = data.get("terms") === "on";
 
@@ -202,8 +218,8 @@ async function submit(e, form, product, getSel, cfg, lang) {
   form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
   if (missing.length || !terms) {
     const zip = form.querySelector("[name=zip]");
-    const foreign = missing.includes(zip) && zip.value.trim() !== "";
-    msg.textContent = foreign ? tr("swiss_only", { email: cfg.orderEmail }) : missing.length ? tr("fill") : (cfg.mode === "reserve" ? rtr("accept_terms") : tr("accept_terms"));
+    const wrongZip = missing.includes(zip) && zip.value.trim() !== "";
+    msg.textContent = wrongZip ? tr("zip_check") : missing.length ? tr("fill") : (cfg.mode === "reserve" ? rtr("accept_terms") : tr("accept_terms"));
     missing.forEach((el) => el.setAttribute("aria-invalid", "true"));
     (missing[0] || form.querySelector("[name=terms]")).focus();
     return;

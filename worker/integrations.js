@@ -39,6 +39,9 @@ const MAIL = {
     delivery: "Planned delivery: beginning of {date}.",
     address: "Delivery address",
     country: "Switzerland",
+    countries: { CH: "Switzerland", LI: "Liechtenstein", GB: "United Kingdom" },
+    total_gb: "Total, Swiss price incl. {rate}% VAT",
+    uk: "Delivery to the UK: with the order confirmation we confirm your price in GBP (without Swiss VAT), the shipping and the UK import costs. UK import VAT and duty are paid on arrival.",
     refundDeposit: "Your order is binding under our order terms. If SENDA cannot deliver, or delivers substantially later than planned, you receive your deposit back in full.",
     refundFull: "Your order is binding under our order terms. If SENDA cannot deliver, or delivers substantially later than planned, you receive your payment back in full.",
     terms: "Order terms",
@@ -67,6 +70,9 @@ const MAIL = {
     delivery: "Geplante Lieferung: Anfang {date}.",
     address: "Lieferadresse",
     country: "Schweiz",
+    countries: { CH: "Schweiz", LI: "Liechtenstein", GB: "Grossbritannien" },
+    total_gb: "Total, Schweizer Preis inkl. {rate}% MWST",
+    uk: "Lieferung nach Grossbritannien: Mit der Auftragsbestätigung bestätigen wir Dir den Preis in GBP (ohne Schweizer MWST), den Versand und die britischen Importkosten. Britische Einfuhrumsatzsteuer und Zoll zahlst Du bei der Ankunft.",
     refundDeposit: "Deine Bestellung ist gemäss unseren Bestellbedingungen verbindlich. Kann SENDA nicht liefern oder liefert deutlich später als geplant, erhältst Du Deine Anzahlung vollständig zurück.",
     refundFull: "Deine Bestellung ist gemäss unseren Bestellbedingungen verbindlich. Kann SENDA nicht liefern oder liefert deutlich später als geplant, erhältst Du Deine Zahlung vollständig zurück.",
     terms: "Bestellbedingungen",
@@ -112,10 +118,10 @@ export function customerMailContent(order, cfg) {
     code: p.code,
     lines: p.lines.map(([k, v]) => [k, typeof v === "number" ? chf(v) : v]),
     total: chf2(p.total),
-    totalLabel: fill(w.total, { rate: cfg.vatRate ?? 8.1 }),
-    pay,
+    totalLabel: fill(c.country === "GB" ? w.total_gb : w.total, { rate: cfg.vatRate ?? 8.1 }),
+    pay: c.country === "GB" ? [...pay, w.uk] : pay,
     delivery: fill(w.delivery, { date: monthYear(p.delivery, lang) }),
-    address: [`${c.firstName} ${c.lastName}`, c.street, `${c.zip} ${c.city}`, w.country],
+    address: [`${c.firstName} ${c.lastName}`, c.street, `${c.zip} ${c.city}`, (w.countries && w.countries[c.country]) || w.country],
     refund: res ? w.r_terms : p.payment === "deposit" ? w.refundDeposit : w.refundFull,
     terms: w.termsUrl,
     close: w.close,
@@ -196,7 +202,8 @@ export function internalMailText(order) {
   const p = order.price;
   return [
     `New ${order.type === "reservation" ? "reservation (free, not binding)" : "order"} ${order.number}, received ${order.receivedAt}`, "",
-    `${c.firstName} ${c.lastName}`, c.email, c.phone, c.street, `${c.zip} ${c.city}`, "",
+    `${c.firstName} ${c.lastName}`, c.email, c.phone, c.street, `${c.zip} ${c.city}`, `Country: ${c.country || "CH"}`,
+    ...(c.country === "GB" ? ["UK: confirm GBP price (without Swiss VAT), shipping and import terms with the order confirmation."] : []), "",
     ...p.summary.map(([k, v]) => `${k}: ${v}`), `Article code: ${p.code}`, "",
     ...p.lines.map(([k, v]) => `${k}: ${typeof v === "number" ? chf(v) : v}`), `Total incl. VAT: ${chf2(p.total)}`,
     p.payment === "deposit" ? `Deposit to invoice: ${chf2(p.deposit)} / balance ${chf2(p.balance)}` : `Invoice in full: ${chf2(p.total)}`, "",
@@ -223,7 +230,7 @@ export const SHEET_COLUMNS = [
   "Received", "Order", "Product", "Article code", "First name", "Last name", "Email", "Phone",
   "Street", "Postcode", "Town", "Size", "Colour", "Groupset", "Crank", "Chainrings", "Cassette",
   "Rim front", "Rim rear", "Bar", "Stem", "Spacers", "Tyres", "List price", "Discount", "Shipping",
-  "Total", "Deposit / invoice", "Balance", "Measurements", "Newsletter", "Message", "Status",
+  "Total", "Deposit / invoice", "Balance", "Measurements", "Newsletter", "Message", "Status", "Country",
 ];
 
 export function sheetRow(order) {
@@ -237,7 +244,7 @@ export function sheetRow(order) {
     s.size || "", s.finish || "", (s.groupset || "") + (s.power === "yes" ? " + power meter" : ""), s.crank || "", s.chainring || "", s.cassette || "",
     s.rimFront || "", s.rimRear || "", s.bar || "", s.stem || "", s.spacers || "", s.tyre || "",
     p.subtotal, p.discount, p.shipping, p.total, p.deposit, p.balance, fitText(order.fit),
-    c.newsletter ? "yes" : "no", c.message, "New",
+    c.newsletter ? "yes" : "no", c.message, "New", c.country || "CH",
   ];
 }
 

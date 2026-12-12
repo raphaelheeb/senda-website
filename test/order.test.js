@@ -187,10 +187,42 @@ test("confirmation email: VAT rate, total with centimes, divider and bold totals
   assert.match(JSON.parse(sent.body).text, /-{20,}\nTotal inkl\. 8\.1% MWST: CHF/);
 });
 
-test("a foreign postcode gets the Switzerland-only message", () => {
-  const c = { firstName: "M", lastName: "G", email: "m@example.com", phone: "+44 20 7946 0000", street: "1 High St", zip: "SW1A 1AA", city: "London" };
-  try { validateCustomer(c); assert.fail("should throw"); }
-  catch (e) { assert.match(e.message, /within Switzerland only/); assert.deepEqual(e.fields, ["zip"]); }
+test("delivery countries: CH, LI and GB accepted with their postcodes, others refused", () => {
+  const uk = { firstName: "M", lastName: "G", email: "m@example.com", phone: "+44 20 7946 0000", street: "1 High St", zip: "sw1a1aa", city: "London" };
+  // Without a country, a UK postcode is checked as Swiss and refused.
+  try { validateCustomer(uk); assert.fail("should throw"); }
+  catch (e) { assert.match(e.message, /postcode for the country/); assert.deepEqual(e.fields, ["zip"]); }
+  const ok = validateCustomer({ ...uk, country: "GB" });
+  assert.equal(ok.country, "GB");
+  assert.equal(ok.zip, "SW1A 1AA");
+  assert.equal(validateCustomer({ ...uk, country: "LI", zip: "9490", city: "Vaduz" }).country, "LI");
+  assert.throws(() => validateCustomer({ ...uk, country: "LI", zip: "8000" }), /postcode/);
+  assert.throws(() => validateCustomer({ ...uk, country: "DE", zip: "10115" }), /Switzerland, Liechtenstein and the UK/);
+});
+
+test("UK reservation: shipping line, UK note in the email, country in the sheet", async () => {
+  const before = cfg.mode;
+  cfg.mode = "reserve";
+  try {
+    const e = env(SECRETS);
+    const uk = { ...customer, country: "GB", zip: "EC1A 1BB", city: "London", phone: "+44 20 7946 0000" };
+    const res = await post(e, body({ customer: uk }));
+    assert.equal(res.status, 200);
+    const o = [...e.ORDERS.map.entries()].find(([k]) => k.startsWith("order:"))[1];
+    const order = typeof o === "string" ? JSON.parse(o) : o;
+    assert.equal(order.customer.country, "GB");
+    assert.ok(order.price.lines.some(([k, v]) => k === "Shipping to the UK" && v === "confirmed with your order"));
+    const m = customerMailContent(order, cfg);
+    assert.match(m.pay.join(" "), /price in GBP \(without Swiss VAT\)/);
+    assert.match(m.totalLabel, /Swiss price/);
+    assert.equal(m.address.at(-1), "United Kingdom");
+    const row = sheetRow(order);
+    assert.equal(row.length, SHEET_COLUMNS.length);
+    assert.equal(row[SHEET_COLUMNS.indexOf("Country")], "GB");
+    assert.match(internalMailText(order), /Country: GB/);
+  } finally {
+    cfg.mode = before;
+  }
 });
 
 test("reservation mode: stored as reservation, free and non-binding wording, marked in the sheet", async () => {
