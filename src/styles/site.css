@@ -1410,6 +1410,9 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 .orma-head__mark.orma-mark--display { align-items: baseline; gap: 4px; margin-bottom: var(--s-6); }
 .orma-head__mark.orma-mark--display .orma-logo { width: clamp(180px, 15vw, 240px); }
 .orma-head__mark.orma-mark--display .orma-mark__by { margin-bottom: 0; position: relative; top: -0.45em; }  /* sits on the letters' baseline, not the image edge */
+/* Wheelsets (category head): wordmark at the homepage size. */
+a.orma-head__mark.orma-mark--display .orma-logo { width: clamp(260px, 25vw, 400px); }
+@media (max-width: 760px) { a.orma-head__mark.orma-mark--display .orma-logo { width: clamp(175px, 55vw, 260px); } }
 .orma-head__mark + .h1 + .sec__text { margin-top: var(--s-3); max-width: 28em; }
 @media (max-width: 760px) {
   .orma-head__mark.orma-mark--display { margin-bottom: var(--s-5); }
