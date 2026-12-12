@@ -1,5 +1,5 @@
 ---
-title: ORMA — The Sum of Its Parts
+title: ORMA - The Sum of Its Parts
 topic: Development
 date: 2026-10-31
 image: /assets/logo/orma-master-31-black.svg
