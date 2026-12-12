@@ -140,6 +140,8 @@
     "not_published": "Noch nicht veröffentlicht",
     "orma_by": "by SENDA",
     "sizechart_title": "Welche Grösse passt",
+    "sizechart_y": "Rahmengrösse",
+    "sizechart_x": "Deine Körpergrösse in cm",
     "sizechart_text": "Körpergrösse als Richtwert. Zwischen zwei Grössen entscheidet der Fit-Rechner im Konfigurator.",
     "with_pm": "Leistungsmesser + CHF {price}"
   },

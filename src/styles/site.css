@@ -837,6 +837,9 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 .sizechart__label { font: 400 11px/1 var(--mono); white-space: nowrap; }
 .sizechart__row--scale .sizechart__track { height: 18px; border-top: 1px solid var(--line); }
 .sizechart__tick { position: absolute; top: 6px; left: calc((var(--x) - 150) / 50 * 100%); transform: translateX(-50%); font: 400 11px/1 var(--mono); color: var(--grey); }
+/* Axis labels: frame size above the size column, rider height centred under the scale */
+.sizechart__axis { font: 400 var(--t-label)/1 var(--mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); white-space: nowrap; }
+.sizechart__axis--x { display: block; text-align: center; margin-top: 4px; }
 
 /* Colour picker uses the full column width */
 .block--keys .keylist { margin: var(--s-3) 0 var(--s-4); }

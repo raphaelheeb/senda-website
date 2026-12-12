@@ -140,6 +140,8 @@
     "not_published": "Not yet published",
     "orma_by": "by SENDA",
     "sizechart_title": "Which size fits you",
+    "sizechart_y": "Frame size",
+    "sizechart_x": "Your height in cm",
     "sizechart_text": "Rider height as a guide. Between two sizes, the fit calculator in the configurator decides.",
     "with_pm": "Power meter + CHF {price}"
   },
