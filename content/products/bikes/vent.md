@@ -74,7 +74,6 @@ closeups:
   - ["/assets/img/web/vent-colour-slate-blue-1-1000.jpg", "Head tube and top tube in Slate Blue"]
 momentImage: /assets/img/web/rider-rose-alps-2000.jpg
 momentAlt: A rider with her SENDA Vent in Dusky Rose at the roadside of an Alpine pass
-geometrySource: All values in mm unless stated.
 geometryImage: /assets/img/web/vent-geometry-numbered.svg
 geometryNumbered: true
 # Rider height per size (cm), overlapping like the size charts of the big brands
@@ -129,7 +128,6 @@ de:
   momentAlt: Eine Fahrerin mit ihrem SENDA Vent in Dusky Rose am Strassenrand eines Alpenpasses
   tileNote: Jetzt bestellen, Lieferung Anfang März 2027
   tileAlt: SENDA Vent in Slate Blue, Ansicht von links
-  geometrySource: Alle Werte in mm, sofern nicht anders angegeben.
   ride:
     title: So fährt es sich.
     intro: Ein Rennvelo, das Aerodynamik und Gewicht ausbalanciert. Schnell in der Ebene, leicht genug für lange Anstiege.
