@@ -5,7 +5,7 @@
 // themes use, so layouts and partials can move to the shop later.
 //
 // Every page is built in English and German (pagination over site.langs).
-// Pages not yet redesigned (story, legal) are still copied through
+// Pages not yet redesigned (legal) are still copied through
 // unchanged. The old index.html and orma/ are kept in the repo (the live site
 // on GitHub Pages serves them) but replaced in the build.
 
@@ -20,7 +20,6 @@ export default function (eleventyConfig) {
   });
 
   const passthrough = [
-    "story.html",
     "legal",
     "assets",
     "favicon.ico",
@@ -81,11 +80,15 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("lurl", lurl);
 
   // The same page in the other language, or that language's home page if there is none.
-  eleventyConfig.addFilter("alt_url", (url, lang, all) => {
-    const target = lang === "de" ? (url.replace(/^\/de(\/|$)/, "/") || "/") : lurl(url, "de");
-    const exists = (all || []).some((p) => p.url === target);
-    return exists ? target : lang === "de" ? "/" : "/de/";
-  });
+  const altTarget = (url, lang) => (lang === "de" ? (url.replace(/^\/de(\/|$)/, "/") || "/") : lurl(url, "de"));
+  const altExists = (url, lang, all) => {
+    const target = altTarget(url, lang);
+    return target !== url && (all || []).some((p) => p.url === target);
+  };
+  eleventyConfig.addFilter("alt_url", (url, lang, all) =>
+    altExists(url, lang, all) ? altTarget(url, lang) : lang === "de" ? "/" : "/de/");
+  // True when the page has a real counterpart in the other language (for hreflang links)
+  eleventyConfig.addFilter("has_alt", (url, lang, all) => altExists(url, lang, all));
 
   // Markdown for translated body text kept in front matter (de.body)
   const md = markdownIt({ html: true });

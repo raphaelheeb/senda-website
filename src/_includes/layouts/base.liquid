@@ -8,8 +8,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title_ and page.url != "/" and page.url != "/de/" %}{{ title_ }} | SENDA{% else %}{{ t.meta.title_home }}{% endif %}</title>
   <meta name="description" content="{{ description_ }}">
+  {%- unless page.url == "/404.html" %}
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  {%- assign has_alt_ = page.url | has_alt: lang, collections.all %}
+  {%- if has_alt_ %}
   <link rel="alternate" hreflang="{{ lang | default: 'en' }}" href="{{ site.url }}{{ page.url }}">
   <link rel="alternate" hreflang="{{ t.other.code }}" href="{{ site.url }}{{ other_ }}">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{% if lang == 'de' %}{{ other_ }}{% else %}{{ page.url }}{% endif %}">
+  {%- endif %}
+  {%- endunless %}
   {% unless env.production %}<meta name="robots" content="noindex, nofollow">{% endunless %}
   <meta property="og:title" content="{{ title_ | default: 'SENDA' }}">
   <meta property="og:description" content="{{ description_ }}">

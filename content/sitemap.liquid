@@ -1,0 +1,16 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+{%- comment -%}
+  Every built page in both languages. Pages with `published: false` are already
+  left out of the production build; they are skipped here for previews too.
+{%- endcomment -%}
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in collections.all %}
+{%- if p.url and p.data.published != false and p.url != "/404.html" %}
+  <url><loc>{{ site.url }}{{ p.url }}</loc></url>
+{%- endif %}
+{%- endfor %}
+</urlset>
