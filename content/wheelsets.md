@@ -17,7 +17,7 @@ en:
     - Hooked carbon rims, tubeless-ready
     - 45 or 50 mm deep, front and rear chosen separately
     - 20 / 20 carbon spokes, 3.8 mm
-    - Star-ratchet hubs
+    - Hubs under 290 g, 36T / 45T ratchet
     - Hand-built
     - 1’180 g in 45/45, without rim tape
   standard_title: Standard on every SENDA.
@@ -35,7 +35,7 @@ de:
     - Hooked-Carbonfelgen, tubeless-tauglich
     - 45 oder 50 mm hoch, vorne und hinten frei wählbar
     - 20 / 20 Carbonspeichen, 3.8 mm
-    - Zahnscheibenfreilauf (Star Ratchet)
+    - Naben unter 290 g, Zahnscheibe 36T / 45T
     - Von Hand eingespeicht
     - 1’180 g in 45/45, ohne Felgenband
   standard_title: Standard an jedem SENDA.
