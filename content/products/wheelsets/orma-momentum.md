@@ -38,7 +38,7 @@ compat:
   - ["Rim brake frames", "no", "Disc brake only."]
   - ["Quick-release frames", "no", "Thru-axle only."]
   - ["Brake rotor mount", "yes", "Center Lock."]
-  - ["Tyres", "yes", "Tubeless or with inner tubes; 28 to 32 mm recommended, to confirm."]
+  - ["Tyres", "yes", "Tubeless or with inner tubes; up to 32 mm wide."]
 faq:
   - ["Is Momentum tubeless-ready?", "Yes. The hooked rim is tubeless-compatible and ships with tape installed."]
   - ["Can I use it with rim brakes?", "No. Momentum is built for disc brakes and thru-axles only."]
@@ -81,7 +81,7 @@ de:
     - ["Rahmen mit Felgenbremse", "no", "Nur Scheibenbremse."]
     - ["Rahmen mit Schnellspanner", "no", "Nur Steckachse."]
     - ["Bremsscheibenaufnahme", "yes", "Center Lock."]
-    - ["Reifen", "yes", "Tubeless oder mit Schlauch; 28 bis 32 mm empfohlen, zu bestätigen."]
+    - ["Reifen", "yes", "Tubeless oder mit Schlauch; bis 32 mm breit."]
   faq:
     - ["Ist der Momentum tubeless-tauglich?", "Ja. Die Hooked-Felge ist tubeless-tauglich, das Felgenband ist montiert."]
     - ["Passt er an ein Rad mit Felgenbremse?", "Nein. Der Momentum ist nur für Scheibenbremse und Steckachse gebaut."]
