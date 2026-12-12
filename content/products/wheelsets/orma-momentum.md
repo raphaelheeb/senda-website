@@ -24,13 +24,13 @@ specs:
   - ["Internal / external width", "24 mm / 29.5 mm"]
   - ["Rim depth", "45 or 50 mm"]
   - ["Hubs", "Under 290 g front and rear; sealed bearings, 6802 front, 15267 / 6802 rear"]
-  - ["Ratchet", "36T / 45T"]
+  - ["Freehub mechanism", "Internal star ratchet, 36T"]
   - ["Freehub body", "Shimano HG or SRAM XDR"]
   - ["Brake rotor mount", "Center Lock"]
   - ["Spoke system", "Straight-pull"]
   - ["Spoke holes", "20H / 20H"]
   - ["Spokes", "Carbon T38, 3.8 mm, T-head"]
-  - ["Finish", "Matte clear coat, scratch-resistant"]
+  - ["Finish", "Paintless"]
   - ["Maximum system weight", "120 kg (rider, bike and luggage)"]
 compat:
   - ["SENDA Vent", "yes", "Standard wheelset on every build."]
@@ -67,13 +67,13 @@ de:
     - ["Innen- / Aussenbreite", "24 mm / 29.5 mm"]
     - ["Felgenhöhe", "45 oder 50 mm"]
     - ["Naben", "Unter 290 g vorne und hinten; gedichtete Lager, 6802 vorne, 15267 / 6802 hinten"]
-    - ["Zahnscheibe", "36T / 45T"]
+    - ["Freilaufmechanik", "Innenliegender Zahnscheibenfreilauf, 36T"]
     - ["Freilauf", "Shimano HG oder SRAM XDR"]
     - ["Bremsscheibenaufnahme", "Center Lock"]
     - ["Speichensystem", "Straight-Pull"]
     - ["Speichenlöcher", "20 / 20"]
     - ["Speichen", "Carbon T38, 3.8 mm, T-Kopf"]
-    - ["Oberfläche", "Matter Klarlack, kratzfest"]
+    - ["Oberfläche", "Lackfrei"]
     - ["Maximales Systemgewicht", "120 kg (Fahrer, Bike und Gepäck)"]
   compat:
     - ["SENDA Vent", "yes", "Standard in jeder Ausstattung."]
@@ -89,8 +89,8 @@ de:
   body: |
     Eine Hooked-Felge, tubeless-tauglich, gewählt für das heutige Rennvelofahren statt für einen eng definierten Einsatz. Die Innenbreite von 24 mm passt zu den breiteren Tubeless-Reifen aktueller Rennvelos.
 
-    Zwanzig Straight-Pull-Speichen vorne und hinten, 3.8 mm Carbon-Speichen, gedichtete Naben mit Stahllagern und eine matte, kratzfeste Oberfläche. Im Vordergrund steht der verlässliche Einsatz, nicht das Datenblatt.
+    Zwanzig Straight-Pull-Speichen vorne und hinten, 3.8 mm Carbon-Speichen, gedichtete Naben mit Stahllagern und eine lackfreie Oberfläche. Im Vordergrund steht der verlässliche Einsatz, nicht das Datenblatt.
 ---
 A hooked, tubeless-compatible rim chosen for modern road riding rather than one narrowly defined condition. The 24 mm internal width is designed around the wider tubeless tyres found on current road bikes.
 
-Twenty straight-pull spokes front and rear, 3.8 mm carbon spokes, sealed hubs with steel bearings and a matte, scratch-resistant finish. The priority is dependable use, not specification-sheet theatre.
+Twenty straight-pull spokes front and rear, 3.8 mm carbon spokes, sealed hubs with steel bearings and a paintless finish. The priority is dependable use, not specification-sheet theatre.
