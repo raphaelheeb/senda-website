@@ -1,7 +1,13 @@
 // Restores email addresses that the build keeps out of the HTML (see src/_lib/protect-email.js).
+// data-a: a postal address line, reversed.
 // data-m: the address reversed, "|" for "@". On links, data-q: the mailto query (e.g. ?subject=Fitting).
 (function () {
   function restore() {
+    var addr = document.querySelectorAll("[data-a]");
+    for (var j = 0; j < addr.length; j++) {
+      addr[j].textContent = addr[j].getAttribute("data-a").split("").reverse().join("");
+      addr[j].removeAttribute("data-a");
+    }
     var nodes = document.querySelectorAll("[data-m]");
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
