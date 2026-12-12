@@ -5,11 +5,12 @@ pagination: { data: site.langs, size: 1, alias: lang, addAllPagesToCollections: 
 permalink: "{% if lang == 'de' %}/de{% endif %}/bikes/vent/configure/"
 de:
   title: SENDA Vent konfigurieren
-  description: Wähle Grösse, Farbe, Schaltgruppe, Laufräder, Cockpit und Reifen für Dein SENDA Vent. Verbindliche Bestellung mit 30 % Anzahlung auf Rechnung.
-description: Choose size, colour, groupset, wheels, cockpit and tyres for your SENDA Vent. Binding order with a 30% deposit by invoice.
+  description: Wähle Grösse, Farbe, Schaltgruppe, Laufräder, Cockpit und Reifen für Dein SENDA Vent.
+description: Choose size, colour, groupset, wheels, cockpit and tyres for your SENDA Vent.
 hideSignup: true
 ---
 {%- assign v = configurator.vent -%}
+{%- assign reserve_ = false -%}{%- if configurator.mode == "reserve" -%}{%- assign reserve_ = true -%}{%- endif -%}
 {%- assign c = t.config -%}
 {%- comment -%}
   One row per choice. Each row shows its current value and opens on tap (one at a time).
@@ -26,7 +27,7 @@ hideSignup: true
       <header class="order-head">
         <h1 class="h2" data-stage-title="build">{{ c.your | fill: "name", v.name }}</h1>
         <h1 class="h2" data-stage-title="details" hidden>{{ c.your_details }}</h1>
-        <p class="order-head__offer">{{ t.offer.head_vent | fill: "discount", v.earlyBird.discount }}</p>
+        <p class="order-head__offer">{% if v.earlyBird.full %}{{ t.offer.head_vent_full }}{% else %}{{ t.offer.head_vent | fill: "discount", v.earlyBird.discount, "limit", v.earlyBird.limit }}{% endif %}</p>
       </header>
 
       <div class="config__build">
@@ -141,18 +142,24 @@ hideSignup: true
         </details>
 
         <div class="config__next">
-          <button class="btn" type="button" data-go="details">{{ c.continue }}</button>
+          <button class="btn btn--solid" type="button" data-go="details">{{ c.continue }}</button>
           <p class="small">{{ c.other_parts }} <a href="mailto:{{ configurator.orderEmail }}">{{ configurator.orderEmail }}</a></p>
         </div>
       </div>
 
       <div class="config__details" hidden>
         <button class="back" type="button" data-go="build">{{ c.back_bike }}</button>
+        {%- if reserve_ -%}
+        {%- if v.earlyBird.full -%}{%- assign rtext = t.reserve.note_vent_full -%}{%- else -%}{%- assign rtext = t.reserve.note_vent -%}{%- endif -%}
+        {%- assign rnote = rtext | fill: "series", configurator.reserve.series, "days", configurator.reserve.window, "percent", v.deposit.percent -%}
+        {% include "partials/order-details.liquid", submitLabel: t.reserve.submit, termsNote: t.reserve.terms_note, note: rnote %}
+        {%- else -%}
         {% include "partials/order-details.liquid", submitLabel: c.place_order, termsNote: c.terms_vent %}
+        {%- endif -%}
       </div>
     </div>
 
-    {% include "partials/order-summary.liquid", productName: v.name, image: "/assets/img/web/vent-studio-blue-1000.jpg", terms: c.summary_vent %}
+    {% include "partials/order-summary.liquid", productName: v.name, image: "/assets/img/web/vent-studio-blue-1000.jpg", terms: c.summary_vent, reserveTerms: t.reserve.summary %}
   </form>
 
   {% include "partials/order-done.liquid" %}
@@ -160,7 +167,7 @@ hideSignup: true
 
 <div class="order-bar" data-order-bar hidden>
   <div><span class="order-bar__label">{{ c.total }}</span> <strong data-bar-total></strong></div>
-  <button class="btn btn--small" type="button" data-go="details">{{ c.continue }}</button>
+  <button class="btn btn--small btn--solid" type="button" data-go="details">{{ c.continue }}</button>
 </div>
 
 <script id="order-config" type="application/json">{{ configurator | json }}</script>

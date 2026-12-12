@@ -42,6 +42,7 @@
   },
   "header": {
     "order_now": "Jetzt bestellen",
+    "configure_now": "Jetzt konfigurieren",
     "join": "Auf die Liste"
   },
   "footer": {
@@ -53,10 +54,16 @@
     "until": "bis",
     "early": "Einführungsrabatt",
     "intro": "Einführungspreis",
-    "head_vent": "Einführungsrabatt: CHF {discount} günstiger, in jeder Ausstattung. Versand innerhalb der Schweiz inbegriffen.",
-    "head_momentum": "Einführungspreis: CHF {discount} unter Listenpreis. Versand innerhalb der Schweiz inbegriffen.",
-    "early_note": "Einführungspreis, CHF {discount} unter Listenpreis. Versand innerhalb der Schweiz inbegriffen.",
-    "intro_note": "Einführungspreis, CHF {discount} unter Listenpreis. Versand innerhalb der Schweiz inbegriffen."
+    "head_vent": "Erste Serie: CHF {discount} günstiger in jeder Ausstattung, für die ersten {limit} Rahmen. Versand innerhalb der Schweiz inbegriffen.",
+    "head_momentum": "Einführungspreis: CHF {discount} unter Listenpreis, für die ersten {limit} Laufradsätze. Versand innerhalb der Schweiz inbegriffen.",
+    "early_note": "Einführungspreis für die erste Serie von {limit} Rahmen, CHF {discount} unter Listenpreis. Versand innerhalb der Schweiz inbegriffen.",
+    "intro_note": "Einführungspreis für die ersten {limit} Laufradsätze, CHF {discount} unter Listenpreis. Versand innerhalb der Schweiz inbegriffen.",
+    "calm_vent": "Einführungspreis für die erste Serie von {limit} Rahmen.",
+    "calm_momentum": "Einführungspreis für die ersten {limit} Laufradsätze.",
+    "head_vent_full": "Die erste Serie ist vollständig reserviert. Neue Reservationen gehen in die zweite Serie zum Listenpreis; wird ein Platz in der ersten Serie frei, rückst Du in der Reihenfolge des Eingangs nach. Versand innerhalb der Schweiz inbegriffen.",
+    "head_momentum_full": "Die ersten {limit} Laufradsätze sind reserviert. Neue Reservationen zum Listenpreis; wird ein Platz frei, rückst Du in der Reihenfolge des Eingangs nach. Versand innerhalb der Schweiz inbegriffen.",
+    "full_note_vent": "Zweite Serie, Listenpreis. Versand innerhalb der Schweiz inbegriffen.",
+    "full_note_momentum": "Listenpreis. Versand innerhalb der Schweiz inbegriffen."
   },
   "signup": {
     "title": "Ride along.",
@@ -160,7 +167,7 @@
   "config": {
     "title_vent": "SENDA Vent konfigurieren",
     "title_momentum": "ORMA Momentum bestellen",
-    "desc_vent": "Wähle Grösse, Farbe, Schaltgruppe, Laufräder, Cockpit und Reifen für Dein SENDA Vent. Verbindliche Bestellung mit 30 % Anzahlung auf Rechnung.",
+    "desc_vent": "Wähle Grösse, Farbe, Schaltgruppe, Laufräder, Cockpit und Reifen für Dein SENDA Vent.",
     "desc_momentum": "Wähle Felgenhöhe vorne und hinten und den Freilauf für Deinen ORMA Momentum. Volle Rechnung nach Bestellung.",
     "crumb_configure": "Konfigurieren",
     "crumb_order": "Bestellen",
@@ -315,6 +322,28 @@
       "your_order": "Deine Bestellung",
       "contact": "Fragen, Wünsche oder ein Fitting: schreib uns an {email}. Wir antworten innert eines Arbeitstags.",
       "sign": "Dein SENDA Team"
+    },
+    "reserve": {
+      "submit": "Kostenlos reservieren",
+      "terms_note": "Mir ist bewusst, dass diese Reservation kostenlos und für beide Seiten unverbindlich ist.",
+      "note_vent": "Erste Serie: {series} Rahmen, nummeriert, zum Einführungspreis. Die Reservation ist kostenlos und unverbindlich. Die Auftragsbestätigung mit der Zahlungsaufforderung kann jederzeit kommen, spätestens Ende Januar 2027. Danach hast Du {days} Tage Zeit, mit der Anzahlung von {percent} % zu bestätigen; sonst verfällt die Reservation.",
+      "note_momentum": "Einführungspreis für die ersten {limit} Laufradsätze. Die Reservation ist kostenlos und unverbindlich. Die Auftragsbestätigung mit der Zahlungsaufforderung kann jederzeit kommen, spätestens Ende Januar 2027. Danach hast Du {days} Tage Zeit, mit der Zahlung der Rechnung zu bestätigen; sonst verfällt die Reservation.",
+      "summary": "Kostenlose Reservation. Lieferung ab Anfang März 2027.",
+      "buy_vent": "Kostenlos reservieren. Erste Serie von {series} Rahmen, Lieferung {delivery}.",
+      "buy_momentum": "Kostenlos reservieren. Lieferung {delivery}.",
+      "header": "Reservieren",
+      "sending": "Deine Reservation wird gesendet …",
+      "failed": "Die Reservation konnte nicht gesendet werden.",
+      "accept_terms": "Bitte akzeptiere die Reservationsbedingungen.",
+      "done_title": "Danke, {first}. Deine Reservation ist eingegangen.",
+      "done_now_text": "Deine Reservationsbestätigung ist unterwegs an {email}. Reservationsnummer {number}.",
+      "done_confirm": "Spätestens Ende Januar 2027",
+      "done_confirm_vent": "Wir senden Dir die Auftragsbestätigung mit der Zahlungsaufforderung für die Anzahlung von {deposit}. Danach hast Du {days} Tage Zeit zu bestätigen; bis dahin ist nichts verbindlich.",
+      "done_confirm_momentum": "Wir senden Dir die Auftragsbestätigung mit der Rechnung über {total}. Danach hast Du {days} Tage Zeit zu bestätigen; bis dahin ist nichts verbindlich.",
+      "pay_line": "Kostenlose Reservation. Später: Anzahlung {deposit}, Restbetrag {balance} vor der Endmontage.",
+      "card": "Kostenlos reservieren. {price}",
+      "note_vent_full": "Zweite Serie, zum Listenpreis. Die Reservation ist kostenlos und unverbindlich. Wird ein Platz in der ersten Serie frei, rückst Du in der Reihenfolge des Eingangs nach. Die Auftragsbestätigung mit der Zahlungsaufforderung kann jederzeit kommen. Danach hast Du {days} Tage Zeit, mit der Anzahlung von {percent} % zu bestätigen; sonst verfällt die Reservation.",
+      "note_momentum_full": "Listenpreis. Die Reservation ist kostenlos und unverbindlich. Wird einer der ersten {limit} Plätze frei, rückst Du in der Reihenfolge des Eingangs nach. Die Auftragsbestätigung mit der Zahlungsaufforderung kann jederzeit kommen. Danach hast Du {days} Tage Zeit, mit der Zahlung der Rechnung zu bestätigen; sonst verfällt die Reservation."
     }
   },
   "notfound": {
@@ -344,5 +373,28 @@
   },
   "tile": {
     "notify": "Benachrichtigt werden"
-  }
+  },
+  "reserve": {
+    "submit": "Kostenlos reservieren",
+    "terms_note": "Mir ist bewusst, dass diese Reservation kostenlos und für beide Seiten unverbindlich ist.",
+    "note_vent": "Erste Serie: {series} Rahmen, nummeriert, zum Einführungspreis. Die Reservation ist kostenlos und unverbindlich. Die Auftragsbestätigung mit der Zahlungsaufforderung kann jederzeit kommen, spätestens Ende Januar 2027. Danach hast Du {days} Tage Zeit, mit der Anzahlung von {percent} % zu bestätigen; sonst verfällt die Reservation.",
+    "note_momentum": "Einführungspreis für die ersten {limit} Laufradsätze. Die Reservation ist kostenlos und unverbindlich. Die Auftragsbestätigung mit der Zahlungsaufforderung kann jederzeit kommen, spätestens Ende Januar 2027. Danach hast Du {days} Tage Zeit, mit der Zahlung der Rechnung zu bestätigen; sonst verfällt die Reservation.",
+    "summary": "Kostenlose Reservation. Lieferung ab Anfang März 2027.",
+    "buy_vent": "Kostenlos reservieren. Erste Serie von {series} Rahmen, Lieferung {delivery}.",
+    "buy_momentum": "Kostenlos reservieren. Lieferung {delivery}.",
+    "header": "Reservieren",
+    "sending": "Deine Reservation wird gesendet …",
+    "failed": "Die Reservation konnte nicht gesendet werden.",
+    "accept_terms": "Bitte akzeptiere die Reservationsbedingungen.",
+    "done_title": "Danke, {first}. Deine Reservation ist eingegangen.",
+    "done_now_text": "Deine Reservationsbestätigung ist unterwegs an {email}. Reservationsnummer {number}.",
+    "done_confirm": "Spätestens Ende Januar 2027",
+    "done_confirm_vent": "Wir senden Dir die Auftragsbestätigung mit der Zahlungsaufforderung für die Anzahlung von {deposit}. Danach hast Du {days} Tage Zeit zu bestätigen; bis dahin ist nichts verbindlich.",
+    "done_confirm_momentum": "Wir senden Dir die Auftragsbestätigung mit der Rechnung über {total}. Danach hast Du {days} Tage Zeit zu bestätigen; bis dahin ist nichts verbindlich.",
+    "pay_line": "Kostenlose Reservation. Später: Anzahlung {deposit}, Restbetrag {balance} vor der Endmontage.",
+    "card": "Kostenlos reservieren. {price}",
+    "note_vent_full": "Zweite Serie, zum Listenpreis. Die Reservation ist kostenlos und unverbindlich. Wird ein Platz in der ersten Serie frei, rückst Du in der Reihenfolge des Eingangs nach. Die Auftragsbestätigung mit der Zahlungsaufforderung kann jederzeit kommen. Danach hast Du {days} Tage Zeit, mit der Anzahlung von {percent} % zu bestätigen; sonst verfällt die Reservation.",
+    "note_momentum_full": "Listenpreis. Die Reservation ist kostenlos und unverbindlich. Wird einer der ersten {limit} Plätze frei, rückst Du in der Reihenfolge des Eingangs nach. Die Auftragsbestätigung mit der Zahlungsaufforderung kann jederzeit kommen. Danach hast Du {days} Tage Zeit, mit der Zahlung der Rechnung zu bestätigen; sonst verfällt die Reservation."
+  },
+  "visual": "Visualisierung"
 }

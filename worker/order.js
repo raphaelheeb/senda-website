@@ -115,7 +115,7 @@ function publicResult(order) {
   const p = order.price;
   return {
     ok: true, orderNumber: order.number, summary: p.summary, lines: p.lines,
-    total: p.total, deposit: p.deposit, balance: p.balance, payment: p.payment,
+    total: p.total, deposit: p.deposit, balance: p.balance, payment: p.payment, type: order.type || "order",
   };
 }
 
@@ -165,6 +165,8 @@ async function storeOrder(env, ctx, now, request, { requestId, product, selectio
   const number = await newOrderNumber(kv, product, now);
   const order = {
     number, requestId, product, lang, selection: sel, customer: cust, price, fit: product === "vent" ? cleanFit(fit) : null,
+    // "reservation" while configurator.json mode is "reserve" (free, non-binding; payment request follows), else "order".
+    type: cfg.mode === "reserve" ? "reservation" : "order",
     receivedAt: now.toISOString(),
     meta: { ip, country: request.cf?.country || "", ua: (request.headers.get("user-agent") || "").slice(0, 200) },
     tasks: {

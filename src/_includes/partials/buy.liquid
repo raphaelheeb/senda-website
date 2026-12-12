@@ -6,15 +6,16 @@
 {%- comment -%} Calm version for a product top: one price line, one delivery line, one button. The offer details live in the order form. {%- endcomment -%}
 <div class="buy__status buy__status--calm">
   <div data-states="announced">
-    {% if price_ %}<p class="buy__line">{{ price_ }} <span>{{ t.buy.expected }}</span></p>{% endif %}
+    {% if orderKey %}<p class="buy__line">{% include "partials/offer.liquid", key: orderKey, bare: true %} <span>{{ t.buy.expected }}</span></p>{% elsif price_ %}<p class="buy__line">{{ price_ }} <span>{{ t.buy.expected }}</span></p>{% endif %}
     <p class="buy__note">{{ t.buy.delivery_note | fill: "delivery", delivery_ }}</p>
   </div>
   <div data-states="preorder">
     <p class="buy__line">{% if orderKey %}{% include "partials/offer.liquid", key: orderKey, bare: true %}{% else %}{{ price_ }}{% endif %}</p>
+    {%- if orderKey -%}{%- assign eb_ = configurator[orderKey].earlyBird -%}{%- unless eb_.full -%}<p class="buy__note">{% if orderKey == "vent" %}{{ t.offer.calm_vent | fill: "limit", eb_.limit }}{% else %}{{ t.offer.calm_momentum | fill: "limit", eb_.limit }}{% endif %}</p>{%- endunless -%}{%- endif %}
     <p class="buy__note">{{ t.buy.delivery_note | fill: "delivery", delivery_ }}</p>
   </div>
   <div data-states="available">
-    <p class="buy__line">{{ price_ }}</p>
+    <p class="buy__line">{% if orderKey %}{% include "partials/offer.liquid", key: orderKey, bare: true %}{% else %}{{ price_ }}{% endif %}</p>
   </div>
 </div>
 {%- else -%}
@@ -26,7 +27,7 @@
   </div>
   <div data-states="preorder">
     {% if orderKey %}{% include "partials/offer.liquid", key: orderKey %}{% else %}<p class="buy__price">{{ price_ }}{% if priceNote_ %} <span class="tiny">{{ priceNote_ }}</span>{% endif %}</p>{% endif %}
-    <p class="buy__note">{% if orderKey == "vent" %}{{ t.buy.vent_note | fill: "delivery", delivery_ }}{% elsif orderKey == "momentum" %}{{ t.buy.momentum_note | fill: "delivery", delivery_ }}{% else %}{{ t.buy.delivery_note | fill: "delivery", delivery_ }}{% endif %}</p>
+    <p class="buy__note">{% if configurator.mode == "reserve" and orderKey == "vent" %}{{ t.reserve.buy_vent | fill: "series", configurator.reserve.series, "delivery", delivery_ }}{% elsif configurator.mode == "reserve" and orderKey == "momentum" %}{{ t.reserve.buy_momentum | fill: "delivery", delivery_ }}{% elsif orderKey == "vent" %}{{ t.buy.vent_note | fill: "delivery", delivery_ }}{% elsif orderKey == "momentum" %}{{ t.buy.momentum_note | fill: "delivery", delivery_ }}{% else %}{{ t.buy.delivery_note | fill: "delivery", delivery_ }}{% endif %}</p>
   </div>
   <div data-states="available">
     <p class="buy__price">{{ price_ }}{% if priceNote_ %} <span class="tiny">{{ priceNote_ }}</span>{% endif %}</p>
@@ -38,13 +39,13 @@
 <form class="buy__actions js-signup" data-list="{{ list | default: 'senda' }}" data-states="announced" novalidate>
   <label class="visually-hidden" for="notify-email">{{ t.signup.email }}</label>
   <input class="field" id="notify-email" name="email" type="email" placeholder="{{ t.signup.placeholder }}" autocomplete="email">
-  <button class="btn" type="submit">{{ t.signup.notify }}</button>
+  <button class="btn btn--solid" type="submit">{{ t.signup.notify }}</button>
   <label class="consent"><input type="checkbox" name="consent"> {{ t.signup.notify_consent }}</label>
   <p class="form-msg" role="status" aria-live="polite"></p>
 </form>
 <div class="buy__actions" data-states="preorder">
-  {% if configureUrl %}<a class="btn" href="{{ configureUrl | lurl: lang }}">{% if type == "bike" %}{{ t.buy.configure }}{% else %}{{ t.buy.order }}{% endif %}</a>{% endif %}
+  {% if configureUrl %}<a class="btn btn--solid" href="{{ configureUrl | lurl: lang }}">{% if type == "bike" %}{{ t.buy.configure }}{% else %}{{ t.buy.order }}{% endif %}</a>{% endif %}
 </div>
 <div class="buy__actions" data-states="available">
-  <button class="btn" type="button">{{ t.buy.order }}</button>
+  <button class="btn btn--solid" type="button">{{ t.buy.order }}</button>
 </div>

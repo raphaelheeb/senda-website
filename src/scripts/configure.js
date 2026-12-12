@@ -9,6 +9,9 @@ const byId = (list, id) => list.find((x) => (typeof x === "string" ? x : x.id) =
 // Interface text for the page's language, set by the base layout (src/_data/i18n/<lang>.json, key "js").
 const T = (window.SENDA && window.SENDA.t) || {};
 const tr = (key, vars = {}) => String(T[key] || key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+// Reservation mode (configurator.json "mode": "reserve"): free, non-binding; payment request follows later.
+const RT = T.reserve || {};
+const rtr = (key, vars = {}) => String(RT[key] || key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
 function init(form) {
   const product = form.dataset.order;
@@ -58,9 +61,11 @@ function init(form) {
     $("[data-summary-lines]").innerHTML = r.lines.map(([k, x]) => `<dt>${esc(k)}</dt><dd>${typeof x === "number" ? chf(x) : esc(x)}</dd>`).join("");
     $("[data-summary-total]").textContent = chf(r.total);
     $("[data-bar-total]").textContent = chf(r.total);
-    $("[data-summary-pay]").textContent = r.payment === "deposit"
-      ? tr("deposit", { deposit: chf(r.deposit), balance: chf(r.balance) })
-      : tr("full");
+    $("[data-summary-pay]").textContent = cfg.mode === "reserve"
+      ? (r.payment === "deposit" ? rtr("pay_line", { deposit: chf(r.deposit), balance: chf(r.balance) }) : rtr("summary"))
+      : r.payment === "deposit"
+        ? tr("deposit", { deposit: chf(r.deposit), balance: chf(r.balance) })
+        : tr("full");
     if (product === "vent") {
       const pm = Boolean(byId(v.groupsets, sel.groupset).powermeter);
       form.querySelectorAll('input[name="power"][value="yes"]').forEach((r) => { r.disabled = !pm; r.closest(".row").classList.toggle("is-off", !pm); });
@@ -198,14 +203,14 @@ async function submit(e, form, product, getSel, cfg, lang) {
   if (missing.length || !terms) {
     const zip = form.querySelector("[name=zip]");
     const foreign = missing.includes(zip) && zip.value.trim() !== "";
-    msg.textContent = foreign ? tr("swiss_only", { email: cfg.orderEmail }) : missing.length ? tr("fill") : tr("accept_terms");
+    msg.textContent = foreign ? tr("swiss_only", { email: cfg.orderEmail }) : missing.length ? tr("fill") : (cfg.mode === "reserve" ? rtr("accept_terms") : tr("accept_terms"));
     missing.forEach((el) => el.setAttribute("aria-invalid", "true"));
     (missing[0] || form.querySelector("[name=terms]")).focus();
     return;
   }
 
   btn.disabled = true;
-  msg.textContent = tr("sending");
+  msg.textContent = cfg.mode === "reserve" ? rtr("sending") : tr("sending");
   try {
     const res = await fetch("/api/order", {
       method: "POST",
@@ -215,7 +220,7 @@ async function submit(e, form, product, getSel, cfg, lang) {
     const out = await res.json().catch(() => ({}));
     if (!res.ok || !out.ok) {
       (out.fields || []).forEach((f) => form.querySelector(`[name="${f}"]`)?.setAttribute("aria-invalid", "true"));
-      throw new Error(out.message || tr("failed"));
+      throw new Error(out.message || (cfg.mode === "reserve" ? rtr("failed") : tr("failed")));
     }
     done(form, out, customer, cfg, lang);
   } catch (err) {
@@ -233,12 +238,16 @@ function done(form, out, customer, cfg, lang) {
   const set = (sel, text) => { box.querySelector(sel).textContent = text; };
   const product = out.payment === "deposit" ? cfg.vent : cfg.momentum;
   const date = new Date(`${product.delivery}T12:00:00Z`).toLocaleDateString(lang === "de" ? "de-CH" : "en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
-  set("[data-done-title]", f(d.title, { first: customer.firstName }));
+  const res = out.type === "reservation";
+  set("[data-done-title]", f(res ? RT.done_title : d.title, { first: customer.firstName }));
   set("[data-done-lead]", out.payment === "deposit" ? d.lead_vent : d.lead_momentum);
   set("[data-done-now]", d.now);
-  set("[data-done-now-text]", f(d.now_text, { email: customer.email, number: out.orderNumber }));
-  set("[data-done-confirm]", d.confirm);
-  set("[data-done-confirm-text]", out.payment === "deposit" ? f(d.confirm_deposit, { deposit: chf2(out.deposit) }) : f(d.confirm_full, { total: chf2(out.total) }));
+  set("[data-done-now-text]", f(res ? RT.done_now_text : d.now_text, { email: customer.email, number: out.orderNumber }));
+  set("[data-done-confirm]", res ? RT.done_confirm : d.confirm);
+  const days = (cfg.reserve && cfg.reserve.window) || 14;
+  set("[data-done-confirm-text]", res
+    ? (out.payment === "deposit" ? f(RT.done_confirm_vent, { deposit: chf2(out.deposit), days }) : f(RT.done_confirm_momentum, { total: chf2(out.total), days }))
+    : (out.payment === "deposit" ? f(d.confirm_deposit, { deposit: chf2(out.deposit) }) : f(d.confirm_full, { total: chf2(out.total) })));
   set("[data-done-until]", d.until);
   set("[data-done-until-text]", out.payment === "deposit" ? f(d.until_vent, { balance: chf2(out.balance), date }) : f(d.until_momentum, { date }));
   set("[data-done-your-order]", `${d.your_order} · ${out.orderNumber}`);

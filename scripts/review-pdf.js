@@ -126,6 +126,13 @@ async function stamp(page, text) {
 
 async function toPdf(page, file, width) {
   await page.emulateMedia({ media: "screen" });
+  // Printing sets the viewport to the sheet height, so vh-based heights (heroes, covers) would
+  // grow to the full page. Freeze them at their on-screen size first.
+  await page.evaluate(() => {
+    const els = [...document.querySelectorAll('img, video, section, figure, header, [class*="__media"], [class*="hero"], [class*="cover"]')];
+    const hs = els.map((e) => e.getBoundingClientRect().height);
+    els.forEach((e, i) => { if (hs[i] > 0) { e.style.height = `${hs[i]}px`; e.style.minHeight = "0"; e.style.maxHeight = "none"; } });
+  });
   const h = await page.evaluate(() => Math.ceil(document.documentElement.scrollHeight));
   // A PDF page can be at most 200 in (19'200 px); longer pages continue on a second sheet.
   const sheet = Math.min(h + 2, 19000);

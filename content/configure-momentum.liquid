@@ -10,6 +10,7 @@ description: Choose rim depth front and rear and the freehub for your ORMA Momen
 hideSignup: true
 ---
 {%- assign m = configurator.momentum -%}
+{%- assign reserve_ = false -%}{%- if configurator.mode == "reserve" -%}{%- assign reserve_ = true -%}{%- endif -%}
 {%- assign c = t.config -%}
 <div class="wrap order-page">
   <nav class="crumbs" aria-label="{{ t.a11y.breadcrumb }}"><a href="{{ '/wheelsets/' | lurl: lang }}">{{ t.nav["/wheelsets/"] }}</a><span>/</span><a href="{{ '/wheelsets/orma-momentum/' | lurl: lang }}">{{ m.name }}</a><span>/</span><span>{{ c.crumb_order }}</span></nav>
@@ -21,7 +22,7 @@ hideSignup: true
       <header class="order-head">
         <h1 class="h2" data-stage-title="build">{{ c.your | fill: "name", m.name }}</h1>
         <h1 class="h2" data-stage-title="details" hidden>{{ c.your_details }}</h1>
-        <p class="order-head__offer">{% assign off = m.price | minus: m.earlyBird.price %}{{ t.offer.head_momentum | fill: "discount", off }}</p>
+        <p class="order-head__offer">{% assign off = m.price | minus: m.earlyBird.price %}{% if m.earlyBird.full %}{{ t.offer.head_momentum_full | fill: "limit", m.earlyBird.limit }}{% else %}{{ t.offer.head_momentum | fill: "discount", off, "limit", m.earlyBird.limit }}{% endif %}</p>
       </header>
 
       <div class="config__build">
@@ -43,17 +44,23 @@ hideSignup: true
         </details>
 
         <div class="config__next">
-          <button class="btn" type="button" data-go="details">{{ c.continue }}</button>
+          <button class="btn btn--solid" type="button" data-go="details">{{ c.continue }}</button>
         </div>
       </div>
 
       <div class="config__details" hidden>
         <button class="back" type="button" data-go="build">{{ c.back_wheels }}</button>
+        {%- if reserve_ -%}
+        {%- if m.earlyBird.full -%}{%- assign rtext = t.reserve.note_momentum_full -%}{%- else -%}{%- assign rtext = t.reserve.note_momentum -%}{%- endif -%}
+        {%- assign rnote = rtext | fill: "days", configurator.reserve.window, "limit", m.earlyBird.limit -%}
+        {% include "partials/order-details.liquid", submitLabel: t.reserve.submit, termsNote: t.reserve.terms_note, note: rnote %}
+        {%- else -%}
         {% include "partials/order-details.liquid", submitLabel: c.place_order, termsNote: c.terms_momentum %}
+        {%- endif -%}
       </div>
     </div>
 
-    {% include "partials/order-summary.liquid", productName: m.name, image: "/assets/img/web/orma-momentum-pair-1000.jpg", terms: c.summary_momentum %}
+    {% include "partials/order-summary.liquid", productName: m.name, image: "/assets/img/web/orma-momentum-pair-1000.jpg", terms: c.summary_momentum, reserveTerms: t.reserve.summary %}
   </form>
 
   {% include "partials/order-done.liquid" %}
@@ -61,7 +68,7 @@ hideSignup: true
 
 <div class="order-bar" data-order-bar hidden>
   <div><span class="order-bar__label">{{ c.total }}</span> <strong data-bar-total></strong></div>
-  <button class="btn btn--small" type="button" data-go="details">{{ c.continue }}</button>
+  <button class="btn btn--small btn--solid" type="button" data-go="details">{{ c.continue }}</button>
 </div>
 
 <script id="order-config" type="application/json">{{ configurator | json }}</script>
