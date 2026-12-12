@@ -1277,6 +1277,9 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 .principles4--below li { border-top: 1px solid var(--line); padding-top: var(--s-3); }
 .sec--grey .principles4--below li { border-top-color: #c9c9c9; }
 .table--builds { margin-top: var(--s-5); margin-bottom: var(--s-4); }
+/* One quiet line under the price table: another groupset on request */
+.builds-other { margin: calc(16px - var(--s-4)) 0 var(--s-4); font-size: 16px; color: var(--ink-mid); }
+.builds-other a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .table--builds th { width: 55%; color: var(--ink) !important; font-weight: 400; }
 .table--builds td span { display: block; margin-top: 2px; color: var(--grey); font-size: 15px; }
 #colours.sec { padding-bottom: var(--section); }
