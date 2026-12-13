@@ -496,19 +496,13 @@ button, input, select { font: inherit; color: inherit; }
 .more__table th { font: 400 var(--t-label)/1.5 var(--mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); }
 .more .small a { text-decoration: underline; text-underline-offset: 3px; }
 
-.more__intro { margin-bottom: var(--s-3); font-size: 16px; color: var(--ink-mid); }
-.fitcalc__fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); }
-.fitcalc__fields label { font: 400 var(--t-label)/1.5 var(--mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); }
-.fitcalc__fields label { display: flex; flex-direction: column; justify-content: flex-end; }
+/* Fit: the sketch next to the four fields, one short line under each */
+.fitcalc__measure { display: grid; grid-template-columns: 220px 1fr; gap: var(--s-4); align-items: start; }
+.fitcalc__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-2); }
+.fitcalc__fields label { display: flex; flex-direction: column; font: 400 var(--t-label)/1.5 var(--mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); }
 .fitcalc__fields label span { text-transform: none; letter-spacing: 0; }
 .fitcalc__fields .field { margin-top: 8px; font: 400 16px/1.4 var(--sans); letter-spacing: 0; color: var(--ink); background: var(--paper); }
-.howto { margin-top: var(--s-2); }
-.howto > summary { display: inline-block; cursor: pointer; list-style: none; font-size: 14px; color: var(--ink-mid); text-decoration: underline; text-underline-offset: 3px; }
-.howto > summary::-webkit-details-marker { display: none; }
-.howto dl { display: grid; grid-template-columns: 7em 1fr; gap: 8px var(--s-2); margin-top: var(--s-2); font-size: 15px; color: var(--ink-mid); }
-.howto dt { color: var(--ink); }
-.howto__grid { display: grid; grid-template-columns: minmax(160px, 220px) 1fr; gap: var(--s-4); align-items: center; margin-top: var(--s-2); }
-.howto__grid dl { margin-top: 0; }
+.fitcalc__fields small { margin-top: 6px; font: 400 14px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink-mid); }
 .measure { width: 100%; height: auto; }
 .measure__body { fill: #e4e4e0; }
 .measure__floor { stroke: var(--line); stroke-width: 1; }
@@ -532,12 +526,10 @@ button, input, select { font: inherit; color: inherit; }
 .more__body > .small { margin-top: var(--s-3); color: var(--grey); }
 .more__body > .small a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) {
-  .fitcalc__fields { grid-template-columns: 1fr 1fr; }
+  .fitcalc__measure { grid-template-columns: 1fr; gap: var(--s-3); }
+  .fitcalc__measure .measure { max-width: 220px; margin: 0 auto; }
+  .fitcalc__fields { grid-template-columns: 1fr 1fr; gap: var(--s-3) var(--s-2); }
   .fitcalc__result dl { grid-template-columns: 1fr 1fr; }
-  .howto dl { grid-template-columns: 1fr; gap: 2px; }
-  .howto__grid { grid-template-columns: 1fr; }
-  .measure { max-width: 240px; margin: 0 auto; }
-  .howto dd { margin-bottom: 8px; }
   .fitcalc__posnote { flex-basis: 100%; margin: 4px 0 0; }
 }
 .config__next { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); padding-top: var(--s-4); }

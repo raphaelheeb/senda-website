@@ -38,25 +38,15 @@ hideSignup: true
             <details class="more" data-fit>
               <summary>{{ c.fit.open }}</summary>
               <div class="more__body">
-                <p class="more__intro">{{ c.fit.intro }}</p>
-                <div class="fitcalc__fields">
-                  <label>{{ c.fit.height }}<input class="field" type="number" name="fitHeight" inputmode="decimal" min="145" max="210" step="0.5" placeholder="cm"></label>
-                  <label>{{ c.fit.inseam }}<input class="field" type="number" name="fitInseam" inputmode="decimal" min="60" max="110" step="0.5" placeholder="cm"></label>
-                  <label>{{ c.fit.arm }} <span>{{ c.fit.optional }}</span><input class="field" type="number" name="fitArm" inputmode="decimal" min="45" max="90" step="0.5" placeholder="cm"></label>
-                  <label>{{ c.fit.shoulders }} <span>{{ c.fit.optional }}</span><input class="field" type="number" name="fitShoulders" inputmode="decimal" min="30" max="55" step="0.5" placeholder="cm"></label>
-                </div>
-                <details class="howto">
-                  <summary>{{ c.fit.how }}</summary>
-                  <div class="howto__grid">
+                <div class="fitcalc__measure">
                   {% include "svg/fit-measure.svg" %}
-                  <dl>
-                    <dt>{{ c.fit.height }}</dt><dd>{{ c.fit.how_height }}</dd>
-                    <dt>{{ c.fit.inseam }}</dt><dd>{{ c.fit.how_inseam }}</dd>
-                    <dt>{{ c.fit.arm }}</dt><dd>{{ c.fit.how_arm }}</dd>
-                    <dt>{{ c.fit.shoulders }}</dt><dd>{{ c.fit.how_shoulders }}</dd>
-                  </dl>
+                  <div class="fitcalc__fields">
+                    <label>{{ c.fit.height }}<input class="field" type="number" name="fitHeight" inputmode="decimal" min="145" max="210" step="0.5" placeholder="cm"><small>{{ c.fit.how_height }}</small></label>
+                    <label>{{ c.fit.inseam }}<input class="field" type="number" name="fitInseam" inputmode="decimal" min="60" max="110" step="0.5" placeholder="cm"><small>{{ c.fit.how_inseam }}</small></label>
+                    <label>{{ c.fit.arm }} <span>{{ c.fit.optional }}</span><input class="field" type="number" name="fitArm" inputmode="decimal" min="45" max="90" step="0.5" placeholder="cm"><small>{{ c.fit.how_arm }}</small></label>
+                    <label>{{ c.fit.shoulders }} <span>{{ c.fit.optional }}</span><input class="field" type="number" name="fitShoulders" inputmode="decimal" min="30" max="55" step="0.5" placeholder="cm"><small>{{ c.fit.how_shoulders }}</small></label>
                   </div>
-                </details>
+                </div>
                 <div class="fitcalc__pos" role="radiogroup" aria-label="{{ c.fit.position }}">
                   {% for p in v.fit.positions %}<label class="chip"><input type="radio" name="fitPosition" value="{{ p[0] }}"{% if forloop.first %} checked{% endif %}><span>{{ c.fit.positions[p[0]] | default: p[1].label }}</span></label>{% endfor %}
                   <span class="fitcalc__posnote" data-fit-posnote>{{ t.js.fit_race }}</span>
@@ -67,7 +57,7 @@ hideSignup: true
                   <button class="textbtn" type="button" data-fit-apply>{{ c.fit.apply }}</button>
                 </div>
                 <p class="fitcalc__error" data-fit-error aria-live="polite"></p>
-                <p class="small">{{ c.fit.footnote }} <a href="{{ '/bikes/vent/' | lurl: lang }}#geometry">{{ c.fit.geometry_link }}</a>. {{ c.fit.fitting }} <a href="mailto:{{ configurator.orderEmail }}?subject=Fitting%20SENDA%20Vent">{{ configurator.orderEmail }}</a></p>
+                <p class="small">{{ c.fit.footnote }} <a href="mailto:{{ configurator.orderEmail }}?subject=Fitting%20SENDA%20Vent">{{ configurator.orderEmail }}</a></p>
               </div>
             </details>
           </div>
