@@ -88,10 +88,10 @@
     "momentum_note": "Volle Rechnung nach Bestellung. Lieferung {delivery}.",
     "delivery_note": "Lieferung {delivery}.",
     "available_note": "An Lager. Versand ab Zürich in 2 bis 3 Arbeitstagen.",
-    "configure": "Gestalte Dein SENDA Vent",
+    "configure": "Konfiguriere Dein SENDA VENT",
     "order": "Bestellen",
     "promise_draft": "Service-Versprechen: zu bestätigen",
-    "configure_vent": "Gestalte Dein SENDA Vent"
+    "configure_vent": "Konfiguriere Dein SENDA VENT"
   },
   "product": {
     "overview": "Übersicht",
