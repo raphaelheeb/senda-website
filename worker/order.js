@@ -54,7 +54,7 @@ export function cleanFit(f) {
     shoulders: num(f.shoulders, 20, 70), position: ["race", "relaxed"].includes(f.position) ? f.position : null,
     applied: f.applied === true,
   };
-  return out.height && out.inseam && out.arm ? out : null;
+  return out.height && out.inseam ? out : null;
 }
 
 /** Checks the customer block; returns a clean copy. */

@@ -211,7 +211,7 @@
     "full_spec": "Full specification",
     "fit": {
       "open": "Find your fit",
-      "intro": "Four measurements, taken barefoot. We set size, cockpit and crank length to match.",
+      "intro": "Height and inseam, taken barefoot, set the size. Arm length and shoulders are optional and fine-tune the cockpit.",
       "height": "Height",
       "inseam": "Inseam",
       "arm": "Arm length",
@@ -294,7 +294,7 @@
     "fit_inseam": "Please check your inseam. It is usually 43 to 50% of your height.",
     "fit_arm": "Please check your arm length: shoulder to the centre of your closed fist.",
     "fit_standover": "Your inseam is below our smallest frame. Write to us and we look at it together.",
-    "fit_close": "Close to {sizes} as well.",
+    "fit_close": "{sizes} fits as well: the smaller frame rides more compact and agile, the larger more stretched out and calmer.",
     "fit_and": "and",
     "fit_limit_relaxed": "This is as upright as the SENDA Vent goes. Write to us before you order.",
     "fit_limit": "Your proportions are at the edge of what the cockpit covers. Write to us before you order.",

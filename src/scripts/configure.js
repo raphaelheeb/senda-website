@@ -141,7 +141,7 @@ function init(form) {
       error.textContent = "";
       current = null;
       fitInput = null;
-      if (!input.height || !input.inseam || !input.arm) return;
+      if (!input.height || !input.inseam) return; // arm length and shoulders are optional
       const r = fitVent(v, input, position);
       if (!r.ok) { error.textContent = reasons[r.reason] || ""; return; }
       current = { r, input: { ...input, position } };
@@ -155,7 +155,7 @@ function init(form) {
       fitBox.querySelector("[data-fit-list]").innerHTML = rows.map(([k, x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`).join("");
       const note = [];
       if (r.alternatives.length) note.push(tr("fit_close", { sizes: r.alternatives.join(` ${tr("fit_and")} `) }));
-      if (r.miss > 30) note.push(position === "relaxed" ? tr("fit_limit_relaxed") : tr("fit_limit"));
+      if (r.limit) note.push(position === "relaxed" ? tr("fit_limit_relaxed") : tr("fit_limit"));
       fitBox.querySelector("[data-fit-note]").textContent = note.join(" ");
       result.hidden = false;
     };

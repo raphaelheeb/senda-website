@@ -224,7 +224,7 @@ export async function sendCustomerMail(env, order, cfg) {
 /** "178 / 84 / 68 cm, shoulders 40 cm, race, applied" or "". */
 export function fitText(fit) {
   if (!fit) return "";
-  return `height ${fit.height} / inseam ${fit.inseam} / arm ${fit.arm} cm`
+  return `height ${fit.height} / inseam ${fit.inseam}${fit.arm ? ` / arm ${fit.arm}` : ""} cm`
     + (fit.shoulders ? `, shoulders ${fit.shoulders} cm` : "")
     + (fit.position ? `, ${fit.position}` : "")
     + (fit.applied ? ", fit applied" : ", fit not applied");

@@ -211,7 +211,7 @@
     "full_spec": "Alle Details",
     "fit": {
       "open": "Finde Deine Position",
-      "intro": "Vier Masse, barfuss gemessen. Daraus stellen wir Grösse, Cockpit und Kurbellänge ein.",
+      "intro": "Körpergrösse und Schrittlänge, barfuss gemessen, bestimmen die Rahmengrösse. Armlänge und Schulterbreite sind optional und verfeinern das Cockpit.",
       "height": "Körpergrösse",
       "inseam": "Schrittlänge",
       "arm": "Armlänge",
@@ -294,7 +294,7 @@
     "fit_inseam": "Bitte prüfe Deine Schrittlänge. Sie liegt meist bei 43 bis 50 % der Körpergrösse.",
     "fit_arm": "Bitte prüfe Deine Armlänge: Schulter bis zur Mitte der geschlossenen Faust.",
     "fit_standover": "Deine Schrittlänge liegt unter unserem kleinsten Rahmen. Schreib uns, dann schauen wir es gemeinsam an.",
-    "fit_close": "Ebenfalls passend: {sizes}.",
+    "fit_close": "Auch {sizes} passt: Der kleinere Rahmen fährt sich kompakter und wendiger, der grössere gestreckter und ruhiger.",
     "fit_and": "und",
     "fit_limit_relaxed": "Aufrechter geht es mit dem SENDA Vent nicht. Schreib uns vor der Bestellung.",
     "fit_limit": "Deine Proportionen liegen am Rand dessen, was das Cockpit abdeckt. Schreib uns vor der Bestellung.",

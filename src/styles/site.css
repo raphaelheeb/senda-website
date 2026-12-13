@@ -499,6 +499,7 @@ button, input, select { font: inherit; color: inherit; }
 .more__intro { margin-bottom: var(--s-3); font-size: 16px; color: var(--ink-mid); }
 .fitcalc__fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); }
 .fitcalc__fields label { font: 400 var(--t-label)/1.5 var(--mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); }
+.fitcalc__fields label { display: flex; flex-direction: column; justify-content: flex-end; }
 .fitcalc__fields label span { text-transform: none; letter-spacing: 0; }
 .fitcalc__fields .field { margin-top: 8px; font: 400 16px/1.4 var(--sans); letter-spacing: 0; color: var(--ink); background: var(--paper); }
 .howto { margin-top: var(--s-2); }

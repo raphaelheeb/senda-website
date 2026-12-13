@@ -242,38 +242,56 @@
     "tyreModel": "Continental Grand Prix 5000",
     "otherOptionsNote": "Other gearing or cockpit options: write to us.",
     "fit": {
-      "_comment": "Fit calculator (src/scripts/fit.js). Lengths in mm, angles in degrees. Body proportions and riding angles are starting values from bike-fit practice; tune here, not in code. Cockpit values from the cockpit drawing except stemAngle (to confirm with the supplier).",
+      "_comment": "Fit calculator (src/scripts/fit.js). Lengths in mm, angles in degrees. Size from height and inseam, like the Canyon and Trek size finders; arm length and shoulders only fine-tune the cockpit. Tune here, not in code.",
+      "_heightRanges": "Rider height per size in cm, the same as sizeChart in content/products/bikes/vent.md (a test keeps them equal). The size comes from here; the body model only sets stem and spacers, and picks between two sizes where the ranges overlap.",
+      "heightRanges": {
+        "XS": [
+          154,
+          164
+        ],
+        "S": [
+          161,
+          171
+        ],
+        "M": [
+          168,
+          178
+        ],
+        "L": [
+          175,
+          185
+        ],
+        "XL": [
+          182,
+          192
+        ],
+        "XXL": [
+          189,
+          199
+        ]
+      },
+      "_inseam": "Inseam (book method) as a share of height for an average rider. Inseam / inseamRatio is the height the legs stand for; inseamWeight is its share in the size height (0.5: height and inseam count equally).",
+      "inseamRatio": 0.455,
+      "inseamWeight": 0.5,
       "saddleHeightFactor": 0.883,
-      "hipFromSaddle": [
-        20,
-        80
-      ],
-      "shoulderHeightFactor": 0.818,
-      "hipAboveCrotchFactor": 0.055,
-      "armReachFactor": 0.9,
+      "_standover": "Standover may exceed the barefoot inseam by the shoe sole (15 mm).",
+      "standoverClearance": -15,
+      "_cockpit": "Stem: the size's standard stem (sizes[].defaults.stem), plus stemPerReach mm per mm the hands want to be further forward: torsoToReach of the extra torso length, plus the extra arm length against armRatio × height (shoulder to centre of the fist). Outside the stems on offer by more than 10 mm: 'write to us'.",
+      "armRatio": 0.365,
+      "torsoToReach": 0.5,
+      "stemPerReach": 0.5,
       "positions": {
         "race": {
           "label": "Race",
-          "torsoAngle": 38,
-          "shoulderAngle": 93
+          "stemDelta": 0,
+          "spacers": 10
         },
         "relaxed": {
           "label": "Relaxed",
-          "torsoAngle": 42.0,
-          "shoulderAngle": 95.0,
-          "armReachFactor": 0.85
+          "stemDelta": -10,
+          "spacers": 25
         }
       },
-      "hoodsFromBar": [
-        95,
-        25
-      ],
-      "headsetStack": 30,
-      "stemAngle": -10,
-      "standoverClearance": -15,
-      "preferredStem": 100,
-      "stemWeight": 0.15,
-      "spacerWeight": 0.1,
       "crankByInseam": [
         [
           0,
@@ -301,10 +319,7 @@
           1750,
           "400"
         ]
-      ],
-      "_standover": "Standover may exceed the barefoot inseam by the shoe sole (15 mm).",
-      "_heightRanges": "Rider height per size in cm, the same as sizeChart in content/products/bikes/vent.md (a test keeps them equal). The size comes from here; the body model only sets stem and spacers, and picks between two sizes where the ranges overlap.",
-      "heightRanges": { "XS": [154, 164], "S": [161, 171], "M": [168, 178], "L": [175, 185], "XL": [182, 192], "XXL": [189, 199] }
+      ]
     },
     "spacerChoices": [
       "all",

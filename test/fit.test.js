@@ -8,13 +8,39 @@ const v = cfg.vent;
 const ids = v.sizes.map((s) => s.id);
 const rider = (h, legs = 0.47, arms = 0.38) => ({ height: h, inseam: +(h * legs).toFixed(1), arm: +(h * arms).toFixed(1) });
 
-test("average 178 cm rider: M or L, stem 100–120", () => {
-  const r = fitVent(v, rider(178), "race");
+test("178 cm, 78 cm inseam (short legs): M; with 1–2 cm more inseam L comes in", () => {
+  const r = fitVent(v, { height: 178, inseam: 78 }, "race");
   assert.ok(r.ok);
-  assert.ok(["M", "L"].includes(r.size), r.size);
+  assert.equal(r.size, "M");
+  assert.deepEqual(r.alternatives, []);
   assert.ok(+r.stem >= 100 && +r.stem <= 120, r.stem);
-  assert.equal(r.crank, "172.5");
-  assert.ok(r.saddleHeight > 720 && r.saddleHeight < 760);
+  assert.ok(r.saddleHeight > 670 && r.saddleHeight < 710, String(r.saddleHeight));
+  const r79 = fitVent(v, { height: 178, inseam: 79 }, "race");
+  assert.deepEqual([r79.size, ...r79.alternatives], ["M", "L"]);
+  const r80 = fitVent(v, { height: 178, inseam: 80 }, "race");
+  assert.deepEqual([r80.size, ...r80.alternatives], ["L", "M"]);
+});
+
+test("arm length is optional and only moves the stem", () => {
+  const without = fitVent(v, { height: 178, inseam: 82 }, "race");
+  const longArms = fitVent(v, { height: 178, inseam: 82, arm: 72 }, "race");
+  const shortArms = fitVent(v, { height: 178, inseam: 82, arm: 60 }, "race");
+  assert.equal(longArms.size, without.size);
+  assert.equal(shortArms.size, without.size);
+  assert.ok(+longArms.stem >= +without.stem && +shortArms.stem <= +without.stem);
+});
+
+test("longer legs at the same height never give a smaller frame", () => {
+  for (let h = 160; h <= 195; h += 5) {
+    let last = -1;
+    for (let k = 0.43; k <= 0.5; k += 0.01) {
+      const r = fitVent(v, { height: h, inseam: +(h * k).toFixed(1) }, "race");
+      if (!r.ok) continue;
+      const i = ids.indexOf(r.size);
+      assert.ok(i >= last, `${h} cm, inseam ${(h * k).toFixed(1)}: ${r.size}`);
+      last = i;
+    }
+  }
 });
 
 test("taller riders never get a smaller frame", () => {
@@ -28,13 +54,13 @@ test("taller riders never get a smaller frame", () => {
   }
 });
 
-test("relaxed: same size, stem not longer, spacers not fewer", () => {
+test("relaxed: same size, stem not longer, more spacers", () => {
   for (let h = 160; h <= 194; h += 2) {
     const race = fitVent(v, rider(h), "race");
     const relaxed = fitVent(v, rider(h), "relaxed");
     assert.equal(relaxed.size, race.size, `${h}`);
     assert.ok(+relaxed.stem <= +race.stem, `${h}: stem ${race.stem} -> ${relaxed.stem}`);
-    assert.ok(+relaxed.spacers >= +race.spacers, `${h}: spacers`);
+    assert.ok(+relaxed.spacers > +race.spacers, `${h}: spacers`);
   }
 });
 
@@ -43,8 +69,9 @@ test("the size stays within the size chart on the product page", async () => {
   const md = fs.readFileSync(new URL("../content/products/bikes/vent.md", import.meta.url), "utf8");
   const chart = [...md.matchAll(/- \["(\w+)", (\d+), (\d+)\]/g)].map((m) => [m[1], +m[2], +m[3]]);
   assert.deepEqual(chart, Object.entries(v.fit.heightRanges).map(([k, [a, b]]) => [k, a, b]), "heightRanges = sizeChart");
-  for (let h = 156; h <= 197; h += 1) for (const legs of [0.45, 0.47, 0.49]) for (const arms of [0.35, 0.38, 0.41]) {
-    const r = fitVent(v, rider(h, legs, arms), "race");
+  // A rider with average legs (inseamRatio) gets a size whose range holds the height.
+  for (let h = 156; h <= 197; h += 1) for (const arms of [0.35, 0.38, 0.41]) {
+    const r = fitVent(v, rider(h, v.fit.inseamRatio, arms), "race");
     if (!r.ok) continue;
     const [lo, hi] = v.fit.heightRanges[r.size];
     assert.ok(h >= lo && h <= hi, `${h} cm got ${r.size}`);
