@@ -918,7 +918,7 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 .sizechart__bar, .sizechart__size { transition: background-color .2s, color .2s, opacity .2s; }
 @media (hover: hover) {
   .sizechart__row:not(.sizechart__row--scale):not(.sizechart__row--axis) { cursor: default; }
-  .sizechart__row:hover .sizechart__bar { background: var(--ink); color: var(--paper); }
+  .sizechart__row:hover .sizechart__bar { background: var(--paper); color: var(--ink); }
 }
 
 /* Colour picker uses the full column width */
@@ -1111,6 +1111,7 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 .strip__track::-webkit-scrollbar { display: none; }
 .strip__track img { flex: 0 0 auto; height: clamp(280px, 32vw, 480px); width: auto; max-width: none; scroll-snap-align: start; display: block; }
 .strip__nav { display: flex; justify-content: flex-end; gap: var(--s-2); margin-top: var(--s-2); }
+.strip__link { margin-right: auto; align-self: center; }
 .strip__btn { background: none; border: 0; font: 400 28px/1 var(--mono); cursor: pointer; padding: 8px; color: var(--ink); }
 
 /* Full image with text on it */

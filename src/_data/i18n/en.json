@@ -88,10 +88,10 @@
     "momentum_note": "Invoiced in full. Delivery {delivery}.",
     "delivery_note": "Delivery {delivery}.",
     "available_note": "In stock. Ships from Zürich in 2 to 3 working days.",
-    "configure": "Customize your SENDA Vent",
+    "configure": "Customize your SENDA VENT",
     "order": "Order",
     "promise_draft": "Service promises: to confirm",
-    "configure_vent": "Customize your SENDA Vent"
+    "configure_vent": "Customize your SENDA VENT"
   },
   "product": {
     "overview": "Overview",
@@ -132,7 +132,7 @@
       "planned": "Planned",
       "confirm": "To confirm"
     },
-    "wheelset_note": "Standard on SENDA Vent. A wider ORMA wheelset for SENDA Gravel is in development.",
+    "wheelset_note": "Standard on SENDA VENT. A wider ORMA wheelset for SENDA Gravel is in development.",
     "faq_title": "Good to know.",
     "faq_lead": "Anything else:",
     "write_to_us": "Write to us",
@@ -168,9 +168,9 @@
     "discover": "Discover {title}"
   },
   "config": {
-    "title_vent": "Configure SENDA Vent",
+    "title_vent": "Configure SENDA VENT",
     "title_momentum": "Order ORMA Momentum",
-    "desc_vent": "Choose size, colour, groupset, wheels, cockpit and tyres for your SENDA Vent.",
+    "desc_vent": "Choose size, colour, groupset, wheels, cockpit and tyres for your SENDA VENT.",
     "desc_momentum": "Choose rim depth front and rear and the freehub for your ORMA Momentum wheelset. Invoiced in full.",
     "crumb_configure": "Configure",
     "crumb_order": "Order",
@@ -289,7 +289,7 @@
     "fit_standover": "Your inseam is below our smallest frame. Write to us and we look at it together.",
     "fit_close": "{sizes} fits as well: the smaller frame rides more compact and agile, the larger more stretched out and calmer.",
     "fit_and": "and",
-    "fit_limit_relaxed": "This is as upright as the SENDA Vent goes. Write to us before you order.",
+    "fit_limit_relaxed": "This is as upright as the SENDA VENT goes. Write to us before you order.",
     "fit_limit": "Your proportions are at the edge of what the cockpit covers. Write to us before you order.",
     "fit_rows": {
       "size": "Size",
@@ -316,7 +316,7 @@
     "done": {
       "title": "Thank you, {first}.",
       "lead_vent": "You are one of the first to ride a SENDA. That means a lot to us.",
-      "lead_momentum": "You are one of the first to ride on ORMA. That means a lot to us.",
+      "lead_momentum": "You are one of the first to ride with ORMA. That means a lot to us.",
       "now": "Now",
       "now_text": "Your order confirmation is on its way to {email}. Order number {number}.",
       "confirm": "Within two working days",

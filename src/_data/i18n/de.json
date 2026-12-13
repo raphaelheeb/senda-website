@@ -132,7 +132,7 @@
       "planned": "Geplant",
       "confirm": "Zu bestätigen"
     },
-    "wheelset_note": "Standard am SENDA Vent. Ein breiterer ORMA Laufradsatz für das SENDA Gravel ist in Entwicklung.",
+    "wheelset_note": "Standard am SENDA VENT. Ein breiterer ORMA Laufradsatz für das SENDA Gravel ist in Entwicklung.",
     "faq_title": "Gut zu wissen.",
     "faq_lead": "Noch Fragen?",
     "write_to_us": "Schreib uns",
@@ -168,9 +168,9 @@
     "discover": "{title} entdecken"
   },
   "config": {
-    "title_vent": "SENDA Vent konfigurieren",
+    "title_vent": "SENDA VENT konfigurieren",
     "title_momentum": "ORMA Momentum bestellen",
-    "desc_vent": "Wähle Grösse, Farbe, Schaltgruppe, Laufräder, Cockpit und Reifen für Dein SENDA Vent.",
+    "desc_vent": "Wähle Grösse, Farbe, Schaltgruppe, Laufräder, Cockpit und Reifen für Dein SENDA VENT.",
     "desc_momentum": "Wähle Felgenhöhe vorne und hinten und den Freilauf für Deinen ORMA Momentum. Volle Rechnung nach Bestellung.",
     "crumb_configure": "Konfigurieren",
     "crumb_order": "Bestellen",
@@ -289,7 +289,7 @@
     "fit_standover": "Deine Schrittlänge liegt unter unserem kleinsten Rahmen. Schreib uns, dann schauen wir es gemeinsam an.",
     "fit_close": "Auch {sizes} passt: Der kleinere Rahmen fährt sich kompakter und wendiger, der grössere gestreckter und ruhiger.",
     "fit_and": "und",
-    "fit_limit_relaxed": "Aufrechter geht es mit dem SENDA Vent nicht. Schreib uns vor der Bestellung.",
+    "fit_limit_relaxed": "Aufrechter geht es mit dem SENDA VENT nicht. Schreib uns vor der Bestellung.",
     "fit_limit": "Deine Proportionen liegen am Rand dessen, was das Cockpit abdeckt. Schreib uns vor der Bestellung.",
     "fit_rows": {
       "size": "Grösse",

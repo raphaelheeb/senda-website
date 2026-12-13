@@ -160,7 +160,7 @@ test("German order: German summary, email and error messages", async () => {
   const o = await e.ORDERS.get(`order:${out.orderNumber}`, "json");
   assert.equal(o.lang, "de");
   const m = customerMailContent(o, cfg);
-  assert.match(m.subject, cfg.mode === "reserve" ? /^Deine Reservation SENDA Vent SV-/ : /^Deine Bestellung SENDA Vent SV-/);
+  assert.match(m.subject, cfg.mode === "reserve" ? /^Deine Reservation SENDA VENT SV-/ : /^Deine Bestellung SENDA VENT SV-/);
   assert.match(m.delivery, /März 2027/);
   assert.ok(m.lines.some(([k]) => k === "Einführungsrabatt"));
   const bad = await post(e, body({ lang: "de", terms: false }));
@@ -239,7 +239,7 @@ test("reservation mode: stored as reservation, free and non-binding wording, mar
     const o = await e.ORDERS.get(`order:${out.orderNumber}`, "json");
     assert.equal(o.type, "reservation");
     const m = customerMailContent(o, cfg);
-    assert.match(m.subject, /^Your SENDA Vent reservation SV-/);
+    assert.match(m.subject, /^Your SENDA VENT reservation SV-/);
     assert.match(m.pay[0], /free and not binding/);
     assert.match(m.pay[0], /14 days/);
     assert.equal(m.labels.number, "Reservation number");
@@ -259,7 +259,7 @@ test("order mode: binding order wording as before", async () => {
     assert.equal(out.type, "order");
     const o = await e.ORDERS.get(`order:${out.orderNumber}`, "json");
     const m = customerMailContent(o, cfg);
-    assert.match(m.subject, /^Your SENDA Vent order SV-/);
-    assert.equal(sheetRow(o)[2], "SENDA Vent");
+    assert.match(m.subject, /^Your SENDA VENT order SV-/);
+    assert.equal(sheetRow(o)[2], "SENDA VENT");
   } finally { cfg.mode = before; }
 });

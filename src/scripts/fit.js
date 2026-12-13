@@ -1,4 +1,4 @@
-// Fit calculator for the SENDA Vent configurator.
+// Fit calculator for the SENDA VENT configurator.
 //
 // Built like the size finders of the large brands (Canyon, Trek): the frame size
 // comes from height and inseam, the two measurements that decide it.

@@ -77,7 +77,7 @@ const SAMPLE = { firstName: "Anna", lastName: "Muster", email: "anna.muster@exam
 const SITE_PAGES = [
   ["01", "Home", "/"],
   ["02", "Bikes", "/bikes/"],
-  ["03", "SENDA Vent", "/bikes/vent/"],
+  ["03", "SENDA VENT", "/bikes/vent/"],
   ["04", "Vent order: build", "/bikes/vent/configure/", "build"],
   ["05", "Vent order: details", "/bikes/vent/configure/", "details"],
   ["06", "Vent order: thank you", "/bikes/vent/configure/", "done"],

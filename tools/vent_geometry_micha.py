@@ -1,4 +1,4 @@
-"""Numbered geometry drawing on Micha's to-scale side view of the SENDA Vent.
+"""Numbered geometry drawing on Micha's to-scale side view of the SENDA VENT.
 
 Usage: python3 tools/vent_geometry_micha.py > assets/img/web/vent-geometry-numbered.svg
 Base: assets/img/web/vent-stack-reach.svg (Micha's drawing, size XS, 0.4275 units per mm).

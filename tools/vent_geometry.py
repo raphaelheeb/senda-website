@@ -1,4 +1,4 @@
-"""Numbered geometry drawing of the SENDA Vent (size M), for the geometry table.
+"""Numbered geometry drawing of the SENDA VENT (size M), for the geometry table.
 
 Usage: python3 tools/vent_geometry.py > assets/img/web/vent-geometry-numbered.svg
 Numbers 1-8 match the rows of the table on the bike page.
