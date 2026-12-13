@@ -303,7 +303,8 @@
         ]
       ],
       "_standover": "Standover may exceed the barefoot inseam by the shoe sole (15 mm).",
-      "sizeStepWeight": 20
+      "_heightRanges": "Rider height per size in cm, the same as sizeChart in content/products/bikes/vent.md (a test keeps them equal). The size comes from here; the body model only sets stem and spacers, and picks between two sizes where the ranges overlap.",
+      "heightRanges": { "XS": [154, 164], "S": [161, 171], "M": [168, 178], "L": [175, 185], "XL": [182, 192], "XXL": [189, 199] }
     },
     "spacerChoices": [
       "all",

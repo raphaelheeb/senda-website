@@ -1,8 +1,11 @@
 // Fit calculator for the SENDA Vent configurator.
 //
-// From height, inseam, arm length (and optionally shoulder width) and a riding
-// position it places a rider on the bike and finds the frame size, stem length
-// and spacer stack whose hoods land closest to where the rider's hands want to be.
+// The frame size comes from the rider height ranges (fit.heightRanges, the same as
+// the size chart on the product page), checked against standover. Where two ranges
+// overlap, and for stem and spacers, the body model below decides: from height,
+// inseam, arm length and a riding position it places the rider on the bike and finds
+// the stem and spacer stack whose hoods land closest to where the hands want to be.
+// The model alone is too sensitive to its assumed angles to choose a frame size.
 //
 // Model (all in mm, origin at the bottom bracket, x forward, y up):
 //   saddle   = saddle height along the seat tube (inseam × factor)
@@ -59,36 +62,48 @@ export function fitVent(vent, input, position = "race") {
 
   const stems = vent.stems.map(Number);
   const spacers = vent.spacers.map(Number);
-  const solve = (pos, base) => {
-    const results = [];
-    vent.sizes.forEach((size, i) => {
-      // A frame you cannot stand over is out, whatever the reach.
-      if (size.standover > body.inseam - fit.standoverClearance) return;
-      // A relaxed position comes from spacers and stem first: at most one size up from the race fit.
-      if (base !== undefined && (i < base || i > base + 1)) return;
-      const t = riderTarget(fit, body, pos, size.seatAngle);
-      let best = null;
-      for (const stem of stems) {
-        for (const sp of spacers) {
-          const h = hoodPosition(fit, size, stem, sp);
-          const miss = Math.hypot(h[0] - t.hands[0], h[1] - t.hands[1]);
-          // Small preference for a mid-length stem, a moderate spacer stack and the race-fit size.
-          const score = miss
-            + fit.stemWeight * Math.abs(stem - fit.preferredStem)
-            + fit.spacerWeight * sp
-            + (base !== undefined ? fit.sizeStepWeight * (i - base) : 0);
-          if (!best || score < best.score) best = { index: i, size: size.id, stem, spacers: sp, miss, score, saddleHeight: t.saddleHeight };
-        }
+
+  // Sizes whose height range holds the rider; outside all ranges, the nearest end.
+  const ranges = fit.heightRanges;
+  const cm = body.height / 10;
+  let candidates = vent.sizes.map((s, i) => i).filter((i) => {
+    const r = ranges[vent.sizes[i].id];
+    return r && cm >= r[0] && cm <= r[1];
+  });
+  if (!candidates.length) {
+    const first = ranges[vent.sizes[0].id][0];
+    candidates = [cm < first ? 0 : vent.sizes.length - 1];
+  }
+  // A frame you cannot stand over is out: then the largest smaller size that clears.
+  const clears = (i) => vent.sizes[i].standover <= body.inseam - fit.standoverClearance;
+  candidates = candidates.filter(clears);
+  if (!candidates.length) {
+    for (let i = vent.sizes.length - 1; i >= 0; i--) {
+      const r = ranges[vent.sizes[i].id];
+      if (clears(i) && r && r[0] <= cm) { candidates = [i]; break; }
+    }
+  }
+  if (!candidates.length) return { ok: false, reason: "standover" };
+
+  const solve = (pos, indexes) => indexes.map((i) => {
+    const size = vent.sizes[i];
+    const t = riderTarget(fit, body, pos, size.seatAngle);
+    let best = null;
+    for (const stem of stems) {
+      for (const sp of spacers) {
+        const h = hoodPosition(fit, size, stem, sp);
+        const miss = Math.hypot(h[0] - t.hands[0], h[1] - t.hands[1]);
+        // Small preference for a mid-length stem and a moderate spacer stack.
+        const score = miss + fit.stemWeight * Math.abs(stem - fit.preferredStem) + fit.spacerWeight * sp;
+        if (!best || score < best.score) best = { index: i, size: size.id, stem, spacers: sp, miss, score, saddleHeight: t.saddleHeight };
       }
-      results.push(best);
-    });
-    return results.sort((a, b) => a.score - b.score);
-  };
-  const race = solve("race");
-  const results = position === "race" || !race.length ? race : solve(position, race[0].index);
-  if (!results.length) return { ok: false, reason: "standover" };
-  results.sort((a, b) => a.score - b.score);
-  const top = results[0];
+    }
+    return best;
+  }).sort((a, b) => a.score - b.score);
+
+  // The size follows the race position; a relaxed position changes stem and spacers only.
+  const race = solve("race", candidates);
+  const top = position === "race" ? race[0] : solve(position, [race[0].index])[0];
 
   const barTable = fit.barByHeight;
   let bar = pick(barTable, body.height);
@@ -104,7 +119,7 @@ export function fitVent(vent, input, position = "race") {
     crank: String(pick(fit.crankByInseam, body.inseam)),
     saddleHeight: Math.round(top.saddleHeight / 5) * 5,
     miss: Math.round(top.miss),
-    // Within 10 mm of the best fit: worth mentioning ("between M and L").
-    alternatives: results.slice(1).filter((r) => r.score - top.score < 10).map((r) => r.size),
+    // The other size where two ranges overlap and the model finds it nearly as good ("between M and L").
+    alternatives: race.slice(1).filter((r) => r.score - race[0].score < 10).map((r) => r.size),
   };
 }

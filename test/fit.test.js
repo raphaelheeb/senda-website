@@ -28,16 +28,27 @@ test("taller riders never get a smaller frame", () => {
   }
 });
 
-test("relaxed: same size or one up, stem not longer, more spacers", () => {
+test("relaxed: same size, stem not longer, spacers not fewer", () => {
   for (let h = 160; h <= 194; h += 2) {
     const race = fitVent(v, rider(h), "race");
     const relaxed = fitVent(v, rider(h), "relaxed");
-    const d = ids.indexOf(relaxed.size) - ids.indexOf(race.size);
-    assert.ok(d === 0 || d === 1, `${h}: ${race.size} -> ${relaxed.size}`);
-    if (d === 0) {
-      assert.ok(+relaxed.stem <= +race.stem, `${h}: stem ${race.stem} -> ${relaxed.stem}`);
-      assert.ok(+relaxed.spacers >= +race.spacers, `${h}: spacers`);
-    }
+    assert.equal(relaxed.size, race.size, `${h}`);
+    assert.ok(+relaxed.stem <= +race.stem, `${h}: stem ${race.stem} -> ${relaxed.stem}`);
+    assert.ok(+relaxed.spacers >= +race.spacers, `${h}: spacers`);
+  }
+});
+
+test("the size stays within the size chart on the product page", async () => {
+  const fs = await import("node:fs");
+  const md = fs.readFileSync(new URL("../content/products/bikes/vent.md", import.meta.url), "utf8");
+  const chart = [...md.matchAll(/- \["(\w+)", (\d+), (\d+)\]/g)].map((m) => [m[1], +m[2], +m[3]]);
+  assert.deepEqual(chart, Object.entries(v.fit.heightRanges).map(([k, [a, b]]) => [k, a, b]), "heightRanges = sizeChart");
+  for (let h = 156; h <= 197; h += 1) for (const legs of [0.45, 0.47, 0.49]) for (const arms of [0.35, 0.38, 0.41]) {
+    const r = fitVent(v, rider(h, legs, arms), "race");
+    if (!r.ok) continue;
+    const [lo, hi] = v.fit.heightRanges[r.size];
+    assert.ok(h >= lo && h <= hi, `${h} cm got ${r.size}`);
+    for (const a of r.alternatives) { const [l2, h2] = v.fit.heightRanges[a]; assert.ok(h >= l2 && h <= h2, `${h} cm alt ${a}`); }
   }
 });
 
