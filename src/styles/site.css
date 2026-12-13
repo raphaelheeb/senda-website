@@ -1078,6 +1078,10 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
   transform: scaleX(-1);
 }
 .bleed--frameset::after { background-position: right center; }
+/* Close the sub-pixel seam between strip and photo (fractional column widths): strips reach 2px under the photo. */
+.bleed--frameset::before { margin-right: -2px; }
+.bleed--frameset::after { margin-left: -2px; }
+.bleed--frameset img { position: relative; z-index: 1; }
 .bleed--caption figcaption { position: absolute; left: 0; right: 0; bottom: 16px; color: #fff; }
 
 /* Hero: one line claim, one line offer of SENDA */
