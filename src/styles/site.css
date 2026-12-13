@@ -434,7 +434,9 @@ button, input, select { font: inherit; color: inherit; }
 .post-images__detail { display: block; width: 100%; max-width: 25rem; height: auto; margin-top: var(--s-4); }
 .post-body .prose p:first-child { font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; color: var(--ink); }
 @media (max-width: 768px) {
-  .post-body { gap: var(--s-2); }
+  /* Phones: one column, image above the text. */
+  .post-body { grid-template-areas: "image" "text"; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  .post-images__figure, .post-images__detail { max-width: none; }
 }
 
 /* Service and about */
