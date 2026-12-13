@@ -262,8 +262,8 @@
         "GB": "Grossbritannien"
       },
       "country_other": "Ein anderes Land? Schreib uns an {email}.",
-      "uk_note": "Lieferung nach Grossbritannien: Die gezeigten Preise sind Schweizer Preise inkl. Schweizer MWST. Mit der Auftragsbestätigung bestätigen wir Dir den Preis in GBP (ohne Schweizer MWST), den Versand und die britischen Importkosten. Britische Einfuhrumsatzsteuer und Zoll zahlst Du bei der Ankunft.",
-      "uk_note_reserve": "Lieferung nach Grossbritannien: Die gezeigten Preise sind Schweizer Preise inkl. Schweizer MWST. Mit der Zahlungsaufforderung bestätigen wir Dir den Preis in GBP (ohne Schweizer MWST), den Versand und die britischen Importkosten. Britische Einfuhrumsatzsteuer und Zoll zahlst Du bei der Ankunft. Die Reservation bleibt kostenlos und unverbindlich."
+      "uk_note": "Lieferung nach Grossbritannien: Wir senden Dir Deinen Lieferpreis in GBP, inklusive britischer Einfuhrumsatzsteuer, Zoll und Versand, innerhalb von zwei Arbeitstagen. Deine Anfrage ist kostenlos und unverbindlich, und Dein Platz in der ersten Serie ist ab heute notiert.",
+      "uk_note_reserve": "Lieferung nach Grossbritannien: Wir senden Dir Deinen Lieferpreis in GBP, inklusive britischer Einfuhrumsatzsteuer, Zoll und Versand, innerhalb von zwei Arbeitstagen. Deine Anfrage ist kostenlos und unverbindlich, und Dein Platz in der ersten Serie ist ab heute notiert."
     },
     "done": {
       "title": "Danke. Deine Bestellung ist eingegangen.",
@@ -279,7 +279,10 @@
     "power_no": "Ohne Leistungsmesser",
     "power_yes": "Shimano Kurbel mit Leistungsmesser",
     "power_note": "Erhältlich mit Ultegra Di2 und Dura-Ace Di2.",
-    "vat_gb": "Schweizer Preis inkl. {rate}% MWST; für Grossbritannien siehe den Hinweis bei Deinen Angaben."
+    "vat_gb": "Preis für Grossbritannien auf Anfrage, geliefert inkl. britischer Einfuhrumsatzsteuer und Zoll.",
+    "uk": {
+      "submit": "Preis für Grossbritannien anfragen"
+    }
   },
   "js": {
     "deposit": "Anzahlung {deposit} nach der Bestellung, Restbetrag {balance} vor der Endmontage.",
@@ -355,7 +358,17 @@
       "note_vent_full": "Zweite Serie, zum Listenpreis. Die Reservation ist kostenlos und unverbindlich. Wird ein Platz in der ersten Serie frei, rückst Du in der Reihenfolge des Eingangs nach. Bevor die Bestellung öffnet, melden wir uns mit allen Details. Danach hast Du {days} Tage Zeit, mit der Anzahlung von {percent} % zu bestellen; sonst verfällt die Reservation.",
       "note_momentum_full": "Listenpreis. Die Reservation ist kostenlos und unverbindlich. Wird einer der ersten {limit} Plätze frei, rückst Du in der Reihenfolge des Eingangs nach. Bevor die Bestellung öffnet, melden wir uns mit allen Details. Danach hast Du {days} Tage Zeit zu bestellen; sonst verfällt die Reservation."
     },
-    "zip_check": "Bitte prüfe die Postleitzahl für das gewählte Land."
+    "zip_check": "Bitte prüfe die Postleitzahl für das gewählte Land.",
+    "uk": {
+      "total": "Preis für Grossbritannien auf Anfrage",
+      "submit": "Preis für Grossbritannien anfragen",
+      "pay": "Wir senden Dir Deinen Lieferpreis in GBP innerhalb von zwei Arbeitstagen.",
+      "sending": "Deine Anfrage wird gesendet …",
+      "done_title": "Danke, {first}. Deine Anfrage ist eingegangen.",
+      "done_now_text": "Wir haben Dir eine Bestätigung an {email} gesendet. Deine Anfragenummer ist {number}.",
+      "done_confirm": "Dein Preis für Grossbritannien",
+      "done_confirm_text": "Innerhalb von zwei Arbeitstagen senden wir Dir Deinen Lieferpreis in GBP, inklusive britischer Einfuhrumsatzsteuer, Zoll und Versand. Deine Anfrage ist kostenlos und unverbindlich; Dein Platz in der ersten Serie ist ab heute notiert."
+    }
   },
   "notfound": {
     "title": "Hier endet die Strasse.",

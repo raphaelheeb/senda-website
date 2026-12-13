@@ -262,8 +262,8 @@
         "GB": "United Kingdom"
       },
       "country_other": "Another country? Write to {email}.",
-      "uk_note": "Delivery to the UK: the prices shown are Swiss prices incl. Swiss VAT. With the order confirmation we confirm your price in GBP (without Swiss VAT), the shipping and the UK import costs. UK import VAT and duty are paid on arrival.",
-      "uk_note_reserve": "Delivery to the UK: the prices shown are Swiss prices incl. Swiss VAT. With the payment request we confirm your price in GBP (without Swiss VAT), the shipping and the UK import costs. UK import VAT and duty are paid on arrival. Reserving stays free and not binding."
+      "uk_note": "Delivery to the UK: we send you your delivered price in GBP, including UK import VAT, duty and shipping, within two working days. Your request is free and not binding, and your place in the first series is noted from today.",
+      "uk_note_reserve": "Delivery to the UK: we send you your delivered price in GBP, including UK import VAT, duty and shipping, within two working days. Your request is free and not binding, and your place in the first series is noted from today."
     },
     "done": {
       "title": "Thank you. Your order is in.",
@@ -279,7 +279,10 @@
     "power_no": "Without power meter",
     "power_yes": "Shimano power meter crank",
     "power_note": "Available with Ultegra Di2 and Dura-Ace Di2.",
-    "vat_gb": "Swiss price incl. {rate}% VAT; for the UK see the note with your details."
+    "vat_gb": "UK price on request, delivered incl. UK import VAT and duty.",
+    "uk": {
+      "submit": "Request UK price"
+    }
   },
   "js": {
     "deposit": "Deposit {deposit} after your order, balance {balance} before final assembly.",
@@ -355,7 +358,17 @@
       "note_vent_full": "Second series, at list price. Reserving is free and not binding. If a place in the first series becomes free, you move up in the order received. Before ordering opens, we write to you with the final details. You then have {days} days to order with the {percent}% deposit; otherwise the reservation lapses.",
       "note_momentum_full": "List price. Reserving is free and not binding. If one of the first {limit} places becomes free, you move up in the order received. Before ordering opens, we write to you with the final details. You then have {days} days to order; otherwise the reservation lapses."
     },
-    "zip_check": "Please check the postcode for the country you chose."
+    "zip_check": "Please check the postcode for the country you chose.",
+    "uk": {
+      "total": "UK price on request",
+      "submit": "Request UK price",
+      "pay": "We send you your delivered price in GBP within two working days.",
+      "sending": "Sending your request …",
+      "done_title": "Thank you, {first}. Your request is in.",
+      "done_now_text": "We have sent a confirmation to {email}. Your request number is {number}.",
+      "done_confirm": "Your UK price",
+      "done_confirm_text": "Within two working days we send you your delivered price in GBP, including UK import VAT, duty and shipping. Your request is free and not binding; your place in the first series is noted from today."
+    }
   },
   "notfound": {
     "title": "This road ends here.",

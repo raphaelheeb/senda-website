@@ -40,8 +40,13 @@ const MAIL = {
     address: "Delivery address",
     country: "Switzerland",
     countries: { CH: "Switzerland", LI: "Liechtenstein", GB: "United Kingdom" },
-    total_gb: "Total, Swiss price incl. {rate}% VAT",
-    uk: "Delivery to the UK: with the order confirmation we confirm your price in GBP (without Swiss VAT), the shipping and the UK import costs. UK import VAT and duty are paid on arrival.",
+    uk_subject: "Your {name} UK price request {number}",
+    uk_intro: "Thank you for your request. We have noted your configuration as follows.",
+    uk_number: "Request number",
+    uk_totalLabel: "Delivered price in GBP",
+    uk_total: "on request",
+    uk_pay: "Within two working days we send you your delivered price in GBP, including UK import VAT, duty and shipping.",
+    uk_terms: "Your request is free and not binding; your place in the first series is noted from today.",
     refundDeposit: "Your order is binding under our order terms. If SENDA cannot deliver, or delivers substantially later than planned, you receive your deposit back in full.",
     refundFull: "Your order is binding under our order terms. If SENDA cannot deliver, or delivers substantially later than planned, you receive your payment back in full.",
     terms: "Order terms",
@@ -71,8 +76,13 @@ const MAIL = {
     address: "Lieferadresse",
     country: "Schweiz",
     countries: { CH: "Schweiz", LI: "Liechtenstein", GB: "Grossbritannien" },
-    total_gb: "Total, Schweizer Preis inkl. {rate}% MWST",
-    uk: "Lieferung nach Grossbritannien: Mit der Auftragsbestätigung bestätigen wir Dir den Preis in GBP (ohne Schweizer MWST), den Versand und die britischen Importkosten. Britische Einfuhrumsatzsteuer und Zoll zahlst Du bei der Ankunft.",
+    uk_subject: "Deine Preisanfrage {name} für Grossbritannien {number}",
+    uk_intro: "Danke für Deine Anfrage. Wir haben Deine Konfiguration wie folgt notiert.",
+    uk_number: "Anfragenummer",
+    uk_totalLabel: "Lieferpreis in GBP",
+    uk_total: "auf Anfrage",
+    uk_pay: "Innerhalb von zwei Arbeitstagen senden wir Dir Deinen Lieferpreis in GBP, inklusive britischer Einfuhrumsatzsteuer, Zoll und Versand.",
+    uk_terms: "Deine Anfrage ist kostenlos und unverbindlich; Dein Platz in der ersten Serie ist ab heute notiert.",
     refundDeposit: "Deine Bestellung ist gemäss unseren Bestellbedingungen verbindlich. Kann SENDA nicht liefern oder liefert deutlich später als geplant, erhältst Du Deine Anzahlung vollständig zurück.",
     refundFull: "Deine Bestellung ist gemäss unseren Bestellbedingungen verbindlich. Kann SENDA nicht liefern oder liefert deutlich später als geplant, erhältst Du Deine Zahlung vollständig zurück.",
     terms: "Bestellbedingungen",
@@ -107,6 +117,29 @@ export function customerMailContent(order, cfg) {
     : p.payment === "deposit"
       ? [fill(w.deposit, { percent: p.depositPercent, deposit: chf2(p.deposit) }), fill(w.balance, { balance: chf2(p.balance) })]
       : [fill(w.full, { total: chf2(p.total) })];
+  if (c.country === "GB") {
+    // UK: no Swiss amounts; the delivered GBP price follows by email.
+    return {
+      lang,
+      labels: { ...w, number: w.uk_number, terms: res ? w.r_termsLabel : w.terms },
+      subject: fill(w.uk_subject, { name, number: order.number }),
+      greeting: fill(w.greeting, { first: c.firstName, last: c.lastName }),
+      intro: w.uk_intro,
+      number: order.number,
+      summary: p.summary,
+      code: p.code,
+      lines: p.lines.filter(([, v]) => typeof v !== "number"),
+      total: w.uk_total,
+      totalLabel: w.uk_totalLabel,
+      pay: [w.uk_pay],
+      delivery: fill(w.delivery, { date: monthYear(p.delivery, lang) }),
+      address: [`${c.firstName} ${c.lastName}`, c.street, `${c.zip} ${c.city}`, w.countries.GB],
+      refund: w.uk_terms,
+      terms: w.termsUrl,
+      close: w.close,
+      sign: w.sign,
+    };
+  }
   return {
     lang,
     labels: res ? { ...w, number: w.r_number, terms: w.r_termsLabel } : w,
@@ -118,8 +151,8 @@ export function customerMailContent(order, cfg) {
     code: p.code,
     lines: p.lines.map(([k, v]) => [k, typeof v === "number" ? chf(v) : v]),
     total: chf2(p.total),
-    totalLabel: fill(c.country === "GB" ? w.total_gb : w.total, { rate: cfg.vatRate ?? 8.1 }),
-    pay: c.country === "GB" ? [...pay, w.uk] : pay,
+    totalLabel: fill(w.total, { rate: cfg.vatRate ?? 8.1 }),
+    pay,
     delivery: fill(w.delivery, { date: monthYear(p.delivery, lang) }),
     address: [`${c.firstName} ${c.lastName}`, c.street, `${c.zip} ${c.city}`, (w.countries && w.countries[c.country]) || w.country],
     refund: res ? w.r_terms : p.payment === "deposit" ? w.refundDeposit : w.refundFull,
@@ -201,9 +234,9 @@ export function internalMailText(order) {
   const c = order.customer;
   const p = order.price;
   return [
-    `New ${order.type === "reservation" ? "reservation (free, not binding)" : "order"} ${order.number}, received ${order.receivedAt}`, "",
+    `New ${c.country === "GB" ? "UK quote request" : order.type === "reservation" ? "reservation (free, not binding)" : "order"} ${order.number}, received ${order.receivedAt}`, "",
     `${c.firstName} ${c.lastName}`, c.email, c.phone, c.street, `${c.zip} ${c.city}`, `Country: ${c.country || "CH"}`,
-    ...(c.country === "GB" ? ["UK: confirm GBP price (without Swiss VAT), shipping and import terms with the order confirmation."] : []), "",
+    ...(c.country === "GB" ? ["UK QUOTE REQUEST: reply within two working days with the delivered price in GBP (incl. UK import VAT, duty, shipping). Swiss reference total below."] : []), "",
     ...p.summary.map(([k, v]) => `${k}: ${v}`), `Article code: ${p.code}`, "",
     ...p.lines.map(([k, v]) => `${k}: ${typeof v === "number" ? chf(v) : v}`), `Total incl. VAT: ${chf2(p.total)}`,
     p.payment === "deposit" ? `Deposit to invoice: ${chf2(p.deposit)} / balance ${chf2(p.balance)}` : `Invoice in full: ${chf2(p.total)}`, "",
@@ -219,7 +252,9 @@ export async function sendInternalMail(env, order) {
   await mailersend(env, {
     to: [{ email: env.ORDER_INBOX || "info@sendabikes.com", name: "SENDA orders" }],
     reply_to: { email: c.email, name: `${c.firstName} ${c.lastName}` },
-    subject: `New ${order.type === "reservation" ? "reservation" : "order"} ${order.number} · ${c.firstName} ${c.lastName} · ${chf(order.price.total)}`,
+    subject: c.country === "GB"
+      ? `New UK quote request ${order.number} · ${c.firstName} ${c.lastName} · reply within two working days`
+      : `New ${order.type === "reservation" ? "reservation" : "order"} ${order.number} · ${c.firstName} ${c.lastName} · ${chf(order.price.total)}`,
     text: internalMailText(order),
   });
 }
@@ -239,7 +274,7 @@ export function sheetRow(order) {
   const p = order.price;
   const received = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Zurich", dateStyle: "short", timeStyle: "short" }).format(new Date(order.receivedAt));
   return [
-    received, order.number, (order.product === "vent" ? "SENDA Vent" : "ORMA Momentum") + (order.type === "reservation" ? " (reservation)" : ""), p.code,
+    received, order.number, (order.product === "vent" ? "SENDA Vent" : "ORMA Momentum") + (c.country === "GB" ? " (UK quote request)" : order.type === "reservation" ? " (reservation)" : ""), p.code,
     c.firstName, c.lastName, c.email, c.phone, c.street, c.zip, c.city,
     s.size || "", s.finish || "", (s.groupset || "") + (s.power === "yes" ? " + power meter" : ""), s.crank || "", s.chainring || "", s.cassette || "",
     s.rimFront || "", s.rimRear || "", s.bar || "", s.stem || "", s.spacers || "", s.tyre || "",

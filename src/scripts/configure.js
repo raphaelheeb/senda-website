@@ -12,6 +12,9 @@ const tr = (key, vars = {}) => String(T[key] || key).replace(/\{(\w+)\}/g, (_, k
 // Reservation mode (configurator.json "mode": "reserve"): free, non-binding; payment request follows later.
 const RT = T.reserve || {};
 const rtr = (key, vars = {}) => String(RT[key] || key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+// UK: no price is shown; the visitor requests a delivered price in GBP (incl. import VAT, duty, shipping).
+const UK = T.uk || {};
+const utr = (key, vars = {}) => String(UK[key] || key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
 function init(form) {
   const product = form.dataset.order;
@@ -28,6 +31,9 @@ function init(form) {
     }
     form.querySelectorAll("[data-country-note]").forEach((el) => { el.hidden = el.dataset.countryNote !== c; });
     document.querySelectorAll("[data-vat]").forEach((el) => { el.hidden = (el.dataset.vat === "GB") !== (c === "GB"); });
+    const btn = form.querySelector(".order-submit");
+    if (btn && btn.dataset.labelHome) btn.textContent = c === "GB" ? btn.dataset.labelGb : btn.dataset.labelHome;
+    form.classList.toggle("is-uk", c === "GB");
   };
   const imgData = document.getElementById("order-images");
   const images = imgData ? JSON.parse(imgData.textContent) : {};
@@ -70,10 +76,13 @@ function init(form) {
       if (key === "finish") el.insertAdjacentHTML("afterbegin", `<i style="background:${byId(v.finishes, sel.finish).hex}"></i>`);
     });
     $("[data-summary-list]").innerHTML = r.summary.map(([k, x]) => `<dt>${esc(k)}</dt><dd>${esc(x)}</dd>`).join("");
-    $("[data-summary-lines]").innerHTML = r.lines.map(([k, x]) => `<dt>${esc(k)}</dt><dd>${typeof x === "number" ? chf(x) : esc(x)}</dd>`).join("");
-    $("[data-summary-total]").textContent = chf(r.total);
-    $("[data-bar-total]").textContent = chf(r.total);
-    $("[data-summary-pay]").textContent = cfg.mode === "reserve"
+    const uk = country() === "GB";
+    // UK: Swiss amounts are hidden; only lines without an amount stay (shipping).
+    $("[data-summary-lines]").innerHTML = r.lines.filter(([, x]) => !(uk && typeof x === "number"))
+      .map(([k, x]) => `<dt>${esc(k)}</dt><dd>${typeof x === "number" ? chf(x) : esc(x)}</dd>`).join("");
+    $("[data-summary-total]").textContent = uk ? utr("total") : chf(r.total);
+    $("[data-bar-total]").textContent = uk ? utr("total") : chf(r.total);
+    $("[data-summary-pay]").textContent = uk ? utr("pay") : cfg.mode === "reserve"
       ? (r.payment === "deposit" ? rtr("pay_line", { deposit: chf(r.deposit), balance: chf(r.balance) }) : rtr("summary"))
       : r.payment === "deposit"
         ? tr("deposit", { deposit: chf(r.deposit), balance: chf(r.balance) })
@@ -226,7 +235,7 @@ async function submit(e, form, product, getSel, cfg, lang) {
   }
 
   btn.disabled = true;
-  msg.textContent = cfg.mode === "reserve" ? rtr("sending") : tr("sending");
+  msg.textContent = customer.country === "GB" ? utr("sending") : cfg.mode === "reserve" ? rtr("sending") : tr("sending");
   try {
     const res = await fetch("/api/order", {
       method: "POST",
@@ -255,21 +264,22 @@ function done(form, out, customer, cfg, lang) {
   const product = out.payment === "deposit" ? cfg.vent : cfg.momentum;
   const date = new Date(`${product.delivery}T12:00:00Z`).toLocaleDateString(lang === "de" ? "de-CH" : "en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
   const res = out.type === "reservation";
-  set("[data-done-title]", f(res ? RT.done_title : d.title, { first: customer.firstName }));
+  const uk = customer.country === "GB";
+  set("[data-done-title]", f(uk ? UK.done_title : res ? RT.done_title : d.title, { first: customer.firstName }));
   set("[data-done-lead]", out.payment === "deposit" ? d.lead_vent : d.lead_momentum);
   set("[data-done-now]", d.now);
-  set("[data-done-now-text]", f(res ? RT.done_now_text : d.now_text, { email: customer.email, number: out.orderNumber }));
-  set("[data-done-confirm]", res ? RT.done_confirm : d.confirm);
+  set("[data-done-now-text]", f(uk ? UK.done_now_text : res ? RT.done_now_text : d.now_text, { email: customer.email, number: out.orderNumber }));
+  set("[data-done-confirm]", uk ? UK.done_confirm : res ? RT.done_confirm : d.confirm);
   const days = (cfg.reserve && cfg.reserve.window) || 14;
-  set("[data-done-confirm-text]", res
+  set("[data-done-confirm-text]", uk ? UK.done_confirm_text : res
     ? (out.payment === "deposit" ? f(RT.done_confirm_vent, { deposit: chf2(out.deposit), days }) : f(RT.done_confirm_momentum, { total: chf2(out.total), days }))
     : (out.payment === "deposit" ? f(d.confirm_deposit, { deposit: chf2(out.deposit) }) : f(d.confirm_full, { total: chf2(out.total) })));
   set("[data-done-until]", d.until);
-  set("[data-done-until-text]", out.payment === "deposit" ? f(d.until_vent, { balance: chf2(out.balance), date }) : f(d.until_momentum, { date }));
+  set("[data-done-until-text]", out.payment === "deposit" && !uk ? f(d.until_vent, { balance: chf2(out.balance), date }) : f(d.until_momentum, { date }));
   set("[data-done-your-order]", `${d.your_order} · ${out.orderNumber}`);
   box.querySelector("[data-done-list]").innerHTML = out.summary.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")
-    + (out.lines || []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${typeof v === "number" ? chf(v) : esc(v)}</dd>`).join("")
-    + `<dt class="done-total">${esc(tr("total"))}</dt><dd class="done-total">${chf2(out.total)}</dd>`;
+    + (out.lines || []).filter(([, v]) => !(uk && typeof v === "number")).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${typeof v === "number" ? chf(v) : esc(v)}</dd>`).join("")
+    + `<dt class="done-total">${esc(tr("total"))}</dt><dd class="done-total">${uk ? esc(UK.total) : chf2(out.total)}</dd>`;
   box.querySelector("[data-done-contact]").innerHTML = esc(f(d.contact, { email: "\u0000" }))
     .replace("\u0000", `<a class="linkline" href="mailto:${cfg.orderEmail}">${cfg.orderEmail}</a>`);
   set("[data-done-sign]", d.sign);

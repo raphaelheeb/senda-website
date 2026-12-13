@@ -200,7 +200,7 @@ test("delivery countries: CH, LI and GB accepted with their postcodes, others re
   assert.throws(() => validateCustomer({ ...uk, country: "DE", zip: "10115" }), /Switzerland, Liechtenstein and the UK/);
 });
 
-test("UK reservation: shipping line, UK note in the email, country in the sheet", async () => {
+test("UK quote request: no Swiss amounts in the email, marked and with country in the sheet", async () => {
   const before = cfg.mode;
   cfg.mode = "reserve";
   try {
@@ -211,11 +211,15 @@ test("UK reservation: shipping line, UK note in the email, country in the sheet"
     const o = [...e.ORDERS.map.entries()].find(([k]) => k.startsWith("order:"))[1];
     const order = typeof o === "string" ? JSON.parse(o) : o;
     assert.equal(order.customer.country, "GB");
-    assert.ok(order.price.lines.some(([k, v]) => k === "Shipping to the UK" && v === "confirmed with your order"));
+    assert.ok(order.price.lines.some(([k, v]) => k === "Shipping to the UK" && v === "included in your UK price"));
     const m = customerMailContent(order, cfg);
-    assert.match(m.pay.join(" "), /price in GBP \(without Swiss VAT\)/);
-    assert.match(m.totalLabel, /Swiss price/);
+    assert.match(m.subject, /UK price request/);
+    assert.match(m.pay.join(" "), /delivered price in GBP, including UK import VAT, duty and shipping/);
+    assert.equal(m.total, "on request");
+    assert.ok(m.lines.every(([, v]) => !/CHF/.test(String(v))), "no Swiss amounts in the UK email");
+    assert.ok(!/CHF/.test(JSON.stringify(m)), "no CHF anywhere in the UK email");
     assert.equal(m.address.at(-1), "United Kingdom");
+    assert.match(sheetRow(order)[2], /UK quote request/);
     const row = sheetRow(order);
     assert.equal(row.length, SHEET_COLUMNS.length);
     assert.equal(row[SHEET_COLUMNS.indexOf("Country")], "GB");
