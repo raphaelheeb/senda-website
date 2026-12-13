@@ -73,7 +73,7 @@ de:
     - ["Speichenlöcher", "20 / 20"]
     - ["Speichen", "Carbon T38, 3.8 mm, T-Kopf"]
     - ["Oberfläche", "Satin Finish"]
-    - ["Maximales Systemgewicht", "120 kg (Fahrer, Bike und Gepäck)"]
+    - ["Maximales Systemgewicht", "120 kg (FahrerIn, Bike und Gepäck)"]
   compat:
     - ["Rennvelos mit Scheibenbremse, 12-mm-Steckachsen", "yes", "100 mm vorne, 142 mm hinten."]
     - ["Rahmen mit Felgenbremse", "no", "Nur Scheibenbremse."]
