@@ -44,7 +44,7 @@
   <p class="form-msg" role="status" aria-live="polite"></p>
 </form>
 <div class="buy__actions" data-states="preorder">
-  {% if configureUrl %}<a class="btn btn--solid" href="{{ configureUrl | lurl: lang }}">{% if type == "bike" %}{{ t.buy.configure }}{% else %}{{ t.buy.order }}{% endif %}</a>{% endif %}
+  {% if configureUrl %}<a class="btn btn--solid" href="{{ configureUrl | lurl: lang }}">{% if type == "bike" %}{{ t.buy.configure }}{% elsif configurator.mode == "reserve" %}{{ t.reserve.header }}{% else %}{{ t.buy.order }}{% endif %}</a>{% endif %}
 </div>
 <div class="buy__actions" data-states="available">
   <button class="btn btn--solid" type="button">{{ t.buy.order }}</button>

@@ -30,7 +30,7 @@ specs:
   - ["Spoke system", "Straight-pull"]
   - ["Spoke holes", "20H / 20H"]
   - ["Spokes", "Carbon T38, 3.8 mm, T-head"]
-  - ["Finish", "Paintless"]
+  - ["Finish", "Satin finish"]
   - ["Maximum system weight", "120 kg (rider, bike and luggage)"]
 compat:
   - ["SENDA Vent", "yes", "Standard wheelset on every build."]
@@ -57,7 +57,7 @@ de:
     - ["45 / 50 mm", "Felgenhöhe, vorne und hinten frei wählbar"]
     - ["24 mm", "Felgeninnenbreite"]
     - ["120 kg", "Maximales Systemgewicht"]
-  storyTitle: Zwei Höhen. Deine Wahl.
+  storyTitle: Zwei Felgenhöhen. Deine Wahl.
   storyAlt: SENDA Vent mit ORMA Momentum Laufrädern vor einer Betonwand
   specsTitle: Entwicklungsspezifikation
   specsNote: Der Testlaufradsatz bildet die Grundlage. Die finalen Serienwerte können sich mit weiteren Tests noch ändern.
@@ -73,7 +73,7 @@ de:
     - ["Speichensystem", "Straight-Pull"]
     - ["Speichenlöcher", "20 / 20"]
     - ["Speichen", "Carbon T38, 3.8 mm, T-Kopf"]
-    - ["Oberfläche", "Lackfrei"]
+    - ["Oberfläche", "Satin Finish"]
     - ["Maximales Systemgewicht", "120 kg (Fahrer, Bike und Gepäck)"]
   compat:
     - ["SENDA Vent", "yes", "Standard in jeder Ausstattung."]
@@ -87,10 +87,10 @@ de:
     - ["Passt er an ein Rad mit Felgenbremse?", "Nein. Der Momentum ist nur für Scheibenbremse und Steckachse gebaut."]
     - ["Welche Garantie gilt?", "Zwei Jahre auf Material und Verarbeitung, dazu unser Crash-Replacement-Programm. Nach einem Sturz schreib uns an info@sendabikes.com."]
   body: |
-    Eine Hooked-Felge, tubeless-tauglich, gewählt für das heutige Rennvelofahren statt für einen eng definierten Einsatz. Die Innenbreite von 24 mm passt zu den breiteren Tubeless-Reifen aktueller Rennvelos.
+    Eine Hooked-Felge, tubeless-tauglich und vielseitig: gemacht für Rennen, lange Ausfahrten und alles dazwischen. Die Innenbreite von 24 mm passt zu den breiteren Tubeless-Reifen aktueller Rennvelos.
 
-    Zwanzig Straight-Pull-Speichen vorne und hinten, 3.8 mm Carbon-Speichen, gedichtete Naben mit Stahllagern und eine lackfreie Oberfläche. Im Vordergrund steht der verlässliche Einsatz, nicht das Datenblatt.
+    Zwanzig Straight-Pull-Speichen vorne und hinten, 3.8 mm Carbon-Speichen, gedichtete Naben mit Stahllagern und ein Satin Finish.
 ---
-A hooked, tubeless-compatible rim chosen for modern road riding rather than one narrowly defined condition. The 24 mm internal width is designed around the wider tubeless tyres found on current road bikes.
+A hooked, tubeless-compatible rim, made for racing, long rides and everything in between. The 24 mm internal width is designed around the wider tubeless tyres found on current road bikes.
 
-Twenty straight-pull spokes front and rear, 3.8 mm carbon spokes, sealed hubs with steel bearings and a paintless finish. The priority is dependable use, not specification-sheet theatre.
+Twenty straight-pull spokes front and rear, 3.8 mm carbon spokes, sealed hubs with steel bearings and a satin finish.
