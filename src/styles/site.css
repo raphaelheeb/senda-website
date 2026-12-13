@@ -375,6 +375,10 @@ button, input, select { font: inherit; color: inherit; }
 [data-state="announced"] .buy__actions[data-states~="announced"],
 [data-state="preorder"] .buy__actions[data-states~="preorder"],
 [data-state="available"] .buy__actions[data-states~="available"] { display: grid; }
+/* Buttons keep their box when a state shows them ("revert" would make a link inline). */
+[data-state="announced"] .btn[data-states~="announced"],
+[data-state="preorder"] .btn[data-states~="preorder"],
+[data-state="available"] .btn[data-states~="available"] { display: inline-flex; }
 
 /* ---------- Tables ---------- */
 .table { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -734,12 +738,14 @@ main > .section:last-child, main > div:last-child { padding-bottom: var(--sectio
 .subbar__links { display: flex; gap: clamp(16px, 2.2vw, 32px); font: 400 var(--t-label)/1 var(--mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); }
 .subbar__links a { padding: 19px 0 17px; border-bottom: 1px solid transparent; }
 .subbar__links a:hover, .subbar__links a[aria-current] { color: var(--ink); border-bottom-color: var(--ink); }
+/* Same size as the header button above it. */
+.subbar__action .btn { min-height: 0; padding: 10px 12px; font-size: var(--t-nav); line-height: 1; letter-spacing: 0.04em; white-space: nowrap; }
 .subbar__action { justify-self: end; opacity: 0; visibility: hidden; transition: opacity 0.2s var(--ease), visibility 0s linear 0.2s; }
 :is(.subbar.is-past, .subbar--action-visible) .subbar__action { opacity: 1; visibility: visible; transition-delay: 0s; }
 html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 @media (max-width: 860px) {
   .subbar__inner { grid-template-columns: minmax(0, 1fr) auto; height: 48px; }
-  .subbar__name { display: none; }
+  .subbar__name, .subbar__id { display: none; }
   .subbar__links { overflow-x: auto; scrollbar-width: none; gap: 20px; }
   .subbar__links::-webkit-scrollbar { display: none; }
   .subbar__links a { padding: 17px 0 15px; white-space: nowrap; }
