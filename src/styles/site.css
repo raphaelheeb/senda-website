@@ -1418,3 +1418,6 @@ button.colours__label:focus-visible { outline: 1px solid var(--ink); outline-off
   .orma-head__mark.orma-mark--display { margin-bottom: var(--s-5); }
   .orma-head__mark.orma-mark--display .orma-logo { width: clamp(175px, 55vw, 260px); }
 }
+/* "Good to know": clear space between the headline and its button or link */
+#faq .tab-a > .h2 + :is(.btn, .linkline) { margin-top: var(--s-4); }
+@media (max-width: 760px) { #faq .tab-a > .h2 + :is(.btn, .linkline) { margin-top: var(--s-3); margin-bottom: var(--s-4); } }
