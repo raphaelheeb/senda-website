@@ -230,6 +230,40 @@
   })();
 
   // Repeated images let the strip scroll through the seam in either direction.
+  // Colours: hovering or focusing a finish shows its close-up; a click or tap keeps it.
+  document.querySelectorAll("[data-finish-switch]").forEach(function (list) {
+    var section = list.closest("section");
+    var buttons = list.querySelectorAll("[data-finish]");
+    var images = section.querySelectorAll("[data-finish-image]");
+    var chosen = (list.querySelector("[data-finish].is-active") || buttons[0]).getAttribute("data-finish");
+    function show(name) {
+      images.forEach(function (img) {
+        var on = img.getAttribute("data-finish-image") === name;
+        img.classList.toggle("is-active", on);
+        if (on) { img.removeAttribute("aria-hidden"); img.loading = "eager"; } else img.setAttribute("aria-hidden", "true");
+      });
+      buttons.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-finish") === name); });
+    }
+    buttons.forEach(function (b) {
+      var name = b.getAttribute("data-finish");
+      b.addEventListener("mouseenter", function () { show(name); });
+      b.addEventListener("focus", function () { show(name); });
+      b.addEventListener("click", function () {
+        chosen = name;
+        buttons.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        show(name);
+      });
+    });
+    list.addEventListener("mouseleave", function () { show(chosen); });
+    // Load the other close-ups once the section is near, so the switch is instant.
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { images.forEach(function (img) { img.loading = "eager"; }); io.disconnect(); }
+      }, { rootMargin: "400px" });
+      io.observe(section);
+    }
+  });
+
   document.querySelectorAll("[data-strip]").forEach(function (track) {
     var wrap = track.closest(".strip");
     var images = Array.from(track.querySelectorAll("img"));

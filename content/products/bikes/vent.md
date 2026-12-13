@@ -37,6 +37,12 @@ heroImage:
 heroAlt: Studio side view of the SENDA Vent in Champagne Silver
 coloursImage: /assets/img/web/vent-colour-black-1-2000.jpg
 coloursImageFinish: Black
+# One close-up per finish, same framing: hovering a colour below shows it.
+coloursImages:
+  Black: /assets/img/web/vent-colour-black-1-2000.jpg
+  Slate Blue: /assets/img/web/vent-colour-slate-blue-1-2000.jpg
+  Champagne Silver: /assets/img/web/vent-colour-champagne-1-2000.jpg
+  Dusky Rose: /assets/img/web/vent-colour-dusky-rose-1-2000.jpg
 imagePosition: center 62%
 alt: SENDA Vent in Slate Blue with ORMA Momentum wheels, in front of a concrete wall
 teaser: Direct, light and composed. Built for the pace of a long climb and the precision of the descent.

@@ -1348,6 +1348,13 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 .colours__hero--crop-top { aspect-ratio: 2511 / 1118.4; }
 .colours__hero--crop-top img { position: absolute; bottom: 0; height: 125%; }
 .colours__hero--zoomed img { transform: scale(1.9); transform-origin: 63% 36%; }
+/* Colour switch: the close-ups lie on top of each other, the active one fades in */
+.colours__hero [data-finish-image] { position: absolute; left: 0; bottom: 0; opacity: 0; transition: opacity .4s ease; }
+.colours__hero [data-finish-image].is-active { opacity: 1; }
+button.colours__label { font: inherit; color: inherit; background: none; border: 0; padding: 0 0 4px; cursor: pointer; border-bottom: 1px solid transparent; transition: border-color .2s ease; }
+button.colours__label:hover, button.colours__label.is-active { border-bottom-color: var(--ink); }
+button.colours__label:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .colours__hero [data-finish-image] { transition: none; } }
 .strip--in { padding-bottom: 0; margin-top: var(--s-6); }
 .colours__heading { position: absolute; inset: clamp(16px, 3vw, 48px) 0 auto; z-index: 1; }
 .colours__heading .h2 { max-width: 50%; color: var(--paper); }

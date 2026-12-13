@@ -58,6 +58,8 @@ export default function (eleventyConfig) {
   );
 
   // Pages of one language: {% assign posts = collections.journal | in_lang: "en" %}
+  // Shopify's handleize, so templates keep working after the move: "Slate Blue" -> "slate-blue".
+  eleventyConfig.addFilter("handleize", (s) => String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""));
   eleventyConfig.addFilter("in_lang", (items, lang = "en") => (items || []).filter((p) => (p.data.lang || "en") === lang));
 
   // Swiss number format with apostrophe: 5400 -> "5’400"

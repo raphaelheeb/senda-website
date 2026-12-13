@@ -123,7 +123,12 @@ layout: layouts/base.liquid
 {% assign finish_image_name = coloursImageFinish | default: main_finish.name %}
 <section class="sec sec--grey" id="colours" aria-labelledby="colours-title">
   <div class="colours__hero{% if coloursImage %} colours__hero--crop-top{% else %} colours__hero--zoomed{% endif %}">
-    {% if finish_image %}
+    {% if coloursImages %}
+      {% for f in colour_finishes %}{% if coloursImages[f.name] %}
+      {% assign is_main = false %}{% if f.name == finish_image_name %}{% assign is_main = true %}{% endif %}
+      <img src="{{ coloursImages[f.name] }}" alt="{{ t.product.frame_in | fill: 'name', f.name }}" loading="lazy" data-finish-image="{{ f.name | handleize }}"{% if is_main %} class="is-active"{% else %} aria-hidden="true"{% endif %}>
+      {% endif %}{% endfor %}
+    {% elsif finish_image %}
       <img src="{{ finish_image | replace: '-1000', '-2000' }}" alt="{{ t.product.frame_in | fill: 'name', finish_image_name }}" loading="lazy">
     {% endif %}
     <div class="wrap colours__heading">
@@ -131,11 +136,11 @@ layout: layouts/base.liquid
     </div>
   </div>
   <div class="wrap">
-    <ul class="colours__finishes" aria-label="{{ t.product.finish }}">
+    <ul class="colours__finishes" aria-label="{{ t.product.finish }}"{% if coloursImages %} data-finish-switch{% endif %}>
       {% for f in colour_finishes %}
         {% assign surface = t.surface_caption[f.surface] | default: f.surface %}
         <li>
-          <span class="colours__label"><i style="background: {{ f.hex }}" aria-hidden="true"></i>{{ f.name }}</span>
+          {% if coloursImages[f.name] %}<button type="button" class="colours__label{% if f.name == finish_image_name %} is-active{% endif %}" data-finish="{{ f.name | handleize }}" aria-pressed="{% if f.name == finish_image_name %}true{% else %}false{% endif %}"><i style="background: {{ f.hex }}" aria-hidden="true"></i>{{ f.name }}</button>{% else %}<span class="colours__label"><i style="background: {{ f.hex }}" aria-hidden="true"></i>{{ f.name }}</span>{% endif %}
           <span class="micro">{{ surface }}</span>
         </li>
       {% endfor %}
