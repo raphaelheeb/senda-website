@@ -276,10 +276,11 @@
       "saddleHeightFactor": 0.883,
       "_standover": "Standover may exceed the barefoot inseam by the shoe sole (15 mm).",
       "standoverClearance": -15,
-      "_cockpit": "Stem: the size's standard stem (sizes[].defaults.stem), plus stemPerReach mm per mm the hands want to be further forward: torsoToReach of the extra torso length, plus the extra arm length against armRatio × height (shoulder to centre of the fist). Outside the stems on offer by more than 10 mm: 'write to us'.",
+      "_cockpit": "Stem: the size's standard stem (sizes[].defaults.stem), changed by stemPerReach mm per mm the hands want to be further forward (torsoToReach of the extra torso length, plus the extra arm length against armRatio × height, shoulder to centre of the fist), but by no more than maxStemChange. Like the large brands, the stem mostly follows the frame size. Far outside (3 × maxStemChange): 'write to us'.",
       "armRatio": 0.365,
       "torsoToReach": 0.5,
-      "stemPerReach": 0.5,
+      "stemPerReach": 0.3,
+      "maxStemChange": 10,
       "positions": {
         "race": {
           "label": "Race",

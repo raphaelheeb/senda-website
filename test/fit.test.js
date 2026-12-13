@@ -12,8 +12,8 @@ test("178 cm, 78 cm inseam (short legs): M; with 1–2 cm more inseam L comes in
   const r = fitVent(v, { height: 178, inseam: 78 }, "race");
   assert.ok(r.ok);
   assert.equal(r.size, "M");
-  assert.deepEqual(r.alternatives, []);
-  assert.ok(+r.stem >= 100 && +r.stem <= 120, r.stem);
+  assert.deepEqual(r.alternatives, ["L"], "178 cm is in M and L on the size chart");
+  assert.ok(+r.stem >= 90 && +r.stem <= 110, r.stem);
   assert.ok(r.saddleHeight > 670 && r.saddleHeight < 710, String(r.saddleHeight));
   const r79 = fitVent(v, { height: 178, inseam: 79 }, "race");
   assert.deepEqual([r79.size, ...r79.alternatives], ["M", "L"]);
@@ -61,6 +61,15 @@ test("relaxed: same size, stem not longer, more spacers", () => {
     assert.equal(relaxed.size, race.size, `${h}`);
     assert.ok(+relaxed.stem <= +race.stem, `${h}: stem ${race.stem} -> ${relaxed.stem}`);
     assert.ok(+relaxed.spacers > +race.spacers, `${h}: spacers`);
+  }
+});
+
+test("the stem stays within one step of the size's standard stem", () => {
+  for (let h = 160; h <= 196; h += 3) for (const legs of [0.43, 0.46, 0.49]) for (const arms of [undefined, 0.33, 0.365, 0.4]) {
+    const r = fitVent(v, { height: h, inseam: +(h * legs).toFixed(1), arm: arms && +(h * arms).toFixed(1) }, "race");
+    if (!r.ok) continue;
+    const std = +v.sizes.find((s) => s.id === r.size).defaults.stem;
+    assert.ok(Math.abs(+r.stem - std) <= 10, `${h}/${legs}/${arms}: ${r.size} stem ${r.stem}`);
   }
 });
 

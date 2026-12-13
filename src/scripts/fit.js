@@ -8,10 +8,13 @@
 //   2. That height is placed in the rider height ranges per size (fit.heightRanges,
 //      the size chart on the product page). Where two ranges overlap, both sizes fit:
 //      the one whose range centre is closer comes first, the other is named too.
+//      A body height inside two ranges of the size chart always names both sizes,
+//      as the chart on the product page does.
 //   3. The frame must clear the inseam (standover); otherwise one size down.
 // Arm length and shoulder width are optional and only fine-tune the cockpit:
-// stem from the size's standard stem, longer for a long torso or long arms,
-// shorter for a relaxed position; bar width from the shoulders.
+// stem from the size's standard stem, at most one step (10 mm) longer for a long
+// torso or long arms, or shorter; one step shorter for a relaxed position; bar
+// width from the shoulders.
 // Every number comes from the `fit` block in configurator.json. The result is a
 // starting point, not a fitting.
 
@@ -48,6 +51,12 @@ export function fitVent(vent, input, position = "race") {
     return r && sizeHeight >= r[0] && sizeHeight <= r[1];
   });
   if (!fits.length) fits = [sizeHeight < ranges[sizes[0].id][0] ? 0 : sizes.length - 1];
+  // Sizes the body height alone falls into (the size chart) are named as well.
+  const inChart = sizes.map((s, i) => i).filter((i) => {
+    const r = ranges[sizes[i].id];
+    return r && body.height / 10 >= r[0] && body.height / 10 <= r[1];
+  });
+  fits = [...new Set([...fits, ...inChart])];
   const centre = (i) => (ranges[sizes[i].id][0] + ranges[sizes[i].id][1]) / 2;
   fits.sort((a, b) => Math.abs(sizeHeight - centre(a)) - Math.abs(sizeHeight - centre(b)));
 
@@ -65,9 +74,11 @@ export function fitVent(vent, input, position = "race") {
   const armDev = body.arm ? body.arm - body.height * fit.armRatio : 0;
   const reachDev = fit.torsoToReach * torsoDev + armDev; // mm the hands want to be further forward
   const stems = vent.stems.map(Number);
-  const wanted = Number(size.defaults.stem) + reachDev * fit.stemPerReach + pos.stemDelta;
-  const stem = nearest(stems, wanted);
-  const limit = wanted < Math.min(...stems) - 10 || wanted > Math.max(...stems) + 10;
+  const change = reachDev * fit.stemPerReach;
+  const step = Math.max(-fit.maxStemChange, Math.min(fit.maxStemChange, change));
+  const stem = nearest(stems, Number(size.defaults.stem) + step + pos.stemDelta);
+  // Proportions that would need far more than one stem step: worth a word with us.
+  const limit = Math.abs(change) > 3 * fit.maxStemChange;
 
   let bar = pick(fit.barByHeight, body.height);
   if (body.shoulders) bar = String(nearest(vent.bars.map(Number), body.shoulders));
