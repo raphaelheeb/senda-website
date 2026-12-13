@@ -278,7 +278,7 @@
     }
   },
   "js": {
-    "deposit": "{percent} % Anzahlung nach der Bestellung, Rest vor der Endmontage.",
+    "deposit": "{percent} % Anzahlung nach der Bestellung, Restbetrag vor der Endmontage.",
     "full": "Volle Rechnung nach der Bestellung.",
     "shown_in": "Abgebildet in Slate Blue. Deines kommt in {finish}.",
     "fit_race": "Tiefer und gestreckter, für Tempo.",
