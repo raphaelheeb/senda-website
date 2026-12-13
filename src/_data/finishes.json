@@ -1,6 +1,6 @@
 [
   {
-    "name": "Black",
+    "name": "Basalt Black",
     "surface": "Glossy",
     "hex": "#1d1d1f",
     "image": "/assets/img/web/finish-black-1000.jpg",
@@ -16,7 +16,7 @@
     "frameImage": "/assets/img/web/detail-slate-headtube-1000.jpg"
   },
   {
-    "name": "Champagne Silver",
+    "name": "Sandstone Silver",
     "surface": "Satin",
     "hex": "#c2bfb5",
     "image": "/assets/img/web/finish-champagne-1000.jpg",

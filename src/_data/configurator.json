@@ -143,7 +143,7 @@
       },
       {
         "id": "CHAMP",
-        "label": "Champagne Silver",
+        "label": "Sandstone Silver",
         "surface": "Satin",
         "hex": "#c2bfb5",
         "surcharge": 0
@@ -157,7 +157,7 @@
       },
       {
         "id": "BLACK",
-        "label": "Black",
+        "label": "Basalt Black",
         "surface": "Glossy",
         "hex": "#1d1d1f",
         "surcharge": 0

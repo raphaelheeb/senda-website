@@ -115,8 +115,8 @@ layout: layouts/base.liquid
 {% endif %}
 
 {% if type == "bike" and status != "announced" %}
-{% assign champagne_finish = finishes | where: "name", "Champagne Silver" %}
-{% assign remaining_finishes = finishes | reject: "name", "Champagne Silver" %}
+{% assign champagne_finish = finishes | where: "name", "Sandstone Silver" %}
+{% assign remaining_finishes = finishes | reject: "name", "Sandstone Silver" %}
 {% assign colour_finishes = champagne_finish | concat: remaining_finishes %}
 {% assign main_finish = colour_finishes | first %}
 {% assign finish_image = coloursImage | default: main_finish.bikeImage | default: main_finish.image | default: main_finish.frameImage %}
