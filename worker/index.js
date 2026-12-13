@@ -23,9 +23,47 @@ async function subscribe(request, env) {
   return json({ ok: true });
 }
 
+/**
+ * Language of the homepage. Only "/" is affected: a visitor whose browser prefers German over
+ * English goes to /de/ once. A choice made with the DE/EN switch (cookie senda_lang) always wins.
+ * Direct links to any other page are never redirected.
+ */
+export function preferredLang(acceptLanguage = "") {
+  let best = { lang: "en", q: -1 };
+  for (const part of String(acceptLanguage).split(",")) {
+    const [tag, ...params] = part.trim().toLowerCase().split(";");
+    const base = tag.split("-")[0];
+    if (base !== "de" && base !== "en") continue;
+    const qp = params.find((p) => p.trim().startsWith("q="));
+    const q = qp ? Number(qp.trim().slice(2)) || 0 : 1;
+    if (q > best.q) best = { lang: base, q };
+  }
+  return best.lang;
+}
+
+function cookieLang(cookie = "") {
+  const m = /(?:^|;\s*)senda_lang=(de|en)\b/.exec(cookie);
+  return m ? m[1] : null;
+}
+
+async function homepage(request, env) {
+  const chosen = cookieLang(request.headers.get("Cookie") || "");
+  const lang = chosen || preferredLang(request.headers.get("Accept-Language") || "");
+  if (lang === "de") {
+    const to = new URL("/de/", request.url);
+    to.search = new URL(request.url).search;
+    return new Response(null, { status: 302, headers: { Location: to.toString(), Vary: "Accept-Language, Cookie", "Cache-Control": "private, no-store" } });
+  }
+  const res = await env.ASSETS.fetch(request);
+  const out = new Response(res.body, res);
+  out.headers.set("Vary", "Accept-Language, Cookie");
+  return out;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/" && (request.method === "GET" || request.method === "HEAD")) return homepage(request, env);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
 
     if (request.method !== "POST") return json({ ok: false, message: "Method not allowed." }, 405);

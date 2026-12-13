@@ -14,7 +14,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/"]
   },
   // Every order is stored here first; emails and the sheet row follow.
   // Live domains. www has no zone record of its own; the Worker serves both (canonical: sendabikes.com).

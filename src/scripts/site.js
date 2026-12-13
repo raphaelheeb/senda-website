@@ -357,3 +357,11 @@
     }
   });
 })();
+
+// Language choice: the DE/EN switch remembers the choice for a year, so the homepage no longer
+// follows the browser language for this visitor (see worker/index.js, homepage()).
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a[hreflang]");
+  if (!a || !/^(de|en)$/.test(a.getAttribute("hreflang"))) return;
+  document.cookie = `senda_lang=${a.getAttribute("hreflang")}; path=/; max-age=31536000; SameSite=Lax; Secure`;
+});
