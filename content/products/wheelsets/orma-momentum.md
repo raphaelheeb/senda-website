@@ -16,7 +16,7 @@ dims:
 storyTitle: Two depths. Your choice.
 storyImage: /assets/img/web/road-concrete-orma-1000.jpg
 storyAlt: SENDA Vent on ORMA Momentum wheels in front of a concrete wall
-specsTitle: Development specification
+specsTitle: Specifications
 specsNote: The test wheelset sets the foundation. Final production specifications may still change as testing continues.
 specs:
   - ["Wheelset weight", "1’180 g in 45/45, without rim tape"]
@@ -59,7 +59,7 @@ de:
     - ["120 kg", "Maximales Systemgewicht"]
   storyTitle: Zwei Felgenhöhen. Deine Wahl.
   storyAlt: SENDA Vent mit ORMA Momentum Laufrädern vor einer Betonwand
-  specsTitle: Entwicklungsspezifikation
+  specsTitle: Technische Daten
   specsNote: Der Testlaufradsatz bildet die Grundlage. Die finalen Serienwerte können sich mit weiteren Tests noch ändern.
   specs:
     - ["Gewicht Laufradsatz", "1’180 g in 45/45, ohne Felgenband"]
