@@ -37,12 +37,6 @@ heroImage:
 heroAlt: Studio side view of the SENDA Vent in Champagne Silver
 coloursImage: /assets/img/web/vent-colour-black-1-2000.jpg
 coloursImageFinish: Black
-# One close-up per finish, same framing: hovering a colour below shows it.
-coloursImages:
-  Black: /assets/img/web/vent-colour-black-1-2000.jpg
-  Slate Blue: /assets/img/web/vent-colour-slate-blue-1-2000.jpg
-  Champagne Silver: /assets/img/web/vent-colour-champagne-1-2000.jpg
-  Dusky Rose: /assets/img/web/vent-colour-dusky-rose-1-2000.jpg
 imagePosition: center 62%
 alt: SENDA Vent in Slate Blue with ORMA Momentum wheels, in front of a concrete wall
 teaser: Direct, light and composed. Built for the pace of a long climb and the precision of the descent.
@@ -105,11 +99,11 @@ de:
   price: Ab CHF 5’050
   priceNote: Inkl. MWST
   delivery: Anfang März 2027
-  summary: Unser Allround Rennvelo. Ab 6.75 kg mit Aero Carbonrahmen auf ORMA Carbon-Laufrädern, auf Deine Position abgestimmt.
+  summary: Unser Allround Rennvelo. Ab 6.75 kg mit Aero Carbonrahmen, ORMA Carbon-Laufrädern und vollintegriertem Cockpit. Auf Deine Position abgestimmt.
   alt: SENDA Vent in Slate Blue mit ORMA Momentum Laufrädern vor einer Sichtbetonwand
   dims:
-    - ["6.75 kg", "Ab, Topausstattung"]
-    - ["45/50 mm", "Felgenhöhe ORMA Momentum, frei wählbar"]
+    - ["6.75 kg", "Gewicht mit Topausstattung"]
+    - ["45/50 mm", "Zwei Felgenhöhen, frei wählbar"]
     - ["32 mm", "Reifenfreiheit"]
     - ["4", "Farben, ein Rahmen"]
   storyTitle: Carbon-Lagenaufbau, ausbalanciert zwischen Steifigkeit und Komfort.
