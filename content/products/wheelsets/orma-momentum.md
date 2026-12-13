@@ -82,7 +82,7 @@ de:
     - ["Reifen", "yes", "Tubeless oder mit Schlauch; bis 32 mm breit."]
   faq:
     - ["Sind ORMA Momentum Laufräder tubeless-tauglich?", "Ja. Die Hooked-Felge ist tubeless-tauglich, das Felgenband ist montiert."]
-    - ["Passen sie an ein Bike mit Felgenbremse?", "Nein. ORMA Momentum Laufräder sind nur für Scheibenbremse und Steckachse gebaut."]
+    - ["Passen die Laufräder an Velos mit Felgenbremse?", "Nein. ORMA Momentum Laufräder sind nur für Scheibenbremse und Steckachse gebaut."]
     - ["Welche Garantie gilt?", "Zwei Jahre auf Material und Verarbeitung, dazu unser Crash-Replacement-Programm. Nach einem Sturz schreib uns an info@sendabikes.com."]
   body: |
     Eine Hooked-Felge, tubeless-tauglich und vielseitig: gemacht für Rennen, lange Ausfahrten und alles dazwischen. Die Innenbreite von 24 mm passt zu den breiteren Tubeless-Reifen aktueller Rennvelos.
