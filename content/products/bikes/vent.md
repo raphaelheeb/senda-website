@@ -13,8 +13,8 @@ configureUrl: /bikes/vent/configure/
 orderKey: vent
 summary: Our allround race bike. Full builds from 6.75 kg with an aero carbon frame on ORMA carbon wheels and a fully integrated cockpit, set up to your position.
 dims:
-  - ["6.75 kg", "From, top build"]
-  - ["45/50 mm", "ORMA Momentum rim depth, your choice"]
+  - ["6.75 kg", "Weight for top build"]
+  - ["45/50 mm", "Two rim depths, your choice"]
   - ["32 mm", "Tyre clearance"]
   - ["4", "Finishes, one frame"]
 storyTitle: Engineered carbon layup to balance stiffness and compliance.
@@ -111,7 +111,7 @@ de:
     - ["45/50 mm", "Zwei Felgenhöhen, frei wählbar"]
     - ["32 mm", "Reifenfreiheit"]
     - ["4", "Farben, ein Rahmen"]
-  storyTitle: Carbon-Lagenaufbau, ausbalanciert zwischen Steifigkeit und Komfort.
+  storyTitle: Individuelle Carbonlagen für ausbalancierte Steifigkeit und Komfort.
   storyAlt: SENDA Vent in Dusky Rose in der Seitenansicht
   closeupAlts:
     - Komplettes SENDA Vent in Dusky Rose
@@ -141,6 +141,6 @@ de:
       - ["Leicht am Berg", "Ab 6.75 kg, mit einem sub-800 g Rahmen (Grösse M), damit lange Anstiege Freude machen."]
       - ["Direkt, wenn Du antrittst", "Ein steifer Carbon-Lagenaufbau und ein einteiliges Carbon-Cockpit bringen Deine Kraft direkt auf die Strasse."]
   body: |
-    Unterschiedliche Lagenaufbauten und Fasertypen in jedem Abschnitt: steif rund um Tretlager und Steuerrohr, wo die Kraft hineingeht, nachgiebig, wo Du sitzt, und leicht im Ganzen.
+    Unterschiedliche Carbon-Lagen und Fasertypen in jedem Abschnitt: steif rund um Tretlager und Steuerrohr, wo die Kraft hineingeht. Nachgiebig, wo Du sitzt, und leicht im Ganzen.
 ---
 Different layups and fibre types in each section: stiff around the bottom bracket and head tube where power goes in, compliant where you sit, light overall.
