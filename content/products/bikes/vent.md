@@ -137,9 +137,9 @@ de:
     title: So fährt es sich.
     intro: Ein Rennvelo, das Aerodynamik und Gewicht ausbalanciert. Schnell in der Ebene, leicht genug für lange Anstiege.
     items:
-      - ["Schnell in der Ebene", "Aero-Rohrformen und 45 oder 50 mm hohe ORMA Felgen halten das Tempo, wenn die Strasse geradeaus führt."]
-      - ["Leicht am Berg", "Ab 6.75 kg, mit einem 780 g leichten Rahmen, damit lange Anstiege Freude machen."]
-      - ["Direkt, wenn Du antrittst", "Ein steifer Carbon-Lagenaufbau und ein einteiliges Carbon-Cockpit bringen Deine Kraft auf die Strasse."]
+      - ["Schnell in der Ebene", "Aero-Rohrformen und 45 oder 50 mm hohe ORMA Felgen halten das Tempo in der Ebene."]
+      - ["Leicht am Berg", "Ab 6.75 kg, mit einem sub-800 g Rahmen (Grösse M), damit lange Anstiege Freude machen."]
+      - ["Direkt, wenn Du antrittst", "Ein steifer Carbon-Lagenaufbau und ein einteiliges Carbon-Cockpit bringen Deine Kraft direkt auf die Strasse."]
   body: |
     Unterschiedliche Lagenaufbauten und Fasertypen in jedem Abschnitt: steif rund um Tretlager und Steuerrohr, wo die Kraft hineingeht, nachgiebig, wo Du sitzt, und leicht im Ganzen.
 ---
