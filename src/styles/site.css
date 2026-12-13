@@ -760,7 +760,7 @@ html:has(.subbar) { scroll-padding-top: calc(var(--header-h) + 52px + 16px); }
 .colours__finishes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-4); list-style: none; }
 .colours__finishes li { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 8px 2px; font-size: 15px; }
 .colours__label { display: flex; align-items: center; gap: 10px; }
-.colours__label i { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.12); box-shadow: 0 0 0 3px var(--paper); }
+.colours__label i { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.12); }
 @media (max-width: 760px) { .colours__finishes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Detail cards: image, title, text on request */
