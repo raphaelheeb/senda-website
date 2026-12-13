@@ -562,9 +562,9 @@ select.field { appearance: none; padding-right: 40px; cursor: pointer;
 .summary__lines { margin-top: var(--s-2); padding-top: var(--s-2); border-top: 1px solid var(--line); }
 .summary__lines dd { white-space: nowrap; }
 .summary__total { display: flex; justify-content: space-between; align-items: baseline; margin-top: var(--s-2); padding-top: var(--s-2); border-top: 1px solid var(--ink); color: var(--ink); }
+.summary__total small { margin-left: 8px; font: 400 var(--t-label)/1.5 var(--mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); }
 .summary__total strong { font-size: var(--t-h3); font-weight: 400; letter-spacing: var(--track-h3); }
 .summary__pay { margin-top: 8px; font-size: 16px; color: var(--ink-mid); }
-.summary__terms { margin-top: var(--s-2); font: 400 var(--t-label)/1.6 var(--mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--grey); }
 .summary__spec { margin-top: var(--s-3); }
 .summary__spec dl { margin-top: var(--s-2); }
 .summary__spec dt { color: var(--grey); }
@@ -579,7 +579,7 @@ select.field { appearance: none; padding-right: 40px; cursor: pointer;
   .config > .summary { order: 2; position: static; margin-top: var(--s-5); }
   .config__details { order: 3; }
   .config[data-stage="details"] > .summary { order: 2; margin: 0 0 var(--s-3); }
-  .config[data-stage="details"] > .summary :is(.summary__frame, .summary__imgnote, .summary__lines, .summary__terms) { display: none; }
+  .config[data-stage="details"] > .summary :is(.summary__frame, .summary__imgnote, .summary__lines) { display: none; }
   .config[data-stage="details"] .summary__name { margin-top: 0; }
   .config__next .btn { display: none; }
   .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-3); }

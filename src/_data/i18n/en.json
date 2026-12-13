@@ -204,9 +204,7 @@
     "place_order": "Place binding order",
     "terms_vent": "I understand that this order is binding and that the deposit is not refunded if I withdraw.",
     "terms_momentum": "I understand that this order is binding.",
-    "summary_vent": "Binding order. Delivery from early March 2027.",
-    "summary_momentum": "Binding order. Delivery from early March 2027.",
-    "vat": "Prices incl. {rate}% Swiss VAT.",
+    "vat": "incl. {rate}% Swiss VAT",
     "total": "Total",
     "full_spec": "Full specification",
     "fit": {
@@ -275,13 +273,12 @@
     "power_no": "Without power meter",
     "power_yes": "Shimano power meter crank",
     "power_note": "Available with Ultegra Di2 and Dura-Ace Di2.",
-    "vat_gb": "UK price on request, delivered incl. UK import VAT and duty.",
     "uk": {
       "submit": "Request UK price"
     }
   },
   "js": {
-    "deposit": "Deposit {deposit} after your order, balance {balance} before final assembly.",
+    "deposit": "{percent}% deposit after your order, balance before final assembly.",
     "full": "Invoiced in full after your order.",
     "shown_in": "Shown in Slate Blue. Yours comes in {finish}.",
     "fit_race": "Lower and longer, for speed.",
@@ -337,7 +334,6 @@
       "terms_note": "I understand that this reservation is free and not binding for either side.",
       "note_vent": "First series: {series} frames, numbered, at the introductory price. Reserving is free and not binding. Before ordering opens, we write to you with the final details. You then have {days} days to order with the {percent}% deposit; otherwise the reservation lapses.",
       "note_momentum": "Introductory price for the first {limit} wheelsets. Reserving is free and not binding. Before ordering opens, we write to you with the final details. You then have {days} days to order; otherwise the reservation lapses.",
-      "summary": "Free reservation. Delivery from early March 2027.",
       "buy_vent": "Reserve free of charge. First series of {series} frames, delivery {delivery}.",
       "buy_momentum": "Reserve free of charge. Delivery {delivery}.",
       "header": "Reserve",
@@ -349,10 +345,11 @@
       "done_confirm": "Before ordering opens",
       "done_confirm_vent": "We write to you with the final details and the payment request for the deposit of {deposit}. You then have {days} days to order; until then nothing is binding.",
       "done_confirm_momentum": "We write to you with the final details and the invoice of {total}. You then have {days} days to order; until then nothing is binding.",
-      "pay_line": "Free reservation. Later: deposit {deposit}, balance {balance} before final assembly.",
+      "pay_line": "Free reservation. Later {percent}% deposit, balance before final assembly.",
       "card": "Reserve free of charge. {price}",
       "note_vent_full": "Second series, at list price. Reserving is free and not binding. If a place in the first series becomes free, you move up in the order received. Before ordering opens, we write to you with the final details. You then have {days} days to order with the {percent}% deposit; otherwise the reservation lapses.",
-      "note_momentum_full": "List price. Reserving is free and not binding. If one of the first {limit} places becomes free, you move up in the order received. Before ordering opens, we write to you with the final details. You then have {days} days to order; otherwise the reservation lapses."
+      "note_momentum_full": "List price. Reserving is free and not binding. If one of the first {limit} places becomes free, you move up in the order received. Before ordering opens, we write to you with the final details. You then have {days} days to order; otherwise the reservation lapses.",
+      "pay_full": "Free reservation. Payment when you order."
     },
     "zip_check": "Please check the postcode for the country you chose.",
     "uk": {
@@ -400,7 +397,6 @@
     "terms_note": "I understand that this reservation is free and not binding for either side.",
     "note_vent": "First series: {series} frames, numbered, at the introductory price. Reserving is free and not binding. Before ordering opens, we write to you with the final details. You then have {days} days to order with the {percent}% deposit; otherwise the reservation lapses.",
     "note_momentum": "Introductory price for the first {limit} wheelsets. Reserving is free and not binding. Before ordering opens, we write to you with the final details. You then have {days} days to order; otherwise the reservation lapses.",
-    "summary": "Free reservation. Delivery from early March 2027.",
     "buy_vent": "Reserve free of charge. First series of {series} frames, delivery {delivery}.",
     "buy_momentum": "Reserve free of charge. Delivery {delivery}.",
     "header": "Reserve",
@@ -412,7 +408,7 @@
     "done_confirm": "Before ordering opens",
     "done_confirm_vent": "We write to you with the final details and the payment request for the deposit of {deposit}. You then have {days} days to order; until then nothing is binding.",
     "done_confirm_momentum": "We write to you with the final details and the invoice of {total}. You then have {days} days to order; until then nothing is binding.",
-    "pay_line": "Free reservation. Later: deposit {deposit}, balance {balance} before final assembly.",
+    "pay_line": "Free reservation. Later {percent}% deposit, balance before final assembly.",
     "card": "Reserve free of charge. {price}",
     "note_vent_full": "Second series, at list price. Reserving is free and not binding. If a place in the first series becomes free, you move up in the order received. Before ordering opens, we write to you with the final details. You then have {days} days to order with the {percent}% deposit; otherwise the reservation lapses.",
     "note_momentum_full": "List price. Reserving is free and not binding. If one of the first {limit} places becomes free, you move up in the order received. Before ordering opens, we write to you with the final details. You then have {days} days to order; otherwise the reservation lapses."

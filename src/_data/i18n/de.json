@@ -204,9 +204,7 @@
     "place_order": "Verbindlich bestellen",
     "terms_vent": "Mir ist klar, dass die Bestellung verbindlich ist und die Anzahlung bei einem Rücktritt nicht zurückerstattet wird.",
     "terms_momentum": "Mir ist klar, dass die Bestellung verbindlich ist.",
-    "summary_vent": "Verbindliche Bestellung. Lieferung ab Anfang März 2027.",
-    "summary_momentum": "Verbindliche Bestellung. Lieferung ab Anfang März 2027.",
-    "vat": "Preise inkl. {rate}% MWST.",
+    "vat": "inkl. {rate}% MWST",
     "total": "Total",
     "full_spec": "Alle Details",
     "fit": {
@@ -275,13 +273,12 @@
     "power_no": "Ohne Leistungsmesser",
     "power_yes": "Shimano Kurbel mit Leistungsmesser",
     "power_note": "Erhältlich mit Ultegra Di2 und Dura-Ace Di2.",
-    "vat_gb": "Preis für Grossbritannien auf Anfrage, geliefert inkl. britischer Einfuhrumsatzsteuer und Zoll.",
     "uk": {
       "submit": "Preis für Grossbritannien anfragen"
     }
   },
   "js": {
-    "deposit": "Anzahlung {deposit} nach der Bestellung, Restbetrag {balance} vor der Endmontage.",
+    "deposit": "{percent} % Anzahlung nach der Bestellung, Rest vor der Endmontage.",
     "full": "Volle Rechnung nach der Bestellung.",
     "shown_in": "Abgebildet in Slate Blue. Deines kommt in {finish}.",
     "fit_race": "Tiefer und gestreckter, für Tempo.",
@@ -337,7 +334,6 @@
       "terms_note": "Mir ist bewusst, dass diese Reservation kostenlos und für beide Seiten unverbindlich ist.",
       "note_vent": "Erste Serie: {series} Rahmen, nummeriert, zum Einführungspreis. Die Reservation ist kostenlos und unverbindlich. Bevor die Bestellung öffnet, melden wir uns mit allen Details. Danach hast Du {days} Tage Zeit, mit der Anzahlung von {percent} % zu bestellen; sonst verfällt die Reservation.",
       "note_momentum": "Einführungspreis für die ersten {limit} Laufradsätze. Die Reservation ist kostenlos und unverbindlich. Bevor die Bestellung öffnet, melden wir uns mit allen Details. Danach hast Du {days} Tage Zeit zu bestellen; sonst verfällt die Reservation.",
-      "summary": "Kostenlose Reservation. Lieferung ab Anfang März 2027.",
       "buy_vent": "Kostenlos reservieren. Erste Serie von {series} Rahmen, Lieferung {delivery}.",
       "buy_momentum": "Kostenlos reservieren. Lieferung {delivery}.",
       "header": "Reservieren",
@@ -349,10 +345,11 @@
       "done_confirm": "Bevor die Bestellung öffnet",
       "done_confirm_vent": "Wir melden uns mit allen Details und der Zahlungsaufforderung für die Anzahlung von {deposit}. Danach hast Du {days} Tage Zeit zu bestellen; bis dahin ist nichts verbindlich.",
       "done_confirm_momentum": "Wir melden uns mit allen Details und der Rechnung über {total}. Danach hast Du {days} Tage Zeit zu bestellen; bis dahin ist nichts verbindlich.",
-      "pay_line": "Kostenlose Reservation. Später: Anzahlung {deposit}, Restbetrag {balance} vor der Endmontage.",
+      "pay_line": "Kostenlose Reservation. Später {percent} % Anzahlung, Rest vor der Endmontage.",
       "card": "Kostenlos reservieren. {price}",
       "note_vent_full": "Zweite Serie, zum Listenpreis. Die Reservation ist kostenlos und unverbindlich. Wird ein Platz in der ersten Serie frei, rückst Du in der Reihenfolge des Eingangs nach. Bevor die Bestellung öffnet, melden wir uns mit allen Details. Danach hast Du {days} Tage Zeit, mit der Anzahlung von {percent} % zu bestellen; sonst verfällt die Reservation.",
-      "note_momentum_full": "Listenpreis. Die Reservation ist kostenlos und unverbindlich. Wird einer der ersten {limit} Plätze frei, rückst Du in der Reihenfolge des Eingangs nach. Bevor die Bestellung öffnet, melden wir uns mit allen Details. Danach hast Du {days} Tage Zeit zu bestellen; sonst verfällt die Reservation."
+      "note_momentum_full": "Listenpreis. Die Reservation ist kostenlos und unverbindlich. Wird einer der ersten {limit} Plätze frei, rückst Du in der Reihenfolge des Eingangs nach. Bevor die Bestellung öffnet, melden wir uns mit allen Details. Danach hast Du {days} Tage Zeit zu bestellen; sonst verfällt die Reservation.",
+      "pay_full": "Kostenlose Reservation. Zahlung bei der Bestellung."
     },
     "zip_check": "Bitte prüfe die Postleitzahl für das gewählte Land.",
     "uk": {
@@ -399,7 +396,6 @@
     "terms_note": "Mir ist bewusst, dass diese Reservation kostenlos und für beide Seiten unverbindlich ist.",
     "note_vent": "Erste Serie: {series} Rahmen, nummeriert, zum Einführungspreis. Die Reservation ist kostenlos und unverbindlich. Bevor die Bestellung öffnet, melden wir uns mit allen Details. Danach hast Du {days} Tage Zeit, mit der Anzahlung von {percent} % zu bestellen; sonst verfällt die Reservation.",
     "note_momentum": "Einführungspreis für die ersten {limit} Laufradsätze. Die Reservation ist kostenlos und unverbindlich. Bevor die Bestellung öffnet, melden wir uns mit allen Details. Danach hast Du {days} Tage Zeit zu bestellen; sonst verfällt die Reservation.",
-    "summary": "Kostenlose Reservation. Lieferung ab Anfang März 2027.",
     "buy_vent": "Kostenlos reservieren. Erste Serie von {series} Rahmen, Lieferung {delivery}.",
     "buy_momentum": "Kostenlos reservieren. Lieferung {delivery}.",
     "header": "Reservieren",
@@ -411,7 +407,7 @@
     "done_confirm": "Bevor die Bestellung öffnet",
     "done_confirm_vent": "Wir melden uns mit allen Details und der Zahlungsaufforderung für die Anzahlung von {deposit}. Danach hast Du {days} Tage Zeit zu bestellen; bis dahin ist nichts verbindlich.",
     "done_confirm_momentum": "Wir melden uns mit allen Details und der Rechnung über {total}. Danach hast Du {days} Tage Zeit zu bestellen; bis dahin ist nichts verbindlich.",
-    "pay_line": "Kostenlose Reservation. Später: Anzahlung {deposit}, Restbetrag {balance} vor der Endmontage.",
+    "pay_line": "Kostenlose Reservation. Später {percent} % Anzahlung, Rest vor der Endmontage.",
     "card": "Kostenlos reservieren. {price}",
     "note_vent_full": "Zweite Serie, zum Listenpreis. Die Reservation ist kostenlos und unverbindlich. Wird ein Platz in der ersten Serie frei, rückst Du in der Reihenfolge des Eingangs nach. Bevor die Bestellung öffnet, melden wir uns mit allen Details. Danach hast Du {days} Tage Zeit, mit der Anzahlung von {percent} % zu bestellen; sonst verfällt die Reservation.",
     "note_momentum_full": "Listenpreis. Die Reservation ist kostenlos und unverbindlich. Wird einer der ersten {limit} Plätze frei, rückst Du in der Reihenfolge des Eingangs nach. Bevor die Bestellung öffnet, melden wir uns mit allen Details. Danach hast Du {days} Tage Zeit zu bestellen; sonst verfällt die Reservation."

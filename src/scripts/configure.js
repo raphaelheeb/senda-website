@@ -83,9 +83,9 @@ function init(form) {
     $("[data-summary-total]").textContent = uk ? utr("total") : chf(r.total);
     $("[data-bar-total]").textContent = uk ? utr("total") : chf(r.total);
     $("[data-summary-pay]").textContent = uk ? utr("pay") : cfg.mode === "reserve"
-      ? (r.payment === "deposit" ? rtr("pay_line", { deposit: chf(r.deposit), balance: chf(r.balance) }) : rtr("summary"))
+      ? (r.payment === "deposit" ? rtr("pay_line", { percent: r.depositPercent }) : rtr("pay_full"))
       : r.payment === "deposit"
-        ? tr("deposit", { deposit: chf(r.deposit), balance: chf(r.balance) })
+        ? tr("deposit", { percent: r.depositPercent })
         : tr("full");
     if (product === "vent") {
       const pm = Boolean(byId(v.groupsets, sel.groupset).powermeter);
