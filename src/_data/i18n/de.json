@@ -119,6 +119,7 @@
     "size": "Grösse",
     "specifications": "Technische Daten",
     "compat_title": "Passt er an mein Bike?",
+    "compat_title_wheelset": "Passen ORMA Laufräder an mein Bike?",
     "compat_lead": "Vergleiche Deinen Rahmen mit den Standards unten.",
     "compat_head": [
       "Dein Bike",
@@ -132,7 +133,6 @@
       "confirm": "Zu bestätigen"
     },
     "wheelset_note": "Standard am SENDA Vent. Ein breiterer ORMA Laufradsatz für das SENDA Gravel ist in Entwicklung.",
-    "see_bikes": "Zu den Bikes",
     "faq_title": "Gut zu wissen.",
     "faq_lead": "Noch Fragen?",
     "write_to_us": "Schreib uns",

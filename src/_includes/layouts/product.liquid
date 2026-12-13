@@ -331,9 +331,8 @@ layout: layouts/base.liquid
 <section class="sec" id="compatibility">
   <div class="wrap g">
     <div class="tab-a">
-      <h2 class="h2">{{ t.product.compat_title }}</h2>
+      <h2 class="h2">{% if type == "wheelset" %}{{ t.product.compat_title_wheelset }}{% else %}{{ t.product.compat_title }}{% endif %}</h2>
       <p class="sec__text">{{ t.product.compat_lead }}</p>
-      {% if type == "wheelset" %}<a class="btn" href="{{ '/bikes/' | lurl: lang }}">{{ t.product.see_bikes }}</a>{% endif %}
     </div>
     <div class="tab-b tab-b--wide">
       <table class="table table--v4 table--compat">

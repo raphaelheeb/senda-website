@@ -119,6 +119,7 @@
     "size": "Size",
     "specifications": "Specifications",
     "compat_title": "Will it fit my bike?",
+    "compat_title_wheelset": "Will ORMA wheels fit my bike?",
     "compat_lead": "Check your frame against the standards below.",
     "compat_head": [
       "Your bike",
@@ -132,7 +133,6 @@
       "confirm": "To confirm"
     },
     "wheelset_note": "Standard on SENDA Vent. A wider ORMA wheelset for SENDA Gravel is in development.",
-    "see_bikes": "See the bikes",
     "faq_title": "Good to know.",
     "faq_lead": "Anything else:",
     "write_to_us": "Write to us",

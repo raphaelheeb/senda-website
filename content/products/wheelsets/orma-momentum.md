@@ -33,7 +33,6 @@ specs:
   - ["Finish", "Satin finish"]
   - ["Maximum system weight", "120 kg (rider, bike and luggage)"]
 compat:
-  - ["SENDA Vent", "yes", "Standard wheelset on every build."]
   - ["Disc brake road frames, 12 mm thru-axles", "yes", "100 mm front, 142 mm rear."]
   - ["Rim brake frames", "no", "Disc brake only."]
   - ["Quick-release frames", "no", "Thru-axle only."]
@@ -76,7 +75,6 @@ de:
     - ["Oberfläche", "Satin Finish"]
     - ["Maximales Systemgewicht", "120 kg (Fahrer, Bike und Gepäck)"]
   compat:
-    - ["SENDA Vent", "yes", "Standard in jeder Ausstattung."]
     - ["Rennvelos mit Scheibenbremse, 12-mm-Steckachsen", "yes", "100 mm vorne, 142 mm hinten."]
     - ["Rahmen mit Felgenbremse", "no", "Nur Scheibenbremse."]
     - ["Rahmen mit Schnellspanner", "no", "Nur Steckachse."]
