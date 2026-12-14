@@ -2,6 +2,15 @@
   var CONSENT_KEY = 'senda_cookie_consent';
   var EXCLUDE_KEY = 'senda_analytics_excluded';
   var CLARITY_ID = 'yfglzumxgg';
+  var PRODUCTION_HOSTS = ['sendabikes.com', 'www.sendabikes.com'];
+
+  // Only the live site is measured. Preview builds, localhost and workers.dev URLs
+  // load neither Clarity nor the banner, so testing never shows up in the data.
+  if (PRODUCTION_HOSTS.indexOf(window.location.hostname) === -1) { return; }
+
+  function store(method, key, value) {
+    try { return window.localStorage[method](key, value); } catch (e) { return null; }
+  }
 
   // One-time opt-out for site owners/team: visiting any page with ?notrack=1
   // permanently excludes this browser from analytics (stored in localStorage).
@@ -9,12 +18,12 @@
   var params = new URLSearchParams(window.location.search);
   if (params.has('notrack')) {
     if (params.get('notrack') === '0') {
-      localStorage.removeItem(EXCLUDE_KEY);
+      store('removeItem', EXCLUDE_KEY);
     } else {
-      localStorage.setItem(EXCLUDE_KEY, '1');
+      store('setItem', EXCLUDE_KEY, '1');
     }
   }
-  if (localStorage.getItem(EXCLUDE_KEY) === '1') { return; }
+  if (store('getItem', EXCLUDE_KEY) === '1') { return; }
 
   function loadClarity() {
     (function (c, l, a, r, i, t, y) {
@@ -22,9 +31,13 @@
       t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
       y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
     })(window, document, 'clarity', 'script', CLARITY_ID);
+    // Tell Clarity the visitor accepted analytics cookies (Consent API v2). Without this signal
+    // Clarity runs cookieless for Swiss/EEA/UK visitors: a new ID per page view, every visitor "new".
+    // Ads storage stays denied: the banner asks about analytics only.
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
   }
 
-  var consent = localStorage.getItem(CONSENT_KEY);
+  var consent = store('getItem', CONSENT_KEY);
   if (consent === 'accepted') { loadClarity(); return; }
   if (consent === 'declined') { return; }
 
@@ -75,12 +88,12 @@
     document.body.appendChild(banner);
 
     banner.querySelector('.senda-cc-accept').addEventListener('click', function () {
-      localStorage.setItem(CONSENT_KEY, 'accepted');
+      store('setItem', CONSENT_KEY, 'accepted');
       loadClarity();
       banner.remove();
     });
     banner.querySelector('.senda-cc-decline').addEventListener('click', function () {
-      localStorage.setItem(CONSENT_KEY, 'declined');
+      store('setItem', CONSENT_KEY, 'declined');
       banner.remove();
     });
   }

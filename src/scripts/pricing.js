@@ -79,7 +79,7 @@ export const WORDS = {
 const words = (lang) => WORDS[lang] || WORDS.en;
 
 /**
- * Validates a SENDA Vent selection and prices it.
+ * Validates a SENDA VENT selection and prices it.
  * Returns { ok, errors[], lines[], subtotal, discount, shipping, total, deposit, balance, code, summary[] }.
  */
 export function priceVent(cfg, sel, now = new Date(), lang = "en") {

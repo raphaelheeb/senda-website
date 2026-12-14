@@ -115,8 +115,8 @@ layout: layouts/base.liquid
 {% endif %}
 
 {% if type == "bike" and status != "announced" %}
-{% assign champagne_finish = finishes | where: "name", "Champagne Silver" %}
-{% assign remaining_finishes = finishes | reject: "name", "Champagne Silver" %}
+{% assign champagne_finish = finishes | where: "name", "Sandstone Silver" %}
+{% assign remaining_finishes = finishes | reject: "name", "Sandstone Silver" %}
 {% assign colour_finishes = champagne_finish | concat: remaining_finishes %}
 {% assign main_finish = colour_finishes | first %}
 {% assign finish_image = coloursImage | default: main_finish.bikeImage | default: main_finish.image | default: main_finish.frameImage %}
@@ -149,7 +149,7 @@ layout: layouts/base.liquid
   {% if closeups %}
   <div class="strip strip--in">
     <div class="strip__track" data-strip tabindex="0">{% for c in closeups %}<img src="{{ c[0] }}" alt="{{ L.closeupAlts[forloop.index0] | default: c[1] }}" loading="lazy">{% endfor %}</div>
-    <div class="wrap strip__nav"><button type="button" class="strip__btn" data-strip-prev aria-label="{{ t.a11y.prev }}">←</button><button type="button" class="strip__btn" data-strip-next aria-label="{{ t.a11y.next }}">→</button></div>
+    <div class="wrap strip__nav">{% if journalLink %}<a class="linkline strip__link" href="{{ journalLink | lurl: lang }}">{{ t.journal.read }}: {{ L.journalTitle | default: journalTitle }} ↗</a>{% endif %}<button type="button" class="strip__btn" data-strip-prev aria-label="{{ t.a11y.prev }}">←</button><button type="button" class="strip__btn" data-strip-next aria-label="{{ t.a11y.next }}">→</button></div>
   </div>
   {% endif %}
 </section>
@@ -183,6 +183,13 @@ layout: layouts/base.liquid
   {% unless vent_overview %}<div class="duo__media">{% endunless %}
   <img src="{{ storyImage | replace: '-1000', '-2000' }}" alt="{{ storyAlt_ }}" loading="lazy"{% if storyPos %} style="object-position: {{ storyPos }}"{% endif %}>
   {% unless vent_overview %}</div>{% endunless %}
+</section>
+{% elsif body_ != blank and storyTitle_ %}
+<section class="sec">
+  <div class="wrap g">
+    <h2 class="h2 tab-a">{{ storyTitle_ }}</h2>
+    <div class="tab-b prose">{{ body_ }}</div>
+  </div>
 </section>
 {% endif %}
 {% endcapture %}
@@ -219,7 +226,7 @@ layout: layouts/base.liquid
 <section class="section">
   <div class="wrap">
     <div class="specced">
-      {% include "partials/frame.liquid", img: "/assets/img/web/orma-momentum-pair-1000.jpg", ratio: "bike", contain: true, alt: "ORMA Momentum" %}
+      {% include "partials/frame.liquid", img: "/assets/img/web/orma-momentum-wheelset-1000.jpg", ratio: "bike", contain: true, alt: "ORMA Momentum" %}
       <div>
         <p class="orma-mark orma-mark--small"><span class="orma-mark__word">{% include "partials/orma-wordmark.liquid" %}</span><span class="orma-mark__by">{{ t.product.orma_by }}</span></p>
         {% if platform == "gravel" %}
@@ -356,7 +363,7 @@ layout: layouts/base.liquid
   <div class="wrap g">
     <div class="tab-a">
       <h2 class="h2">{{ t.product.faq_title }}</h2>
-      <a class="{% if type == 'wheelset' %}btn{% else %}linkline{% endif %}" href="{{ '/service/' | lurl: lang }}#contact">{{ t.product.write_to_us }}</a>
+      <a class="btn" href="{{ '/service/' | lurl: lang }}#contact">{{ t.product.write_to_us }}</a>
     </div>
     <div class="tab-b tab-b--wide">
       <div class="faq faq--v4">

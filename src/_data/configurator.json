@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for the SENDA Vent configurator and ORMA Momentum orders. Prices in CHF incl. Swiss VAT. The order endpoint (worker/) recalculates every price from this file; values sent by the browser are never trusted. Dates are inclusive, Europe/Zurich.",
+  "_comment": "Single source of truth for the SENDA VENT configurator and ORMA Momentum orders. Prices in CHF incl. Swiss VAT. The order endpoint (worker/) recalculates every price from this file; values sent by the browser are never trusted. Dates are inclusive, Europe/Zurich.",
   "currency": "CHF",
   "vatNote": "Prices incl. 8.1% Swiss VAT.",
   "shipping": {
@@ -22,7 +22,7 @@
     "window": 14
   },
   "vent": {
-    "name": "SENDA Vent",
+    "name": "SENDA VENT",
     "code": "VENT",
     "deposit": {
       "percent": 30
@@ -143,7 +143,7 @@
       },
       {
         "id": "CHAMP",
-        "label": "Champagne Silver",
+        "label": "Sandstone Silver",
         "surface": "Satin",
         "hex": "#c2bfb5",
         "surcharge": 0
@@ -157,7 +157,7 @@
       },
       {
         "id": "BLACK",
-        "label": "Black",
+        "label": "Basalt Black",
         "surface": "Glossy",
         "hex": "#1d1d1f",
         "surcharge": 0

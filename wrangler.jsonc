@@ -14,9 +14,14 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/"]
   },
   // Every order is stored here first; emails and the sheet row follow.
+  // Live domains. www has no zone record of its own; the Worker serves both (canonical: sendabikes.com).
+  "routes": [
+    { "pattern": "sendabikes.com", "custom_domain": true },
+    { "pattern": "www.sendabikes.com", "custom_domain": true }
+  ],
   "kv_namespaces": [{ "binding": "ORDERS", "id": "eea3418e5c2849dd85a1fcc3747ac004" }],
   // Retries emails, sheet rows and sign-ups that did not go through.
   "triggers": { "crons": ["*/10 * * * *"] },

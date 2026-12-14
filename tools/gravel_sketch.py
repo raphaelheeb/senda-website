@@ -34,7 +34,7 @@ def arc(c, rad, a0, a1):
 fork_mid = ((HTb[0] + FA[0])/2 + 18, (HTb[1] + FA[1])/2)
 fx0, fy0 = P(HTb); fxm, fym = P(fork_mid); fx1, fy1 = P(FA)
 out = [f'<svg class="sketch" viewBox="0 0 {W} {round(H)}" role="img" aria-labelledby="sketch-title" xmlns="http://www.w3.org/2000/svg">',
-       '<title id="sketch-title">Line drawing of the SENDA Gravel frame: longer chainstays, a lower bottom bracket and a slacker head angle than SENDA Vent</title>',
+       '<title id="sketch-title">Line drawing of the SENDA Gravel frame: longer chainstays, a lower bottom bracket and a slacker head angle than SENDA VENT</title>',
        '<g class="sketch__wheels">', circ(RA, TYRE, "w"), circ(RA, RIM, "w w--rim"), circ(FA, TYRE, "w"), circ(FA, RIM, "w w--rim"), '</g>',
        '<g class="sketch__frame">',
        line((0, 0), RA), line(SSj, RA), line((0, 0), STt), line(TTj, (HTt[0]-6, HTt[1]-22)),

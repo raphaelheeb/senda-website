@@ -4,8 +4,10 @@ Boutique Swiss road and gravel bike brand. ORMA is SENDA's wheel and component l
 This repo is the brand site; it becomes a Shopify shop later (theme in a separate repo).
 
 ## Branches and review
-- Never commit to `main`. `main` is what is live.
-- Work on a branch (`feature/<topic>`), open a pull request, check the preview on desktop and mobile, then merge.
+- `launch` is what is live: every push to `launch` builds and deploys sendabikes.com (Cloudflare Workers Builds, Worker `senda-website`).
+- `main` is the old hand-written site from before the move (GitHub Pages is switched off). Do not merge into it; it is kept as an archive.
+- Larger changes: work on a branch (`feature/<topic>` or `micha`), check its preview URL on desktop and mobile, then merge into `launch`.
+  Small, checked fixes can go straight to `launch`. Run `npm test` and a production build before pushing.
 - `legacy-static` is a snapshot of the hand-written site before Eleventy. Do not change it.
 - Design review: `npm run review -- <preview-url>` writes PDFs to `review/<date>/` for redlining in Acrobat.
   When redlined PDFs come back, read every annotation and implement each one; list any you did not apply and why.
@@ -19,18 +21,19 @@ This repo is the brand site; it becomes a Shopify shop later (theme in a separat
   Use `override:` in a folder data file when an array must replace, not extend, the parent value.
 - Design tokens in `src/styles/tokens.css`, components in `src/styles/site.css`, behaviour in `src/scripts/site.js`.
 - Images for the web go in `assets/img/web/` as `<name>-2000.jpg` and `<name>-1000.jpg`. Cards and menus use the 1000 version.
-- Not yet rebuilt in templates and copied through unchanged: `legal/`. `story.html` is replaced by `/about/` (301 in `_redirects`). The old `index.html`, `story.html`, `orma/` and `de/` stay in the repo
-  because the live site (GitHub Pages, serving `main` as-is) still uses them; `de/` is no longer copied into the build.
+- Not yet rebuilt in templates and copied through unchanged: `legal/`. `story.html` is replaced by `/about/` (301 in `_redirects`). The old `index.html`, `story.html`, `orma/` and `de/`
+  in the repo root are leftovers of the hand-written site; `de/` is no longer copied into the build.
 - Languages: every page is built in English and German (`pagination` over `site.langs`, German under `/de/`).
   Interface text: `src/_data/i18n/en.json` and `de.json` (same keys, available as `t`). Page copy: `en:` and `de:` blocks in each page's
   front matter (available as `C`). Product text: English in the product file, German in its `de:` block (available as `L`, used as
   `{{ L.summary | default: summary }}`). Journal posts: English in the post, German in its `de:` block (title, excerpt, body in Markdown, optional imageAlt/imageCaption/detailImageAlt);
   the German page `/de/journal/<slug>/` is built only once `de.title` exists, until then the German overview lists the post in English. Internal links go through `| lurl: lang`. German: Swiss spelling (ss), Du capitalised.
 - Numbers: Swiss apostrophe as thousands separator (CHF 5’400), on both languages.
-- Merging the redesign into `main` only changes the live site once production serves the Eleventy build (Vercel or Cloudflare Pages).
-  Until that hosting move, review on Vercel previews only.
+- Hosting: Cloudflare Worker `senda-website` (`wrangler.jsonc`), custom domains sendabikes.com and www.sendabikes.com; DNS in Cloudflare, email at Hostpoint
+  (never touch the MX, SPF, DKIM, DMARC, autoconfig/autodiscover or lists records). Branch builds get preview URLs (no KV or secrets, so orders fail there by design).
+- Homepage language: the Worker sends `/` to `/de/` when the browser prefers German; the DE/EN switch sets the cookie `senda_lang`, which wins. Other URLs never redirect.
 - Previews (any build without SENDA_BUILD=production) add noindex, the product state switch and draft markers.
-- `api/subscribe.js` is the newsletter endpoint (Vercel function, MailerLite). Keep it working.
+- Newsletter and orders run in the Worker (`worker/index.js`: `/api/subscribe` to MailerLite, `/api/order` to KV, MailerSend and Google Sheets). Keep them working; `npm test` covers both.
 - Never commit secrets (`api_token.txt` is ignored).
 
 ## Brand rules
@@ -45,7 +48,7 @@ This repo is the brand site; it becomes a Shopify shop later (theme in a separat
 - Sections: headline, then at most one sentence. Space separates sections, not rules or labels.
 - One solid button per screen for the commercial action; all other links are underlined mono links with ↗.
 - Status: ○ announced, ◐ pre-order, ● available.
-- Finishes: Slate Blue (glossy), Champagne Silver (pearl), Dusky Rose (glossy), Black (glossy).
+- Finishes: Slate Blue (glossy), Sandstone Silver (pearl), Dusky Rose (glossy), Basalt Black (glossy).
 - Micha (co-founder) owns colours, fonts, image ratios, spacing and paragraph styles. Change tokens only on his input.
 
 ## Launch scope

@@ -14,8 +14,6 @@ dims:
   - ["24 mm", "Internal rim width"]
   - ["120 kg", "Maximum system weight"]
 storyTitle: Two depths. Your choice.
-storyImage: /assets/img/web/road-concrete-orma-1000.jpg
-storyAlt: SENDA Vent on ORMA Momentum wheels in front of a concrete wall
 specsTitle: Specifications
 specsNote: The test wheelset sets the foundation. Final production specifications may still change as testing continues.
 specs:
@@ -42,7 +40,7 @@ faq:
   - ["Is Momentum tubeless-ready?", "Yes. The hooked rim is tubeless-compatible and ships with tape installed."]
   - ["Can I use it with rim brakes?", "No. Momentum is built for disc brakes and thru-axles only."]
   - ["What warranty applies?", "Two years on materials and workmanship, plus our crash replacement programme. After a crash, write to info@sendabikes.com."]
-image: /assets/img/web/orma-momentum-pair-2000.jpg
+image: /assets/img/web/orma-momentum-wheelset-2000.jpg
 configureUrl: /wheelsets/orma-momentum/configure/
 orderKey: momentum
 de:
@@ -57,7 +55,6 @@ de:
     - ["24 mm", "Felgeninnenbreite"]
     - ["120 kg", "Maximales Systemgewicht"]
   storyTitle: Zwei Felgenhöhen. Deine Wahl.
-  storyAlt: SENDA Vent mit ORMA Momentum Laufrädern vor einer Betonwand
   specsTitle: Technische Daten
   specsNote: Der Testlaufradsatz bildet die Grundlage. Die finalen Serienwerte können sich mit weiteren Tests noch ändern.
   specs:

@@ -4,13 +4,13 @@ pagination: { data: site.langs, size: 1, alias: lang, addAllPagesToCollections: 
 permalink: "{% if lang == 'de' %}/de/{% else %}/{% endif %}"
 title: SENDA
 en:
-  description: Swiss road and gravel bikes, built around you. SENDA Vent and ORMA carbon wheels by SENDA.
-  hero_alt: SENDA Vent in Champagne Silver against a concrete wall
+  description: Swiss road and gravel bikes, built around you. SENDA VENT and ORMA carbon wheels by SENDA.
+  hero_alt: SENDA VENT in Sandstone Silver against a concrete wall
   usp: Road and gravel bikes, built around you.
-  vent_title: SENDA Vent
+  vent_title: SENDA VENT
   vent_text: Our allround race bike. Full builds from 6.75 kg with an aero carbon frame, ORMA carbon wheels and a fully integrated cockpit, set up to your position.
-  vent_link: Discover SENDA Vent
-  vent_alt: SENDA Vent frame and fork in Slate Blue against a light grey background
+  vent_link: Discover SENDA VENT
+  vent_alt: SENDA VENT frame and fork in Slate Blue against a light grey background
   detail_title: Considered in every detail.
   detail_text: Four finishes, shaped by our love for clean, calm design and attention to detail.
   detail_alts:
@@ -21,8 +21,9 @@ en:
     - Slate Blue fork and deep-section front wheel
     - Side close-up of the Slate Blue head tube and top tube
   fit_title: Built around you.
-  fit_text: Frame size, cockpit, crank length, gearing, wheel depth and colour. Choose them yourself, or let four body measurements suggest them.
-  fit_alt: A rider with her SENDA Vent in Champagne Silver on an Alpine pass road
+  fit_text: "Every SENDA is configured to its rider: frame size, cockpit, crank length, gearing, wheel depth and colour. Choose them yourself, or let four body measurements suggest them."
+  first_link: Be among the first to ride a SENDA
+  fit_alt: A rider with her SENDA VENT in Sandstone Silver on an Alpine pass road
   orma_title: From 1’180 g.
   orma_text: ORMA Momentum carbon wheels. Standard on every SENDA, and available on their own.
   orma_link: Discover ORMA Momentum
@@ -32,18 +33,18 @@ en:
   gravel_cta: Notify me
   gravel_alt: Technical outline of the SENDA Gravel frame
   swiss_title: Shaped by Swiss roads.
-  swiss_text: SENDA means path in Swiss Romansh. We grew up at the Alpine foothills, and build the bikes we love to ride on roads and gravel tracks in our valleys and mountains.
+  swiss_text: SENDA means path in Swiss Romansh. We grew up at the foot of the Alps, and build the bikes we love to ride on roads and gravel tracks in our valleys and mountains.
   swiss_link: About SENDA
   swiss_alt: Two cyclists on the hairpin below the Hotel Belvedere on the Furka Pass, in fog
   swiss_caption: Furka Pass, Switzerland
 de:
-  description: Rennvelos und Gravelbikes aus der Schweiz, auf Dich abgestimmt. SENDA Vent und ORMA Carbon-Laufräder by SENDA.
-  hero_alt: SENDA Vent in Champagne Silver vor einer Betonwand
+  description: Rennvelos und Gravelbikes aus der Schweiz, auf Dich abgestimmt. SENDA VENT und ORMA Carbon-Laufräder by SENDA.
+  hero_alt: SENDA VENT in Sandstone Silver vor einer Betonwand
   usp: Rennvelos und Gravelbikes, auf Dich abgestimmt.
-  vent_title: SENDA Vent
+  vent_title: SENDA VENT
   vent_text: Unser Allround Rennvelo. Ab 6.75 kg mit Aero Carbonrahmen, ORMA Carbon-Laufrädern und vollintegriertem Cockpit, auf Deine Position abgestimmt.
-  vent_link: SENDA Vent entdecken
-  vent_alt: SENDA Vent Rahmen und Gabel in Slate Blue vor hellgrauem Hintergrund
+  vent_link: SENDA VENT entdecken
+  vent_alt: SENDA VENT Rahmen und Gabel in Slate Blue vor hellgrauem Hintergrund
   detail_title: Bis ins Detail durchdacht.
   detail_text: Vier Farben, entstanden durch unsere Vorliebe für klare, ruhige Designs und Liebe zum Detail.
   detail_alts:
@@ -54,8 +55,9 @@ de:
     - Gabel in Slate Blue und Hochprofil-Vorderrad
     - Seitliche Detailansicht von Steuerrohr und Oberrohr in Slate Blue
   fit_title: Auf Dich abgestimmt.
-  fit_text: Rahmengrösse, Cockpit, Kurbellänge, Übersetzung, Felgenhöhe und Farbe. Wähle sie selbst, oder lass sie Dir aus vier Körpermassen vorschlagen.
-  fit_alt: Eine Fahrerin mit ihrem SENDA Vent in Champagne Silver auf einer Passstrasse
+  fit_text: "Jedes SENDA wird auf seine FahrerIn abgestimmt: Rahmengrösse, Cockpit, Kurbellänge, Übersetzung, Felgenhöhe und Farbe. Wähle sie selbst, oder lass sie Dir aus vier Körpermassen vorschlagen."
+  first_link: Sei unter den Ersten auf einem SENDA
+  fit_alt: Eine Fahrerin mit ihrem SENDA VENT in Sandstone Silver auf einer Passstrasse
   orma_title: Ab 1’180 g.
   orma_text: ORMA Momentum Carbon-Laufräder. Standard an jedem SENDA und auch einzeln erhältlich.
   orma_link: ORMA Momentum entdecken
@@ -103,7 +105,7 @@ de:
     {% assign detail_images = "detail-slate-headtube-1000.jpg,vent-slate-blue-junction-1000.jpg,vent-colour-slate-blue-1-1000.jpg,detail-vent-lettering-1000.jpg,vent-deep-section-rim-1000.jpg,vent-colour-slate-blue-3-1000.jpg" | split: "," %}
     {% for image in detail_images %}<img src="/assets/img/web/{{ image }}" alt="{{ C.detail_alts[forloop.index0] }}" loading="lazy">{% endfor %}
   </div>
-  <div class="wrap strip__nav"><button type="button" class="strip__btn" data-strip-prev aria-label="{{ t.a11y.prev | default: 'Previous' }}">←</button><button type="button" class="strip__btn" data-strip-next aria-label="{{ t.a11y.next | default: 'Next' }}">→</button></div>
+  <div class="wrap strip__nav"><a class="linkline strip__link" href="{{ '/bikes/vent/configure/' | lurl: lang }}">{{ C.first_link }} ↗</a><button type="button" class="strip__btn" data-strip-prev aria-label="{{ t.a11y.prev | default: 'Previous' }}">←</button><button type="button" class="strip__btn" data-strip-next aria-label="{{ t.a11y.next | default: 'Next' }}">→</button></div>
 </section>
 
 <section class="cover cover--fit">
