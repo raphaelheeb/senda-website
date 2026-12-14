@@ -20,7 +20,14 @@
   {% unless env.production %}<meta name="robots" content="noindex, nofollow">{% endunless %}
   <meta property="og:title" content="{{ title_ | default: 'SENDA' }}">
   <meta property="og:description" content="{{ description_ }}">
-  <meta property="og:image" content="{{ site.url }}/assets/img/web/lake-road-2000.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SENDA">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:image" content="{{ site.url }}/assets/img/og/senda-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SENDA VENT road bike prototype">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
