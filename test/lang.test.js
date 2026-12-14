@@ -28,3 +28,28 @@ test("homepage: German browsers go to /de/, a chosen language wins, other pages 
   r = await get("/bikes/vent/", { "Accept-Language": "de-CH" });
   assert.equal(r.status, 200);
 });
+
+test("link previews: WhatsApp gets the square share image, everyone else the wide one", async () => {
+  const page = '<head><meta property="og:image" content="https://sendabikes.com/assets/img/og/senda-share.jpg">'
+    + '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"></head>';
+  const html = { ASSETS: { fetch: async () => new Response(page, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }) } };
+  const as = (ua, path = "/bikes/vent/") => worker.fetch(new Request("https://sendabikes.com" + path, { headers: { "User-Agent": ua, "Accept-Language": "en" } }), html, {});
+
+  let body = await (await as("WhatsApp/2.24.1 A")).text();
+  assert.match(body, /senda-share-square\.jpg/);
+  assert.match(body, /og:image:width" content="800"/);
+  assert.match(body, /og:image:height" content="800"/);
+
+  body = await (await as("WhatsApp/2.24.1 A", "/")).text();
+  assert.match(body, /senda-share-square\.jpg/, "homepage too");
+
+  for (const ua of ["LinkedInBot/1.0 (compatible; Mozilla/5.0)", "facebookexternalhit/1.1", "Mozilla/5.0 (iPhone) Safari"]) {
+    body = await (await as(ua)).text();
+    assert.match(body, /senda-share\.jpg/, ua);
+    assert.doesNotMatch(body, /square/, ua);
+  }
+
+  const img = { ASSETS: { fetch: async () => new Response("binary", { status: 200, headers: { "Content-Type": "image/jpeg" } }) } };
+  const r = await worker.fetch(new Request("https://sendabikes.com/assets/x.jpg", { headers: { "User-Agent": "WhatsApp/2" } }), img, {});
+  assert.equal(await r.text(), "binary", "non-HTML untouched");
+});

@@ -14,7 +14,14 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/api/*", "/"]
+    "run_worker_first": [
+      "/*",
+      // files, not pages: served directly
+      "!/assets/*", "!/scripts/*", "!/styles/*", "!/fonts/*", "!/*.xml", "!/*.txt", "!/*.svg", "!/*.ico", "!/*.png", "!/*.jpg", "!/*.webmanifest",
+      // sources in _redirects: keep them on the static asset layer, where _redirects applies
+      "!/bikes/road", "!/bikes/road/", "!/bikes/configure/", "!/wheelsets/orma-momentum-45", "!/wheelsets/orma-momentum-45/",
+      "!/story.html", "!/de/story.html", "!/index-new.html", "!/index-old.html"
+    ]
   },
   // Every order is stored here first; emails and the sheet row follow.
   // Live domains. www has no zone record of its own; the Worker serves both (canonical: sendabikes.com).

@@ -60,11 +60,28 @@ async function homepage(request, env) {
   return out;
 }
 
+// WhatsApp shows link previews as a square thumbnail and cuts the middle out of a wide image.
+// Its crawler identifies itself as "WhatsApp/…", so it gets the square share image; LinkedIn,
+// Facebook and everyone else keep the wide 1200 x 630 one from the page.
+const SQUARE_PREVIEW_AGENTS = /WhatsApp/i;
+export async function squarePreview(request, res) {
+  if (!SQUARE_PREVIEW_AGENTS.test(request.headers.get("User-Agent") || "")) return res;
+  if (res.status !== 200 || !/text\/html/i.test(res.headers.get("Content-Type") || "")) return res;
+  const html = (await res.text())
+    .replace("/assets/img/og/senda-share.jpg", "/assets/img/og/senda-share-square.jpg")
+    .replace('<meta property="og:image:width" content="1200">', '<meta property="og:image:width" content="800">')
+    .replace('<meta property="og:image:height" content="630">', '<meta property="og:image:height" content="800">');
+  const out = new Response(html, res);
+  out.headers.delete("Content-Length");
+  out.headers.set("Cache-Control", "private, no-store");
+  return out;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname === "/" && (request.method === "GET" || request.method === "HEAD")) return homepage(request, env);
-    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    if (url.pathname === "/" && (request.method === "GET" || request.method === "HEAD")) return squarePreview(request, await homepage(request, env));
+    if (!url.pathname.startsWith("/api/")) return squarePreview(request, await env.ASSETS.fetch(request));
 
     if (request.method !== "POST") return json({ ok: false, message: "Method not allowed." }, 405);
     if (!sameOrigin(request)) return json({ ok: false, message: "Not allowed." }, 403);

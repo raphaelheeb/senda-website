@@ -31,6 +31,9 @@ This repo is the brand site; it becomes a Shopify shop later (theme in a separat
 - Numbers: Swiss apostrophe as thousands separator (CHF 5’400), on both languages.
 - Hosting: Cloudflare Worker `senda-website` (`wrangler.jsonc`), custom domains sendabikes.com and www.sendabikes.com; DNS in Cloudflare, email at Hostpoint
   (never touch the MX, SPF, DKIM, DMARC, autoconfig/autodiscover or lists records). Branch builds get preview URLs (no KV or secrets, so orders fail there by design).
+- Link previews: WhatsApp (User-Agent "WhatsApp") gets the square share image `assets/img/og/senda-share-square.jpg` from the Worker;
+  everyone else the wide `senda-share.jpg`. For this the Worker runs first on pages (`run_worker_first` in `wrangler.jsonc`).
+  Every source path in `_redirects` must also be listed there as a `!` exclusion, so the redirect keeps working.
 - Homepage language: the Worker sends `/` to `/de/` when the browser prefers German; the DE/EN switch sets the cookie `senda_lang`, which wins. Other URLs never redirect.
 - Previews (any build without SENDA_BUILD=production) add noindex, the product state switch and draft markers.
 - Newsletter and orders run in the Worker (`worker/index.js`: `/api/subscribe` to MailerLite, `/api/order` to KV, MailerSend and Google Sheets). Keep them working; `npm test` covers both.
