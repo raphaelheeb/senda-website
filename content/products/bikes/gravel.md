@@ -10,6 +10,7 @@ price: From CHF 5’800
 priceNote: Indicative
 delivery: mid-2027
 summary: We are finalizing the specs of our race gravel bike, with aero tube shapes and tyre clearance up to 55 mm.
+description: SENDA Gravel, a race gravel bike from Zürich with aero tube shapes and tyre clearance up to 55 mm. Planned for mid-2027; join the list to hear first.
 dims:
   - ["4", "Finishes, one frame"]
   - ["Mid-2027", "Planned market launch"]
@@ -47,6 +48,7 @@ de:
   priceNote: Richtpreis
   delivery: Mitte 2027
   summary: Wir finalisieren die Spezifikationen unseres Race-Gravelbikes, mit Aero-Rohrformen und Platz für Reifen bis 55 mm.
+  description: SENDA Gravel, ein Race-Gravelbike aus Zürich mit Aero-Rohrformen und Platz für Reifen bis 55 mm. Geplant für Mitte 2027; trag Dich auf die Liste ein.
   alt: Bleistiftskizze des SENDA Gravel Rahmens
   dims:
     - ["4", "Farben, ein Rahmen"]

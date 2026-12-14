@@ -1,5 +1,5 @@
 {%- assign title_ = C.title | default: L.title | default: title -%}
-{%- assign description_ = C.description | default: L.description | default: description | default: t.meta.description -%}
+{%- assign description_ = C.description | default: L.description | default: description | default: L.summary | default: summary | default: L.excerpt | default: excerpt | default: t.meta.description -%}
 {%- assign other_ = page.url | alt_url: lang, collections.all -%}
 <!doctype html>
 <html lang="{{ lang | default: 'en' }}">
@@ -31,6 +31,9 @@
   <script src="/assets/js/cookie-consent.js" defer></script>
   <script src="/scripts/site.js" defer></script>
   <script src="/scripts/mail.js" defer></script>
+  {%- if schema %}
+  <script type="application/ld+json">{{ schema | ldjson }}</script>
+  {%- endif %}
 </head>
 <body{% if page.url == "/" or page.url == "/de/" %} class="home"{% endif %}>
   <a class="visually-hidden" href="#main">{{ t.a11y.skip }}</a>

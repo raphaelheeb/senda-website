@@ -6,6 +6,7 @@ price: CHF 1’180
 priceNote: Incl. VAT
 delivery: early March 2027
 summary: A light allround road wheelset in 45 or 50 mm, front and rear chosen separately.
+description: ORMA Momentum by SENDA, a carbon road wheelset in 45 or 50 mm. 1’180 g, tubeless, disc brake, 24 mm internal width. From CHF 1’080, delivery early March 2027.
 imageContain: true
 alt: ORMA Momentum carbon wheelset, front and rear
 dims:
@@ -48,6 +49,7 @@ de:
   priceNote: Inkl. MWST
   delivery: Anfang März 2027
   summary: Ein leichter Allround-Laufradsatz für die Strasse, 45 oder 50 mm hoch, vorne und hinten frei wählbar.
+  description: ORMA Momentum by SENDA, ein Carbon-Laufradsatz für die Strasse, 45 oder 50 mm. 1’180 g, tubeless, Scheibenbremse, 24 mm innen. Ab CHF 1’080, Lieferung Anfang März 2027.
   alt: ORMA Momentum Carbon-Laufradsatz, vorne und hinten
   dims:
     - ["1’180 g", "Gewicht in 45/45, ohne Felgenband"]

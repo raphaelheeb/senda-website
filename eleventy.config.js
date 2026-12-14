@@ -11,6 +11,7 @@
 
 import markdownIt from "markdown-it";
 import { protectEmails } from "./src/_lib/protect-email.js";
+import { ldJson } from "./src/_lib/schema.js";
 
 const production = process.env.SENDA_BUILD === "production";
 
@@ -114,6 +115,7 @@ export default function (eleventyConfig) {
 
   // Markdown for translated body text kept in front matter (de.body)
   const md = markdownIt({ html: true });
+  eleventyConfig.addFilter("ldjson", ldJson);
   eleventyConfig.addFilter("md", (s) => (s ? md.render(String(s)) : ""));
 
 

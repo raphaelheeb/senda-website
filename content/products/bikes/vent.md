@@ -12,6 +12,7 @@ delivery: early March 2027
 configureUrl: /bikes/vent/configure/
 orderKey: vent
 summary: Our allround race bike. Full builds from 6.75 kg with an aero carbon frame on ORMA carbon wheels and a fully integrated cockpit, set up to your position.
+description: SENDA VENT, an aero road bike from Zürich. Carbon frame, ORMA carbon wheels, integrated cockpit, from 6.75 kg. From CHF 5’050, delivery early March 2027.
 dims:
   - ["6.75 kg", "Weight for top build"]
   - ["45/50 mm", "Two rim depths, your choice"]
@@ -108,6 +109,7 @@ de:
   priceNote: Inkl. MWST
   delivery: Anfang März 2027
   summary: Unser Allround Rennvelo. Ab 6.75 kg mit Aero Carbonrahmen, ORMA Carbon-Laufrädern und vollintegriertem Cockpit. Auf Deine Position abgestimmt.
+  description: SENDA VENT, ein Aero-Rennvelo aus Zürich. Carbonrahmen, ORMA Carbon-Laufräder, integriertes Cockpit, ab 6.75 kg. Ab CHF 5’050, Lieferung Anfang März 2027.
   alt: SENDA VENT in Slate Blue mit ORMA Momentum Laufrädern vor einer Sichtbetonwand
   dims:
     - ["6.75 kg", "Gewicht mit Topausstattung"]
