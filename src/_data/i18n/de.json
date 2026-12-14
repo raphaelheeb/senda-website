@@ -245,6 +245,18 @@
       "country": "Land",
       "message": "Nachricht (optional)",
       "message_placeholder": "Zum Beispiel: Ich möchte vor der Bestätigung der Grösse ein Fitting.",
+      "heard": "Wie bist Du auf SENDA aufmerksam geworden? (optional)",
+      "heard_choose": "Bitte wählen",
+      "heard_options": {
+        "instagram": "Instagram",
+        "strava": "Strava",
+        "friend": "Freunde oder Club",
+        "search": "Suchmaschine",
+        "ai": "KI-Assistent (ChatGPT, Claude, Copilot …)",
+        "press": "Artikel oder Presse",
+        "event": "Testfahrt oder Event",
+        "other": "Anderes"
+      },
       "accept": "Ich akzeptiere die {terms} und die {privacy}.",
       "terms_link": "Bestellbedingungen",
       "privacy_link": "Datenschutzerklärung",

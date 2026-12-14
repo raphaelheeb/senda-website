@@ -16,8 +16,11 @@ const rtr = (key, vars = {}) => String(RT[key] || key).replace(/\{(\w+)\}/g, (_,
 const UK = T.uk || {};
 const utr = (key, vars = {}) => String(UK[key] || key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
+const track = (name) => { if (window.sendaTrack) window.sendaTrack(name); };
+
 function init(form) {
   const product = form.dataset.order;
+  track(product === "vent" ? "configurator_vent" : "configurator_momentum");
   const lang = form.dataset.lang === "de" ? "de" : "en";
   const cfg = JSON.parse(document.getElementById("order-config").textContent);
   const countrySelect = form.querySelector("[data-country]");
@@ -185,7 +188,7 @@ function init(form) {
     form.querySelectorAll("[data-stage-title]").forEach((el) => { el.hidden = el.dataset.stageTitle !== stage; });
     bar.hidden = stage !== "build";
     window.scrollTo({ top: Math.max(0, form.getBoundingClientRect().top + scrollY - 120) });
-    if (stage === "details") form.querySelector("[name=firstName]").focus({ preventScroll: true });
+    if (stage === "details") { track("configuration_done"); form.querySelector("[name=firstName]").focus({ preventScroll: true }); }
   };
   document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => setStage(b.dataset.go)));
   bar.hidden = false;
@@ -218,7 +221,7 @@ async function submit(e, form, product, getSel, cfg, lang) {
   const btn = form.querySelector(".order-submit");
   const data = new FormData(form);
   const customer = {};
-  for (const k of ["firstName", "lastName", "email", "phone", "street", "zip", "city", "message"]) customer[k] = String(data.get(k) || "").trim();
+  for (const k of ["firstName", "lastName", "email", "phone", "street", "zip", "city", "message", "heard"]) customer[k] = String(data.get(k) || "").trim();
   customer.country = String(data.get("country") || "CH");
   customer.newsletter = data.get("newsletter") === "on";
   const terms = data.get("terms") === "on";
@@ -240,7 +243,7 @@ async function submit(e, form, product, getSel, cfg, lang) {
     const res = await fetch("/api/order", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ requestId, product, lang, selection: getSel(), customer, terms, fit: form.fitInput ? form.fitInput() : null, turnstileToken: data.get("cf-turnstile-response") || "" }),
+      body: JSON.stringify({ requestId, product, lang, selection: getSel(), customer, terms, fit: form.fitInput ? form.fitInput() : null, attribution: window.SENDA && window.SENDA.attribution ? window.SENDA.attribution() : null, turnstileToken: data.get("cf-turnstile-response") || "" }),
     });
     const out = await res.json().catch(() => ({}));
     if (!res.ok || !out.ok) {
@@ -256,6 +259,8 @@ async function submit(e, form, product, getSel, cfg, lang) {
 }
 
 function done(form, out, customer, cfg, lang) {
+  track(out.type === "reservation" ? "reservation_sent" : "order_sent");
+  try { if (typeof window.clarity === "function") window.clarity("upgrade", "reservation"); } catch (e) { /* keep the recording optional */ }
   const box = document.querySelector("[data-order-done]");
   const d = T.done || {};
   const f = (str, vars) => String(str || "").replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");

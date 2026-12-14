@@ -12,6 +12,7 @@
     <label>{{ dd.zip }}<input class="field" name="zip" autocomplete="postal-code" required pattern="[1-9][0-9]{3}" maxlength="10"></label>
     <label>{{ dd.city }}<input class="field" name="city" autocomplete="address-level2" required maxlength="80"></label>
     <label class="order-fields__wide">{{ dd.message }}<textarea class="field field--area" name="message" rows="3" maxlength="1000" placeholder="{{ dd.message_placeholder }}"></textarea></label>
+    <label class="order-fields__wide">{{ dd.heard }}<select class="field" name="heard"><option value="">{{ dd.heard_choose }}</option>{% for o in dd.heard_options %}<option value="{{ o[0] }}">{{ o[1] }}</option>{% endfor %}</select></label>
   </div>
   {%- capture termsA -%}<a href="{{ '/terms/' | lurl: lang }}" target="_blank">{{ dd.terms_link }}</a>{%- endcapture -%}
   {%- capture privacyA -%}<a href="/legal/privacy.html" target="_blank">{{ dd.privacy_link }}</a>{%- endcapture -%}

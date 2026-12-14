@@ -242,7 +242,8 @@ export function internalMailText(order) {
     p.payment === "deposit" ? `Deposit to invoice: ${chf2(p.deposit)} / balance ${chf2(p.balance)}` : `Invoice in full: ${chf2(p.total)}`, "",
     `Measurements: ${fitText(order.fit) || "not given"}`,
     `Newsletter: ${c.newsletter ? "yes" : "no"}`,
-    `Message: ${c.message || "none"}`, "",
+    `Message: ${c.message || "none"}`,
+    `Heard about us: ${c.heard || "not given"} · Source: ${sourceCells(order).slice(1, 4).filter(Boolean).join(" / ") || "unknown"}`, "",
     `Language ${order.lang || "en"} · request ${order.requestId} · ${order.meta.country} · ${order.meta.ip}`,
   ].join("\n");
 }
@@ -266,7 +267,19 @@ export const SHEET_COLUMNS = [
   "Street", "Postcode", "Town", "Size", "Colour", "Groupset", "Crank", "Chainrings", "Cassette",
   "Rim front", "Rim rear", "Bar", "Stem", "Spacers", "Tyres", "List price", "Discount", "Shipping",
   "Total", "Deposit / invoice", "Balance", "Measurements", "Newsletter", "Message", "Status", "Country",
+  // Where the customer came from (appended at the end so existing columns keep their place)
+  "Heard about us", "Source", "Medium", "Campaign", "Landing page", "First visit",
 ];
+
+// Source columns: the visit that led to the reservation (latest campaign link or other site,
+// else the first visit), plus the first visit for context. "direct" when nothing is known.
+export function sourceCells(order) {
+  const a = order.attribution || {};
+  const t = a.last || a.first || {};
+  const f = a.first || {};
+  const firstText = f.at ? [f.at, f.source || f.referrer || "direct", f.landing].filter(Boolean).join(" · ") : "";
+  return [order.customer.heard || "", t.source || t.referrer || (a.first || a.last ? "direct" : ""), t.medium || (t.referrer && !t.source ? "referral" : ""), t.campaign || "", t.landing || "", firstText];
+}
 
 export function sheetRow(order) {
   const c = order.customer;
@@ -280,6 +293,7 @@ export function sheetRow(order) {
     s.rimFront || "", s.rimRear || "", s.bar || "", s.stem || "", s.spacers || "", s.tyre || "",
     p.subtotal, p.discount, p.shipping, p.total, p.deposit, p.balance, fitText(order.fit),
     c.newsletter ? "yes" : "no", c.message, "New", c.country || "CH",
+    ...sourceCells(order),
   ];
 }
 

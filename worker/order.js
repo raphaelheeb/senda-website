@@ -57,6 +57,26 @@ export function cleanFit(f) {
   return out.height && out.inseam ? out : null;
 }
 
+// Answers of the optional "How did you hear about SENDA?" field (order-details.liquid).
+export const HEARD = ["instagram", "strava", "friend", "search", "ai", "press", "event", "other"];
+
+/** Where the visitor came from (src/scripts/attribution.js); anything odd is dropped, never an error. */
+export function cleanAttribution(a) {
+  const one = (t) => {
+    if (!t || typeof t !== "object") return null;
+    const s = (v, n) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, n) : "");
+    const out = {
+      source: s(t.source, 60), medium: s(t.medium, 60), campaign: s(t.campaign, 80), content: s(t.content, 80),
+      referrer: s(t.referrer, 80), landing: s(t.landing, 120), at: /^\d{4}-\d{2}-\d{2}$/.test(t.at || "") ? t.at : "",
+    };
+    return Object.values(out).some(Boolean) ? out : null;
+  };
+  if (!a || typeof a !== "object") return null;
+  const first = one(a.first);
+  const last = one(a.last);
+  return first || last ? { first, last } : null;
+}
+
 /** Checks the customer block; returns a clean copy. */
 export function validateCustomer(c) {
   if (!c || typeof c !== "object") throw new OrderError(400, "Please fill in your details.");
@@ -78,6 +98,7 @@ export function validateCustomer(c) {
   out.zip = normalizePostcode(country, out.zip);
   out.country = country;
   out.newsletter = c.newsletter === true;
+  out.heard = HEARD.includes(c.heard) ? c.heard : "";
   return out;
 }
 
@@ -138,17 +159,17 @@ export async function handleOrder(request, env, ctx, now = new Date()) {
   let body;
   try { body = JSON.parse(raw); } catch { throw new OrderError(400, "Unexpected request."); }
 
-  const { requestId, product, selection, customer, terms, turnstileToken, fit } = body || {};
+  const { requestId, product, selection, customer, terms, turnstileToken, fit, attribution } = body || {};
   const lang = body && body.lang === "de" ? "de" : "en";
   try {
-    return await storeOrder(env, ctx, now, request, { requestId, product, selection, customer, terms, turnstileToken, fit, lang });
+    return await storeOrder(env, ctx, now, request, { requestId, product, selection, customer, terms, turnstileToken, fit, attribution, lang });
   } catch (e) {
     if (e instanceof OrderError && lang === "de") e.message = DE[e.message] || e.message;
     throw e;
   }
 }
 
-async function storeOrder(env, ctx, now, request, { requestId, product, selection, customer, terms, turnstileToken, fit, lang }) {
+async function storeOrder(env, ctx, now, request, { requestId, product, selection, customer, terms, turnstileToken, fit, attribution, lang }) {
   const kv = env.ORDERS;
   if (typeof requestId !== "string" || !UUID.test(requestId)) throw new OrderError(400, "Unexpected request.");
 
@@ -172,6 +193,7 @@ async function storeOrder(env, ctx, now, request, { requestId, product, selectio
   const number = await newOrderNumber(kv, product, now);
   const order = {
     number, requestId, product, lang, selection: sel, customer: cust, price, fit: product === "vent" ? cleanFit(fit) : null,
+    attribution: cleanAttribution(attribution),
     // "reservation" while configurator.json mode is "reserve" (free, non-binding; payment request follows), else "order".
     type: cfg.mode === "reserve" ? "reservation" : "order",
     receivedAt: now.toISOString(),

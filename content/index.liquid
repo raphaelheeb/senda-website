@@ -67,7 +67,7 @@ de:
   gravel_cta: Benachrichtige mich
   gravel_alt: Technische Umrisszeichnung des SENDA Gravel Rahmens
   swiss_title: Geprägt von Schweizer Strassen.
-  swiss_text: SENDA ist rätoromanisch für Pfad. Wir sind am Fusse der Alpen grossgeworden und machnen Bikes die wir in unseren Tälern und Bergen fahren wollen.
+  swiss_text: SENDA ist rätoromanisch für Pfad. Wir sind am Fusse der Alpen grossgeworden und machen Bikes, die wir in unseren Tälern und Bergen fahren wollen.
   swiss_link: Über SENDA
   swiss_alt: Zwei Velofahrende in der Kehre unter dem Hotel Belvedere am Furkapass, im Nebel
   swiss_caption: Furkapass, Schweiz
@@ -85,6 +85,7 @@ de:
     <h2 class="h2 tab-a">{{ C.vent_title }}</h2>
     <div class="tab-b">
       <p class="sec__text">{{ C.vent_text }}</p>
+      {% include "partials/offer.liquid", key: "vent" %}
       <a class="btn" href="{{ '/bikes/vent/' | lurl: lang }}">{{ C.vent_link }}</a>
     </div>
   </div>
@@ -128,6 +129,7 @@ de:
       </p>
       <h2 class="h2">{{ C.orma_title }}</h2>
       <p class="sec__text">{{ C.orma_text }}</p>
+      {% include "partials/offer.liquid", key: "momentum" %}
       <div class="actions">
         <a class="btn" href="{{ momentum.url }}">{{ C.orma_link }}</a>
       </div>

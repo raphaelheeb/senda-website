@@ -263,3 +263,49 @@ test("order mode: binding order wording as before", async () => {
     assert.equal(sheetRow(o)[2], "SENDA VENT");
   } finally { cfg.mode = before; }
 });
+
+test("source of a reservation: heard-about answer and visit data reach the sheet; junk is dropped", async () => {
+  const e = env(SECRETS);
+  const attribution = {
+    first: { source: "", medium: "", campaign: "", content: "", referrer: "google.com", landing: "/", at: "2026-12-10" },
+    last: { source: "instagram", medium: "bio", campaign: "winter", content: "", referrer: "", landing: "/bikes/vent/", at: "2026-12-14" },
+  };
+  const b = body({ attribution });
+  b.customer = { ...b.customer, heard: "strava" };
+  const out = await (await post(e, b)).json();
+  const o = await e.ORDERS.get(`order:${out.orderNumber}`, "json");
+  assert.equal(o.customer.heard, "strava");
+  const row = sheetRow(o);
+  assert.equal(row.length, SHEET_COLUMNS.length);
+  const col = (name) => row[SHEET_COLUMNS.indexOf(name)];
+  assert.equal(col("Country"), "CH", "existing columns keep their place");
+  assert.equal(col("Heard about us"), "strava");
+  assert.equal(col("Source"), "instagram");
+  assert.equal(col("Medium"), "bio");
+  assert.equal(col("Campaign"), "winter");
+  assert.equal(col("Landing page"), "/bikes/vent/");
+  assert.equal(col("First visit"), "2026-12-10 · google.com · /");
+  assert.match(internalMailText(o), /Heard about us: strava · Source: instagram \/ bio \/ winter/);
+
+  const junk = body({ attribution: { first: { source: "<b>x</b>\u0007".repeat(40), at: "yesterday" }, last: "nope" } });
+  junk.customer = { ...junk.customer, heard: "tv-ad" };
+  const j = await e.ORDERS.get(`order:${(await (await post(e, junk)).json()).orderNumber}`, "json");
+  assert.equal(j.customer.heard, "");
+  assert.equal(j.attribution.last, null);
+  assert.ok(j.attribution.first.source.length <= 60 && !j.attribution.first.source.includes("\u0007"));
+  assert.equal(j.attribution.first.at, "");
+
+  const none = await e.ORDERS.get(`order:${(await (await post(e, body())).json()).orderNumber}`, "json");
+  assert.equal(none.attribution, null);
+  assert.deepEqual(sheetRow(none).slice(-6), ["", "", "", "", "", ""]);
+});
+
+test("referral without campaign link counts as referral; first visit only means direct when nothing else is known", async () => {
+  const e = env(SECRETS);
+  const ref = await e.ORDERS.get(`order:${(await (await post(e, body({ attribution: { first: { referrer: "chatgpt.com", landing: "/", at: "2026-12-12" } } }))).json()).orderNumber}`, "json");
+  const row = sheetRow(ref);
+  assert.equal(row[SHEET_COLUMNS.indexOf("Source")], "chatgpt.com");
+  assert.equal(row[SHEET_COLUMNS.indexOf("Medium")], "referral");
+  const direct = await e.ORDERS.get(`order:${(await (await post(e, body({ attribution: { first: { landing: "/de/", at: "2026-12-12" } } }))).json()).orderNumber}`, "json");
+  assert.equal(sheetRow(direct)[SHEET_COLUMNS.indexOf("Source")], "direct");
+});

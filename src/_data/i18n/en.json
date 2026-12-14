@@ -245,6 +245,18 @@
       "country": "Country",
       "message": "Message (optional)",
       "message_placeholder": "For example: I would like a fitting before the size is confirmed.",
+      "heard": "How did you hear about SENDA? (optional)",
+      "heard_choose": "Please choose",
+      "heard_options": {
+        "instagram": "Instagram",
+        "strava": "Strava",
+        "friend": "A friend or club mate",
+        "search": "Search engine",
+        "ai": "AI assistant (ChatGPT, Claude, Copilot …)",
+        "press": "Article or press",
+        "event": "Test ride or event",
+        "other": "Other"
+      },
       "accept": "I accept the {terms} and the {privacy}.",
       "terms_link": "order terms",
       "privacy_link": "privacy notice",

@@ -76,6 +76,7 @@
         .then(function (r) {
           if (!r.ok) throw new Error();
           msg.textContent = window.SENDA.t.news_ok;
+          if (window.sendaTrack) window.sendaTrack((form.getAttribute("data-list") || "senda") === "gravel" ? "notify_gravel" : "newsletter_signup");
           form.reset();
         })
         .catch(function () {
